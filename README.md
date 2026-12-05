@@ -2,7 +2,7 @@
 
 Mở học trực tiếp tại: https://mylinh202.github.io/toeic-mlee/
 
-Trang web tự học TOEIC miễn phí, mở lên là học ngay trên máy tính hoặc điện thoại, không cần đăng ký tài khoản. Ứng dụng hỗ trợ ôn từng phần từ Part 1 đến Part 7 và làm bài thi thử 120 phút như đi thi thật.
+Trang web tự học TOEIC, mở lên là học ngay trên máy tính hoặc điện thoại, không cần đăng ký tài khoản. Ứng dụng hỗ trợ ôn từng phần từ Part 1 đến Part 7 và làm bài thi thử 120 phút như đi thi thật.
 
 ## 1. Các điểm nổi bật
 
