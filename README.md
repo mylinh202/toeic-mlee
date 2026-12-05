@@ -2,11 +2,13 @@
 
 Tác giả: Mlee
 
+Link học trực tuyến: https://mylinh202.github.io/toeic-mlee/
+
 Ứng dụng web chạy trực tiếp trên trình duyệt (không cần cài server) để ôn thẻ Flashcards TOEIC theo từng Part và làm bài thi thử mô phỏng chuẩn 120 phút.
 
 ## Chức năng chính
 
-- Học thẻ theo từng Part (Part 1 đến Part 7), trộn ngẫu nhiên trong phạm vi từng Part và tự chuyển sang Part tiếp theo.
+- Học thẻ theo từng Part (Part 1 đến Part 7), hỗ trợ bật/tắt giữa trộn ngẫu nhiên trong từng Part và học tuần tự theo thứ tự câu.
 - Part 1 và Part 2 mặc định ẩn chữ để luyện nghe bằng băng MP3 gốc, có nút bật/tắt chữ nhanh (phím `T`) khi cần ôn từ khóa.
 - Part 6 và Part 7 ôn theo giao diện 2 cột (đoạn văn gốc bên trái, bộ câu hỏi bên phải), trộn theo từng cụm đoạn văn, chọn đáp án chấm tức thì kèm Skill nhận diện.
 - Tự động lưu tiến trình học, vị trí thẻ đang xem và hỗ trợ sao lưu / khôi phục ra file `.json`.
@@ -41,6 +43,8 @@ Tác giả: Mlee
 ```text
 toeic-mlee/
 ├── index.html
+├── manifest.json
+├── sw.js
 ├── README.md
 ├── .gitignore
 ├── css/
@@ -59,6 +63,10 @@ toeic-mlee/
 │   ├── 05-thi-thu-reading.png
 │   └── 06-ket-qua-990.png
 └── assets/
+    ├── icons/
+    │   ├── icon.svg
+    │   ├── icon-192.png
+    │   └── icon-512.png
     ├── audio/
     │   ├── test1.mp3
     │   └── test2.mp3
@@ -67,12 +75,30 @@ toeic-mlee/
         └── exam/
 ```
 
-## Cách chạy
+## Hướng dẫn vào link và cài trên điện thoại
 
-- Trên máy tính: mở trực tiếp file `index.html` bằng Chrome hoặc Edge.
-- Trên điện thoại (Android và iPhone): bật GitHub Pages cho nhánh `main` (thư mục gốc `/`), mở link web trên trình duyệt điện thoại rồi chọn **Thêm vào màn hình chính** (Android Chrome: menu 3 chấm -> Cài đặt ứng dụng; iPhone Safari: nút Chia sẻ -> Thêm vào MH chính) để dùng toàn màn hình như app.
+### 1. Học trực tiếp trên web
+- Mở đường dẫn: https://mylinh202.github.io/toeic-mlee/
+- Hoặc tải thư mục dự án về máy tính và mở trực tiếp file `index.html` bằng Chrome hoặc Edge.
 
-Phím tắt trong chế độ Học thẻ:
+### 2. Cài thành app trên điện thoại
+Lưu ý: copy link và mở bằng trình duyệt gốc (**Safari** trên iPhone hoặc **Chrome** trên Android), không mở qua trình duyệt tích hợp trong Zalo hoặc Messenger.
+
+Trên iPhone (Safari):
+1. Mở https://mylinh202.github.io/toeic-mlee/ bằng Safari.
+2. Bấm nút **Chia sẻ** (biểu tượng ô vuông có mũi tên hướng lên ở cạnh dưới).
+3. Chọn **Thêm vào MH chính** (Add to Home Screen).
+4. Bấm **Thêm** (Add) ở góc trên phải để đưa biểu tượng **TOEIC Mlee** ra màn hình chính.
+
+Trên Android (Google Chrome):
+1. Mở https://mylinh202.github.io/toeic-mlee/ bằng Chrome.
+2. Bấm biểu tượng cài ứng dụng ở góc trên phải giao diện web (hoặc bấm menu 3 chấm của Chrome -> **Thêm vào màn hình chính**).
+3. Chọn **Cài đặt** (Install) để thêm biểu tượng **TOEIC Mlee** ra màn hình chính.
+
+### 3. Mẹo dùng và phím tắt
+- Đồng bộ tiến trình giữa máy tính và điện thoại: bấm biểu tượng đĩa mềm ở góc trên phải -> **Sao lưu tiến trình (.json)** rồi gửi sang thiết bị kia chọn **Khôi phục tiến trình**.
+- Trên iPhone khi luyện nghe, nhớ gạt nút âm lượng bên hông máy sang chế độ có chuông.
+- Phím tắt trên máy tính (chế độ Học thẻ):
 - `Space`: lật thẻ
 - `H`: bật/tắt gợi ý Skill
 - `T`: hiện/ẩn chữ câu nghe Part 1-2
