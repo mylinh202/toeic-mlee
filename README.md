@@ -10,6 +10,7 @@ Link học trực tuyến: https://mylinh202.github.io/toeic-mlee/
 
 - Học thẻ theo từng Part (Part 1 đến Part 7), hỗ trợ bật/tắt giữa trộn ngẫu nhiên trong từng Part và học tuần tự theo thứ tự câu.
 - Part 1 và Part 2 mặc định ẩn chữ để luyện nghe bằng băng MP3 gốc, có nút bật/tắt chữ nhanh (phím `T`) khi cần ôn từ khóa.
+- Part 3 và Part 4 ôn theo cụm 3 câu chung 1 thanh phát băng MP3 gốc (kèm ảnh biểu đồ cho các câu có hình), chọn đáp án chấm tức thì không ngắt băng.
 - Part 6 và Part 7 ôn theo giao diện 2 cột (đoạn văn gốc bên trái, bộ câu hỏi bên phải), trộn theo từng cụm đoạn văn, chọn đáp án chấm tức thì kèm Skill nhận diện.
 - Tự động lưu tiến trình học, vị trí thẻ đang xem và hỗ trợ sao lưu / khôi phục ra file `.json`.
 - Hỗ trợ nạp thêm bộ đề `.json` mới qua nút Nạp JSON hoặc kéo thả vào trình duyệt.

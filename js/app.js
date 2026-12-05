@@ -34,9 +34,10 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       part: 1,
       queue: [],
       index: 0,
-      readingClusters: [],    // Part 6 & 7 passage clusters
+      readingClusters: [],    // Part 3, 4, 6, 7 clusters
       readingIdx: 0,
       readingPicks: {},       // { [cardId]: { chosen, wrong, hint } }
+      rdAudioKey: "",         // active cluster key so clicking answers keeps audio playing
       flipped: false,
       hintShown: false,
       filterMissed: false,
@@ -80,7 +81,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
             p.catch(() => {
               this.playing = false;
               if (onFail) onFail();
-              showToast("Nhấn nút Phát để nghe băng gốc");
+              showToast("Nhấn nút Phát để nghe");
             });
           }
         };
@@ -352,9 +353,17 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
     }
 
     function isReadingClusterMode(deck = currentDeck(), partNum = state.part) {
-      if (!deck || (Number(partNum) !== 6 && Number(partNum) !== 7)) return false;
-      const cards = getPartCards(deck, partNum);
-      return cards.some((c) => Array.isArray(c.passageImages) && c.passageImages.length > 0);
+      const p = Number(partNum);
+      if (!deck) return false;
+      const cards = getPartCards(deck, p);
+      if (p === 6 || p === 7) {
+        return cards.some((c) => Array.isArray(c.passageImages) && c.passageImages.length > 0);
+      }
+      if (p === 3 || p === 4) {
+        const cls = groupCardsByCluster(cards);
+        return cls.length > 0 && cls.some((cl) => cl.length > 1);
+      }
+      return false;
     }
 
     function buildPartQueue(doShuffle = state.shuffleEnabled) {
@@ -405,6 +414,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
 
     function selectPart(partNum, doShuffle = state.shuffleEnabled) {
       audioCtl.stop();
+      state.rdAudioKey = "";
       state.part = partNum;
       buildPartQueue(doShuffle);
       renderStudy();
@@ -570,7 +580,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       const hasMp3 = card.part <= 4 && card.audioFile && card.audioStart != null;
       audioBtn.classList.toggle("show", hasMp3 && (hideText || card.part === 2));
       audioBtn.classList.remove("playing");
-      $("fcAudioLbl").textContent = card.part === 1 ? "Nghe băng gốc A–D (S)" : "Nghe băng gốc (S)";
+      $("fcAudioLbl").textContent = card.part === 1 ? "Nghe A–D (S)" : "Nghe câu hỏi (S)";
 
       // Front text
       const frontEl = $("frontText");
@@ -640,27 +650,120 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       const lastQ = cluster[cluster.length - 1].q;
       const rangeLbl = firstQ === lastQ ? `Câu ${firstQ}` : `Câu ${firstQ}-${lastQ}`;
       const solvedInCl = cluster.filter((c) => state.readingPicks[c.id]?.chosen === c.ans || state.progress[c.id]?.status === "known").length;
-
+      const isListenCl = state.part === 3 || state.part === 4;
       const ordTag = state.shuffleEnabled ? "Đang trộn" : "Tuần tự";
-      $("partTitle").textContent = `Part ${state.part} · Đoạn ${state.readingIdx + 1} / ${totalCl} · ${ordTag} (${solvedInCl}/${cluster.length})`;
-      $("rdPassageTitle").textContent = `PART ${state.part} · ĐOẠN VĂN GỐC (${rangeLbl})`;
-      const imgs = cluster[0].passageImages || [];
-      $("rdPassageMeta").textContent = imgs.length > 1 ? `${imgs.length} trang · Cuộn để đọc` : "Đọc liền mạch câu trước & câu sau";
 
+      $("partTitle").textContent = `Part ${state.part} · Đoạn ${state.readingIdx + 1} / ${totalCl} · ${ordTag} (${solvedInCl}/${cluster.length})`;
+
+      const rdEl = $("readingStudy");
+      const leftPanel = $("rdLeftPanel");
       const pSlot = $("rdPassageSlot");
-      pSlot.innerHTML = "";
-      imgs.forEach((src) => {
-        const img = document.createElement("img");
-        img.src = fixMediaPath(src);
-        img.className = "media-img";
-        img.alt = `Passage ${rangeLbl}`;
-        pSlot.appendChild(img);
-      });
+      const clusterKey = `${state.deckId}_p${state.part}_${firstQ}_${lastQ}`;
+      const graphic = isListenCl ? (cluster.find((c) => c.graphic)?.graphic || null) : null;
+      const passageImgs = isListenCl ? [] : (cluster[0].passageImages || []);
+      const showLeft = isListenCl ? !!graphic : passageImgs.length > 0;
+
+      leftPanel.style.display = showLeft ? "flex" : "none";
+      rdEl.classList.toggle("single-col", !showLeft);
+      rdEl.classList.toggle("listen-split", isListenCl && showLeft);
+
+      // Rebuild audio bar & media ONLY when entering a new cluster so clicking answers doesn't cut audio!
+      if (state.rdAudioKey !== clusterKey) {
+        audioCtl.stop();
+        state.rdAudioKey = clusterKey;
+        $("rdLeftAudioSlot").innerHTML = "";
+        $("rdRightAudioSlot").innerHTML = "";
+        pSlot.innerHTML = "";
+
+        if (isListenCl) {
+          const audioFile = fixMediaPath(cluster[0].audioFile);
+          const aStart = cluster[0].audioStart;
+          const aEnd = cluster[0].audioEnd;
+          const durSec = (aStart != null && aEnd != null) ? Math.max(1, Math.round(aEnd - aStart)) : 0;
+          const labelType = state.part === 3 ? "Hội thoại" : "Bài nói";
+
+          const bar = document.createElement("div");
+          bar.className = "audio-bar";
+          bar.innerHTML = `
+            <button id="rdPlayBtn" class="audio-play-btn" type="button" title="Phát / Tạm dừng (S)">${SVG.playSm}</button>
+            <div class="audio-info">
+              <div class="audio-info-top">
+                <span id="rdAudioTxt">${labelType} · ${rangeLbl}</span>
+                <span id="rdAudioTime">00:00 / ${fmtMMSS(durSec)}</span>
+              </div>
+              <div class="audio-track"><div id="rdAudioProg" class="audio-prog"></div></div>
+            </div>
+            <span class="audio-tag">Phím S</span>`;
+
+          const host = showLeft ? $("rdLeftAudioSlot") : $("rdRightAudioSlot");
+          host.appendChild(bar);
+
+          $("rdPlayBtn").onclick = () => {
+            const pb = $("rdPlayBtn");
+            if (audioCtl.playing) {
+              audioCtl.stop();
+              if (pb) pb.innerHTML = SVG.playSm;
+              const txt = $("rdAudioTxt");
+              if (txt) txt.textContent = `Tạm dừng ${labelType} ${rangeLbl}`;
+              return;
+            }
+            if (!audioFile || aStart == null) {
+              showToast("Đề này không có file MP3 kèm theo");
+              return;
+            }
+            if (pb) pb.innerHTML = SVG.pauseSm;
+            const txt = $("rdAudioTxt");
+            if (txt) txt.textContent = `Đang phát ${labelType} ${rangeLbl}...`;
+            audioCtl.playSegment(audioFile, aStart, aEnd, {
+              onFail: () => {
+                if (pb) pb.innerHTML = SVG.playSm;
+                if (txt) txt.textContent = `Nhấn Phát để nghe ${labelType} ${rangeLbl}`;
+              },
+              onTick: (cur) => {
+                const elap = Math.max(0, cur - aStart);
+                const pct = Math.min(100, (elap / Math.max(1, aEnd - aStart)) * 100);
+                const prog = $("rdAudioProg");
+                const tEl = $("rdAudioTime");
+                if (prog) prog.style.width = `${pct}%`;
+                if (tEl) tEl.textContent = `${fmtMMSS(elap)} / ${fmtMMSS(durSec)}`;
+              },
+              onEnd: (finished) => {
+                if (pb) pb.innerHTML = SVG.playSm;
+                if (finished && txt) txt.textContent = `Đã phát xong ${rangeLbl} (Bấm để nghe lại)`;
+              }
+            });
+          };
+
+          if (graphic) {
+            $("rdPassageTitle").textContent = `PART ${state.part} · BIỂU ĐỒ (${rangeLbl})`;
+            $("rdPassageMeta").textContent = "Âm thanh";
+            const img = document.createElement("img");
+            img.src = fixMediaPath(graphic);
+            img.className = "media-img";
+            img.alt = `Graphic ${rangeLbl}`;
+            pSlot.appendChild(img);
+          }
+        } else {
+          $("rdPassageTitle").textContent = `PART ${state.part} · ĐOẠN VĂN GỐC (${rangeLbl})`;
+          $("rdPassageMeta").textContent = passageImgs.length > 1 ? `${passageImgs.length} trang · Cuộn để đọc` : "Đọc liền mạch câu trước & câu sau";
+          passageImgs.forEach((src) => {
+            const img = document.createElement("img");
+            img.src = fixMediaPath(src);
+            img.className = "media-img";
+            img.alt = `Passage ${rangeLbl}`;
+            pSlot.appendChild(img);
+          });
+        }
+      }
 
       $("rdQuestionsTitle").textContent = state.part === 6
         ? `${cluster.length} CHỖ TRỐNG TRONG ĐOẠN`
-        : `${cluster.length} CÂU HỎI CỦA ĐOẠN (${rangeLbl})`;
-      $("rdQuestionsMeta").textContent = "Chọn đáp án để chấm & mở Skill tức thì";
+        : (isListenCl
+          ? `${cluster.length} CÂU HỎI CỦA ${state.part === 3 ? "HỘI THOẠI" : "BÀI NÓI"} (${rangeLbl})`
+          : `${cluster.length} CÂU HỎI CỦA ĐOẠN (${rangeLbl})`);
+      $("rdQuestionsMeta").textContent = isListenCl
+        ? "Nghe băng · Chọn đáp án để chấm & mở Skill"
+        : "Chọn đáp án để chấm & mở Skill tức thì";
 
       const qSlot = $("rdQuestionsSlot");
       qSlot.innerHTML = "";
@@ -823,11 +926,11 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         if (audioCtl.playing) {
           audioCtl.stop();
           $("fcAudioBtn").classList.remove("playing");
-          $("fcAudioLbl").textContent = "Nghe băng gốc (S)";
+          $("fcAudioLbl").textContent = card.part === 1 ? "Nghe A–D (S)" : "Nghe câu hỏi (S)";
           return;
         }
         $("fcAudioBtn").classList.add("playing");
-        $("fcAudioLbl").textContent = "Đang phát băng...";
+        $("fcAudioLbl").textContent = "Đang phát...";
         audioCtl.playSegment(card.audioFile, card.audioStart, card.audioEnd, {
           onEnd: () => {
             $("fcAudioBtn").classList.remove("playing");
@@ -1240,7 +1343,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
           <button id="examPlayBtn" class="audio-play-btn" type="button" ${canPlay ? "" : "disabled"}>${SVG.playSm}</button>
           <div class="audio-info">
             <div class="audio-info-top">
-              <span id="examAudioTxt">${alreadyPlayed && ex.audioMode === "strict" ? "Đã phát xong 1 lượt (chuẩn thi thật)" : `Băng gốc Part ${unit.part} · ${qRange}`}</span>
+              <span id="examAudioTxt">${alreadyPlayed && ex.audioMode === "strict" ? "Đã phát xong 1 lượt (chuẩn thi thật)" : `Audio Part ${unit.part} · ${qRange}`}</span>
               <span id="examAudioTime">00:00 / ${fmtMMSS(durSec)}</span>
             </div>
             <div class="audio-track"><div id="examAudioProg" class="audio-prog"></div></div>
@@ -1437,7 +1540,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         b.textContent = q.examNo;
         b.onclick = () => {
           if (isL && ex.audioMode === "strict") {
-            if (uIdx !== ex.unitIdx) showToast("Đang làm bài Nghe — tự chuyển câu theo băng gốc");
+            if (uIdx !== ex.unitIdx) showToast("Đang làm bài Nghe — tự chuyển câu theo audio");
             return;
           }
           ex.unitIdx = uIdx;
@@ -1610,6 +1713,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
     // ========= MODE SWITCHING & IMPORT =========
     function switchMode(mode) {
       audioCtl.stop();
+      state.rdAudioKey = "";
       if (state.mode === "exam" && state.exam && mode === "study") {
         stopExamTimer();
         saveActiveExam();
@@ -1715,6 +1819,8 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       selectPart(parts[0] || 1);
     };
     $("btnRetryPart").onclick = () => {
+      audioCtl.stop();
+      state.rdAudioKey = "";
       state.filterMissed = false;
       getPartCards(currentDeck(), state.part).forEach((c) => {
         if (state.progress[c.id]) state.progress[c.id].status = undefined;
@@ -1725,25 +1831,33 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       renderStudy();
     };
 
-    // Reading Cluster Study controls (Part 6 & Part 7)
+    // Cluster Study controls (Part 3, 4, 6, 7)
     $("btnRdPrev").onclick = () => {
       if (state.readingIdx <= 0) return;
+      audioCtl.stop();
+      state.rdAudioKey = "";
       state.readingIdx -= 1;
       saveSession();
       renderStudy();
     };
     $("btnRdNext").onclick = () => {
+      audioCtl.stop();
+      state.rdAudioKey = "";
       state.readingIdx += 1;
       saveSession();
       renderStudy();
     };
     $("btnRdShuffle").onclick = () => {
+      audioCtl.stop();
+      state.rdAudioKey = "";
       state.shuffleEnabled = !state.shuffleEnabled;
       buildPartQueue(state.shuffleEnabled);
       renderStudy();
       showToast(state.shuffleEnabled ? `Đã bật trộn các đoạn Part ${state.part}` : `Đã chuyển Part ${state.part} sang tuần tự`);
     };
     $("btnRdFilter").onclick = () => {
+      audioCtl.stop();
+      state.rdAudioKey = "";
       state.filterMissed = !state.filterMissed;
       buildPartQueue(state.shuffleEnabled);
       renderStudy();
@@ -1845,8 +1959,14 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       else if (e.key.toLowerCase() === "h") {
         state.hintShown = !state.hintShown;
         $("hintBox").classList.toggle("show", state.hintShown);
-      } else if (e.key.toLowerCase() === "s") playFlashcardAudio(null, state.flipped);
-      else if (e.key.toLowerCase() === "f") toggleStar();
+      } else if (e.key.toLowerCase() === "s") {
+        if (isReadingClusterMode() && (state.part === 3 || state.part === 4)) {
+          const pb = $("rdPlayBtn");
+          if (pb) pb.click();
+        } else {
+          playFlashcardAudio(null, state.flipped);
+        }
+      } else if (e.key.toLowerCase() === "f") toggleStar();
       else if (e.key.toLowerCase() === "t") {
         state.peekCurrent = !state.peekCurrent;
         renderStudy();
