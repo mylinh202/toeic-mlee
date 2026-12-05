@@ -23,6 +23,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       order: '<svg class="ico" viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>',
       shuffleSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>',
       orderSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>',
+      docSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
     };
 
     const $ = (id) => document.getElementById(id);
@@ -38,6 +39,9 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       readingIdx: 0,
       readingPicks: {},       // { [cardId]: { chosen, wrong, hint } }
       rdAudioKey: "",         // active cluster key so clicking answers keeps audio playing
+      rdTranscriptModel: null,// { parsedLines, lineWordOffsets, words, wordEls, lineEls, dStart, dEnd, aEnd, lastWi, lastLi, glossBuilt }
+      showTranscript: false,  // show/hide listening transcript in Part 3-4 study
+      showGloss: false,       // show/hide phrase-first Vietnamese gloss across all study parts
       flipped: false,
       hintShown: false,
       filterMissed: false,
@@ -61,6 +65,29 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       onTickCb: null,
       playing: false,
       currentSrc: "",
+      rafId: null,
+      startRaf() {
+        this.stopRaf();
+        const step = () => {
+          if (!this.playing || this.endAt == null) return;
+          const t = this.el.currentTime;
+          if (this.onTickCb) this.onTickCb(t);
+          if (t >= this.endAt) {
+            const cb = this.onEndCb;
+            this.stop();
+            if (cb) cb(true);
+            return;
+          }
+          this.rafId = requestAnimationFrame(step);
+        };
+        this.rafId = requestAnimationFrame(step);
+      },
+      stopRaf() {
+        if (this.rafId != null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+      },
       playSegment(file, start, end, { onTick, onEnd, onFail } = {}) {
         this.stop();
         if (!file || start == null || end == null) {
@@ -77,9 +104,11 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
           } catch {}
           const p = this.el.play();
           this.playing = true;
+          this.startRaf();
           if (p && p.catch) {
             p.catch(() => {
               this.playing = false;
+              this.stopRaf();
               if (onFail) onFail();
               showToast("Nhấn nút Phát để nghe");
             });
@@ -87,6 +116,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         };
         this.el.onerror = () => {
           this.playing = false;
+          this.stopRaf();
           this.currentSrc = "";
           if (onFail) onFail();
           showToast("Không tải được file âm thanh");
@@ -105,6 +135,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         return true;
       },
       stop() {
+        this.stopRaf();
         this.el.onloadedmetadata = null;
         this.el.onerror = null;
         this.el.pause();
@@ -149,6 +180,385 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // Phrase-first offline Vietnamese gloss lookup (5..2 words, then key single words)
+    function normGlossTok(raw) {
+      return String(raw || "")
+        .replace(/^[^A-Za-zÀ-ỹ0-9'-]+|[^A-Za-zÀ-ỹ0-9'-]+$/g, "")
+        .replace(/[’‘]/g, "'")
+        .toLowerCase();
+    }
+
+    const GLOSS_SKIP_EASY = new Set([
+      "open","opened","opening","visit","page","teeth","able","question","questions","bottom",
+      "online","link","phone","email","name","call","year","week","month","today","tomorrow",
+      "office","room","store","shop","school","hotel","city","world","place","part","group",
+      "friend","family","money","water","food","music","movie","book","table","chair","door",
+      "window","car","bus","train","plane","road","street","park","house","home","floor","wall",
+      "paper","letter","number","price","free","full","large","small","short","long","fast","slow",
+      "easy","hard","happy","sorry","nice","fine","true","wrong","early","late","young","old"
+    ]);
+
+    function shortGloss(v) {
+      if (!v) return null;
+      return String(v).split(" / ")[0].trim();
+    }
+
+    function lookupWordGloss(raw) {
+      const dict = window.TOEIC_WORDS;
+      if (!dict) return null;
+      const w = normGlossTok(raw);
+      if (!w || w.length < 4 || /^\d+$/.test(w) || GLOSS_SKIP_EASY.has(w)) return null;
+      if (dict[w]) return shortGloss(dict[w]);
+      if (w.endsWith("ies") && w.length > 4 && !GLOSS_SKIP_EASY.has(w.slice(0, -3) + "y") && dict[w.slice(0, -3) + "y"]) return shortGloss(dict[w.slice(0, -3) + "y"]);
+      if (w.endsWith("es") && w.length > 4 && !GLOSS_SKIP_EASY.has(w.slice(0, -2)) && dict[w.slice(0, -2)]) return shortGloss(dict[w.slice(0, -2)]);
+      if (w.endsWith("s") && w.length > 4 && !w.endsWith("ss") && !GLOSS_SKIP_EASY.has(w.slice(0, -1)) && dict[w.slice(0, -1)]) return shortGloss(dict[w.slice(0, -1)]);
+      if (w.endsWith("ied") && w.length > 4 && dict[w.slice(0, -3) + "y"]) return shortGloss(dict[w.slice(0, -3) + "y"]);
+      if (w.endsWith("ed") && w.length > 5) {
+        const b = w.slice(0, -2);
+        if (!GLOSS_SKIP_EASY.has(b) && dict[b]) return shortGloss(dict[b]);
+        if (!GLOSS_SKIP_EASY.has(b + "e") && dict[b + "e"]) return shortGloss(dict[b + "e"]);
+        if (b.length > 2 && b[b.length - 1] === b[b.length - 2] && dict[b.slice(0, -1)]) return shortGloss(dict[b.slice(0, -1)]);
+      }
+      if (w.endsWith("ing") && w.length > 5) {
+        const b = w.slice(0, -3);
+        if (!GLOSS_SKIP_EASY.has(b) && dict[b]) return shortGloss(dict[b]);
+        if (!GLOSS_SKIP_EASY.has(b + "e") && dict[b + "e"]) return shortGloss(dict[b + "e"]);
+        if (b.length > 2 && b[b.length - 1] === b[b.length - 2] && dict[b.slice(0, -1)]) return shortGloss(dict[b.slice(0, -1)]);
+      }
+      if (w.endsWith("ly") && w.length > 5 && dict[w.slice(0, -2)]) return shortGloss(dict[w.slice(0, -2)]);
+      return null;
+    }
+
+    function renderGlossedHtml(text, wrapTokenFn = null) {
+      const str = String(text || "");
+      const tokens = str.match(/\S+/g) || [];
+      if (!tokens.length) return "";
+      if (!state.showGloss) {
+        return tokens.map((tok, i) => (wrapTokenFn ? wrapTokenFn(tok, i) : escapeHtml(tok))).join(" ");
+      }
+      const phrases = window.TOEIC_PHRASES || {};
+      const norms = tokens.map(normGlossTok);
+      const out = [];
+      let i = 0;
+      while (i < tokens.length) {
+        let matchedLen = 0;
+        let matchedVi = null;
+        const maxLen = Math.min(5, tokens.length - i);
+        for (let len = maxLen; len >= 2; len--) {
+          let crossesBreak = false;
+          for (let k = 0; k < len - 1; k++) {
+            if (/[.!?;:]$/.test(tokens[i + k])) { crossesBreak = true; break; }
+          }
+          if (crossesBreak) continue;
+          const cand = norms.slice(i, i + len).join(" ");
+          if (phrases[cand]) {
+            matchedLen = len;
+            matchedVi = phrases[cand];
+            break;
+          }
+        }
+        if (matchedLen > 0) {
+          const inner = [];
+          for (let k = 0; k < matchedLen; k++) {
+            const idx = i + k;
+            inner.push(wrapTokenFn ? wrapTokenFn(tokens[idx], idx) : escapeHtml(tokens[idx]));
+          }
+          out.push(`<ruby class="gl"><span class="gl-base">${inner.join(" ")}</span><rt>${escapeHtml(matchedVi)}</rt></ruby>`);
+          i += matchedLen;
+          continue;
+        }
+        const singleVi = lookupWordGloss(tokens[i]);
+        const tokHtml = wrapTokenFn ? wrapTokenFn(tokens[i], i) : escapeHtml(tokens[i]);
+        if (singleVi) {
+          out.push(`<ruby class="gl"><span class="gl-base">${tokHtml}</span><rt>${escapeHtml(singleVi)}</rt></ruby>`);
+        } else {
+          out.push(tokHtml);
+        }
+        i += 1;
+      }
+      return out.join(" ");
+    }
+
+    function updateGlossButton() {
+      const btn = $("btnGlossGlobal");
+      if (!btn) return;
+      btn.classList.toggle("active", state.showGloss);
+      btn.title = state.showGloss
+        ? "Đang bật dịch cụm từ khó (Bấm hoặc G để tắt)"
+        : "Bật dịch cụm từ khó bên dưới chữ (G)";
+    }
+
+    function renderTranscriptSlotHtml() {
+      const m = state.rdTranscriptModel;
+      const tSlot = $("rdTranscriptSlot");
+      if (!m || !tSlot || !Array.isArray(m.parsedLines)) return;
+      const prevWi = m.lastWi;
+      const prevLi = m.lastLi;
+      const lineHtmls = m.parsedLines.map((pl, li) => {
+        const spkHtml = pl.spk ? `<span class="t-spk">${escapeHtml(pl.spk)}</span>` : "";
+        const baseWi = m.lineWordOffsets[li] || 0;
+        const wHtml = renderGlossedHtml(pl.body, (tok, ti) => `<span class="t-w" data-wi="${baseWi + ti}">${escapeHtml(tok)}</span>`);
+        return `<div class="t-line" data-li="${li}">${spkHtml}${wHtml}</div>`;
+      });
+      tSlot.innerHTML = lineHtmls.join("");
+      m.wordEls = Array.from(tSlot.querySelectorAll(".t-w"));
+      m.lineEls = Array.from(tSlot.querySelectorAll(".t-line"));
+      m.glossBuilt = state.showGloss;
+      m.lastWi = -1;
+      m.lastLi = -1;
+      if (prevLi >= 0 && m.lineEls[prevLi]) {
+        m.lineEls[prevLi].classList.add("active");
+        m.lastLi = prevLi;
+      }
+      if (prevWi >= 0 && m.wordEls[prevWi]) {
+        m.wordEls[prevWi].classList.add("w-hl");
+        m.lastWi = prevWi;
+      }
+    }
+
+    // Live word highlight controller for Web Speech TTS
+    const ttsHl = {
+      el: null,
+      origText: "",
+      timer: null,
+      fallbackDelay: null,
+      boundaryFired: false,
+      cachedVoice: null,
+      pickBestVoice() {
+        if (!("speechSynthesis" in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return this.cachedVoice;
+        const enVoices = voices.filter((v) => /^en([-_]|$)/i.test(v.lang || ""));
+        if (!enVoices.length) return null;
+
+        const score = (v) => {
+          const name = (v.name || "").toLowerCase();
+          const lang = (v.lang || "").toLowerCase().replace("_", "-");
+          let s = 0;
+          if (lang === "en-us") s += 30;
+          else if (lang === "en-gb") s += 24;
+          else if (lang === "en-au" || lang === "en-ca") s += 16;
+          else s += 5;
+
+          if (name.includes("natural") && name.includes("online")) s += 120;
+          else if (name.includes("natural") || name.includes("neural") || name.includes("enhanced") || name.includes("premium")) s += 90;
+
+          if (/\b(ava|aria|emma|jenny|andrew|brian|guy|sonia|ryan)\b/.test(name)) s += 45;
+          if (name.includes("google us english")) s += 110;
+          else if (name.includes("google uk english")) s += 100;
+          else if (name.includes("google") && name.includes("english")) s += 85;
+          if (/\b(samantha|allison|alex|daniel|karen|moira|nicky)\b/.test(name)) s += 75;
+          if (/\b(david|mark|george|hazel|zira)\b/.test(name) && !name.includes("natural")) s -= 15;
+          return s;
+        };
+
+        enVoices.sort((a, b) => score(b) - score(a));
+        this.cachedVoice = enVoices[0];
+        return this.cachedVoice;
+      },
+      stop() {
+        if (this.timer) { clearTimeout(this.timer); this.timer = null; }
+        if (this.fallbackDelay) { clearTimeout(this.fallbackDelay); this.fallbackDelay = null; }
+        this._utt = null;
+        if ("speechSynthesis" in window) {
+          try { window.speechSynthesis.cancel(); } catch {}
+        }
+        if (this.el) {
+          this.el.textContent = this.origText;
+          this.el = null;
+          this.origText = "";
+        }
+        this.boundaryFired = false;
+      },
+      speak(spokenText, targetEl) {
+        this.stop();
+        if (!spokenText || !("speechSynthesis" in window)) return;
+        let spans = [];
+        let wordMeta = [];
+        if (targetEl && targetEl.style.display !== "none" && targetEl.textContent && !targetEl.querySelector("ruby")) {
+          const full = targetEl.textContent;
+          const idxInFull = full.indexOf(spokenText);
+          const prefix = idxInFull >= 0 ? full.slice(0, idxInFull) : "";
+          const body = idxInFull >= 0 ? full.slice(idxInFull, idxInFull + spokenText.length) : full;
+          const suffix = idxInFull >= 0 ? full.slice(idxInFull + spokenText.length) : "";
+          this.el = targetEl;
+          this.origText = full;
+
+          let html = escapeHtml(prefix);
+          let pos = 0;
+          const re = /\S+/g;
+          let m;
+          let wi = 0;
+          while ((m = re.exec(body)) !== null) {
+            if (m.index > pos) html += escapeHtml(body.slice(pos, m.index));
+            html += `<span class="tts-w" data-wi="${wi}">${escapeHtml(m[0])}</span>`;
+            wordMeta.push({ start: m.index, end: m.index + m[0].length });
+            wi++;
+            pos = m.index + m[0].length;
+          }
+          if (pos < body.length) html += escapeHtml(body.slice(pos));
+          html += escapeHtml(suffix);
+          targetEl.innerHTML = html;
+          spans = Array.from(targetEl.querySelectorAll(".tts-w"));
+        }
+
+        let activeWi = -1;
+        const setWord = (idx) => {
+          if (idx < 0 || idx >= spans.length || idx === activeWi) return;
+          if (activeWi >= 0 && spans[activeWi]) spans[activeWi].classList.remove("w-hl");
+          spans[idx].classList.add("w-hl");
+          activeWi = idx;
+        };
+
+        const u = new SpeechSynthesisUtterance(spokenText);
+        this._utt = u;
+        const bestVoice = this.pickBestVoice();
+        if (bestVoice) {
+          u.voice = bestVoice;
+          u.lang = bestVoice.lang || "en-US";
+        } else {
+          u.lang = "en-US";
+        }
+        u.rate = 0.94;
+        u.pitch = 1.0;
+
+        const clearFallback = () => {
+          if (this.timer) { clearTimeout(this.timer); this.timer = null; }
+          if (this.fallbackDelay) { clearTimeout(this.fallbackDelay); this.fallbackDelay = null; }
+        };
+
+        // Start weighted fallback ONLY after audio actually begins AND only if voice never emits onboundary
+        u.onstart = () => {
+          if (spans.length === 0) return;
+          const isSingleWord = spans.length === 1;
+          if (isSingleWord) {
+            setWord(0);
+            return;
+          }
+          // Wait 850ms post-onstart so Edge Natural voices' real onboundary always wins with 0ms drift
+          this.fallbackDelay = setTimeout(() => {
+            if (this.boundaryFired || !this.el) return;
+            const weights = wordMeta.map((w) => Math.max(2, (w.end - w.start)) + 1.6);
+            const scheduleNext = (idx) => {
+              if (this.boundaryFired || !this.el || idx >= spans.length) return;
+              setWord(idx);
+              const durMs = Math.max(150, Math.min(460, Math.round(weights[idx] * 48)));
+              this.timer = setTimeout(() => scheduleNext(idx + 1), durMs);
+            };
+            scheduleNext(0);
+          }, 850);
+        };
+        u.onboundary = (ev) => {
+          if (ev.name && ev.name !== "word") return;
+          this.boundaryFired = true;
+          clearFallback();
+          const ci = ev.charIndex || 0;
+          let found = 0;
+          for (let i = 0; i < wordMeta.length; i++) {
+            if (ci >= wordMeta[i].start) found = i;
+            if (ci < wordMeta[i].end) break;
+          }
+          setWord(found);
+        };
+        const finish = () => {
+          clearFallback();
+          this._utt = null;
+          if (this.el) {
+            this.el.textContent = this.origText;
+            this.el = null;
+            this.origText = "";
+          }
+        };
+        u.onend = finish;
+        u.onerror = finish;
+        window.speechSynthesis.speak(u);
+      }
+    };
+
+    function clearListenHighlights() {
+      const m = state.rdTranscriptModel;
+      if (m) {
+        if (m.lastWi >= 0 && m.wordEls[m.lastWi]) m.wordEls[m.lastWi].classList.remove("w-hl");
+        if (m.lastLi >= 0 && m.lineEls[m.lastLi]) m.lineEls[m.lastLi].classList.remove("active");
+        m.lastWi = -1;
+        m.lastLi = -1;
+      }
+      document.querySelectorAll("#rdQuestionsSlot .rd-card.speaking-q").forEach((el) => el.classList.remove("speaking-q"));
+      document.querySelectorAll("#frontOptions .opt-btn.speaking").forEach((el) => el.classList.remove("speaking"));
+      const ft = $("frontText");
+      if (ft) ft.classList.remove("speaking");
+    }
+
+    function updateTranscriptHighlight(cur) {
+      const m = state.rdTranscriptModel;
+      if (!m) return;
+      const qCards = Array.from(document.querySelectorAll("#rdQuestionsSlot .rd-card"));
+      qCards.forEach((c) => c.classList.remove("speaking-q"));
+
+      if (cur >= m.dStart - 0.05 && cur <= m.dEnd + 0.05 && m.words.length > 0) {
+        // Find word whose exact [tStart, tEnd] covers current playback time
+        let wi = -1;
+        for (let i = 0; i < m.words.length; i++) {
+          const w = m.words[i];
+          if (cur >= w.tStart && cur <= w.tEnd) { wi = i; break; }
+          if (cur < w.tStart) {
+            // Inside a brief pause between speaker turns -> keep previous line lit, wait on word
+            wi = i > 0 ? i - 1 : 0;
+            break;
+          }
+        }
+        if (wi < 0) wi = m.words.length - 1;
+        const li = m.words[wi].li;
+        if (m.lastWi !== wi) {
+          if (m.lastWi >= 0 && m.wordEls[m.lastWi]) m.wordEls[m.lastWi].classList.remove("w-hl");
+          if (m.wordEls[wi]) m.wordEls[wi].classList.add("w-hl");
+          m.lastWi = wi;
+        }
+        if (m.lastLi !== li) {
+          if (m.lastLi >= 0 && m.lineEls[m.lastLi]) m.lineEls[m.lastLi].classList.remove("active");
+          const lineEl = m.lineEls[li];
+          if (lineEl) {
+            lineEl.classList.add("active");
+            const slot = $("rdTranscriptSlot");
+            if (slot && slot.classList.contains("show")) {
+              const targetTop = lineEl.offsetTop - slot.offsetTop - Math.max(20, (slot.clientHeight - lineEl.offsetHeight) / 2);
+              slot.scrollTo({ top: Math.max(0, targetTop), behavior: "smooth" });
+            }
+          }
+          m.lastLi = li;
+        }
+      } else if (cur > m.dEnd + 0.05 && cur <= m.aEnd + 0.5) {
+        if (m.lastWi >= 0 && m.wordEls[m.lastWi]) m.wordEls[m.lastWi].classList.remove("w-hl");
+        if (m.lastLi >= 0 && m.lineEls[m.lastLi]) m.lineEls[m.lastLi].classList.remove("active");
+        m.lastWi = -1;
+        m.lastLi = -1;
+        if (qCards.length > 0) {
+          let qi = -1;
+          if (Array.isArray(m.questionTimes) && m.questionTimes.length === qCards.length) {
+            for (let i = 0; i < m.questionTimes.length; i++) {
+              if (cur >= m.questionTimes[i][0] && cur <= m.questionTimes[i][1] + 0.3) { qi = i; break; }
+            }
+          } else {
+            const qr = Math.max(0, Math.min(0.9999, (cur - m.dEnd) / Math.max(1, m.aEnd - m.dEnd)));
+            qi = Math.min(qCards.length - 1, Math.floor(qr * qCards.length));
+          }
+          if (qi >= 0 && qCards[qi]) qCards[qi].classList.add("speaking-q");
+        }
+      } else {
+        if (m.lastWi >= 0 && m.wordEls[m.lastWi]) m.wordEls[m.lastWi].classList.remove("w-hl");
+        if (m.lastLi >= 0 && m.lineEls[m.lastLi]) m.lineEls[m.lastLi].classList.remove("active");
+        m.lastWi = -1;
+        m.lastLi = -1;
+      }
+    }
+
     // ========= PERSISTENCE =========
     function loadProgress() {
       try { state.progress = JSON.parse(localStorage.getItem(KEY_PROGRESS) || "{}"); }
@@ -170,6 +580,8 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         filterMissed: state.filterMissed,
         shuffleEnabled: state.shuffleEnabled,
         blindListening: state.blindListening,
+        showTranscript: state.showTranscript,
+        showGloss: state.showGloss,
         updatedAt: Date.now(),
       };
       localStorage.setItem(KEY_SESSION, JSON.stringify(payload));
@@ -345,7 +757,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         const isDone = cards.length > 0 && known === cards.length;
         const btn = document.createElement("button");
         btn.className = "p-chip" + (p === state.part ? " active" : (isDone ? " done" : ""));
-        btn.innerHTML = `<span>P${p}</span>${isDone && p !== state.part ? SVG.checkSm : ""}`;
+        btn.innerHTML = `<span>Part ${p}</span><span class="p-chip-cnt">${isDone && p !== state.part ? SVG.checkSm : `${known}/${cards.length}`}</span>`;
         btn.title = `Part ${p} (${known}/${cards.length} đã nhớ)`;
         btn.onclick = () => selectPart(p);
         bar.appendChild(btn);
@@ -414,7 +826,10 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
 
     function selectPart(partNum, doShuffle = state.shuffleEnabled) {
       audioCtl.stop();
+      ttsHl.stop();
+      clearListenHighlights();
       state.rdAudioKey = "";
+      state.rdTranscriptModel = null;
       state.part = partNum;
       buildPartQueue(doShuffle);
       renderStudy();
@@ -428,6 +843,8 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         state.filterMissed = !!sess.filterMissed;
         state.shuffleEnabled = sess.shuffleEnabled !== false;
         state.blindListening = sess.blindListening !== false;
+        state.showTranscript = !!sess.showTranscript;
+        state.showGloss = !!sess.showGloss;
         state.readingPicks = sess.readingPicks && typeof sess.readingPicks === "object" ? sess.readingPicks : {};
         const deck = currentDeck();
         const cardMap = new Map((deck.cards || []).map((c) => [c.id, c]));
@@ -471,19 +888,23 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         : "Đang hiện chữ Part 1–2 (Bấm để ẩn chữ luyện nghe)";
     }
 
-    function renderStudy() {
+    function renderStudy(autoPlay = false) {
       const deck = currentDeck();
       if (!deck) return;
       renderDeckSelect();
       renderPartBar();
       updateBlindIcons();
+      updateGlossButton();
 
       const allPartCards = getPartCards(deck, state.part);
       const knownCount = allPartCards.filter((c) => state.progress[c.id]?.status === "known").length;
       const missedCount = allPartCards.filter((c) => state.progress[c.id]?.status === "missed").length;
+      const deckTotal = (deck.cards || []).length;
       const deckKnown = (deck.cards || []).filter((c) => state.progress[c.id]?.status === "known").length;
 
-      $("fcDeckTotal").textContent = `Tổng đề: ${deckKnown}/${(deck.cards || []).length} đã nhớ`;
+      $("fcDeckTotal").textContent = `${deckKnown}/${deckTotal}`;
+      const deckPct = deckTotal ? Math.round((deckKnown / deckTotal) * 100) : 0;
+      if ($("sbDeckFill")) $("sbDeckFill").style.width = `${deckPct}%`;
       $("statKnown").textContent = `Đã nhớ: ${knownCount}`;
       $("statLearning").textContent = `Đang học: ${missedCount}`;
       $("btnFilterMissed").classList.toggle("active", state.filterMissed);
@@ -501,8 +922,11 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         ? (state.readingClusters.length === 0 || state.readingIdx >= state.readingClusters.length)
         : (state.queue.length === 0 || state.index >= state.queue.length);
 
+      const isP34Active = rdMode && !isDone && (state.part === 3 || state.part === 4);
       $("studyStage").classList.toggle("wide", rdMode && !isDone);
       $("fcMetaRow").classList.toggle("wide", rdMode && !isDone);
+      $("fcMetaRow").classList.toggle("hidden", isP34Active);
+      $("readingStudy").classList.toggle("one-page", isP34Active);
 
       if (isDone) {
         $("cardScene").style.display = "none";
@@ -536,10 +960,11 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         $("controlsBar").style.display = "none";
         $("completeBox").classList.remove("show");
         $("readingStudy").classList.add("show");
-        renderReadingCluster();
+        renderReadingCluster(autoPlay);
         return;
       }
 
+      ttsHl.stop();
       $("readingStudy").classList.remove("show");
       $("cardScene").style.display = "block";
       $("controlsBar").style.display = "flex";
@@ -580,7 +1005,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       const hasMp3 = card.part <= 4 && card.audioFile && card.audioStart != null;
       audioBtn.classList.toggle("show", hasMp3 && (hideText || card.part === 2));
       audioBtn.classList.remove("playing");
-      $("fcAudioLbl").textContent = card.part === 1 ? "Nghe A–D (S)" : "Nghe câu hỏi (S)";
+      $("fcAudioLbl").textContent = "Nghe (S)";
 
       // Front text
       const frontEl = $("frontText");
@@ -589,7 +1014,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         frontEl.style.display = "none";
       } else {
         frontEl.style.display = "block";
-        frontEl.textContent = card.front || `Câu ${card.q}`;
+        frontEl.innerHTML = renderGlossedHtml(card.front || `Câu ${card.q}`);
         frontEl.classList.toggle("compact", (card.front || "").length > 85 || !!card.image);
       }
 
@@ -601,19 +1026,26 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         if (hideText) {
           optsWrap.className = "opts-wrap " + (entries.length === 3 ? "blind-row-3" : "blind-row");
         } else {
-          const longAny = entries.some(([, v]) => String(v).length > 34);
+          const longAny = entries.some(([, v]) => String(v).length > (state.showGloss ? 28 : 34));
           optsWrap.className = "opts-wrap" + (longAny ? " single-col" : "");
         }
         entries.forEach(([k, v]) => {
           const b = document.createElement("button");
           b.className = "opt-btn";
-          b.textContent = hideText ? `(${k})` : `(${k}) ${v}`;
+          if (hideText) {
+            b.textContent = `(${k})`;
+          } else {
+            b.innerHTML = `(${k}) ${renderGlossedHtml(v)}`;
+          }
           b.onclick = (e) => {
             e.stopPropagation();
             optsWrap.querySelectorAll(".opt-btn").forEach((x) => x.classList.remove("picked-right", "picked-wrong"));
             if (k === card.ans) {
               b.classList.add("picked-right");
-              setTimeout(() => { if (!state.flipped) toggleFlip(); }, 240);
+              const cid = card.id;
+              setTimeout(() => {
+                if (!state.flipped && state.queue[state.index]?.id === cid) toggleFlip();
+              }, 240);
             } else {
               b.classList.add("picked-wrong");
             }
@@ -639,9 +1071,13 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       $("backQvi").style.display = $("backQvi").textContent ? "block" : "none";
       $("backSkill").textContent = card.skill || "";
       $("backSkill").style.display = card.skill ? "block" : "none";
+
+      if (autoPlay && hasMp3) {
+        playFlashcardAudio(null, false);
+      }
     }
 
-    function renderReadingCluster() {
+    function renderReadingCluster(autoPlay = false) {
       const cluster = state.readingClusters[state.readingIdx];
       if (!cluster || cluster.length === 0) return;
 
@@ -655,24 +1091,51 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
 
       $("partTitle").textContent = `Part ${state.part} · Đoạn ${state.readingIdx + 1} / ${totalCl} · ${ordTag} (${solvedInCl}/${cluster.length})`;
 
-      const rdEl = $("readingStudy");
+      const colsEl = $("rdCols");
+      const topAudioSlot = $("rdTopAudioSlot");
       const leftPanel = $("rdLeftPanel");
+      const tSlot = $("rdTranscriptSlot");
       const pSlot = $("rdPassageSlot");
       const clusterKey = `${state.deckId}_p${state.part}_${firstQ}_${lastQ}`;
+      const transcriptLines = isListenCl
+        ? (cluster.find((c) => Array.isArray(c.transcript) && c.transcript.length > 0)?.transcript || [])
+        : [];
+      const hasTranscript = transcriptLines.length > 0;
       const graphic = isListenCl ? (cluster.find((c) => c.graphic)?.graphic || null) : null;
       const passageImgs = isListenCl ? [] : (cluster[0].passageImages || []);
-      const showLeft = isListenCl ? !!graphic : passageImgs.length > 0;
+      const showTranscriptPanel = isListenCl && state.showTranscript && hasTranscript;
+      const showLeft = isListenCl ? (showTranscriptPanel || !!graphic) : passageImgs.length > 0;
 
+      topAudioSlot.classList.toggle("show", isListenCl);
       leftPanel.style.display = showLeft ? "flex" : "none";
-      rdEl.classList.toggle("single-col", !showLeft);
-      rdEl.classList.toggle("listen-split", isListenCl && showLeft);
+      tSlot.classList.toggle("show", showTranscriptPanel);
+      colsEl.classList.toggle("single-col", !showLeft);
+      colsEl.classList.toggle("listen-split", isListenCl && showLeft);
 
-      // Rebuild audio bar & media ONLY when entering a new cluster so clicking answers doesn't cut audio!
+      if (isListenCl) {
+        if (showTranscriptPanel && graphic) {
+          $("rdPassageTitle").textContent = `ĐOẠN VĂN & BIỂU ĐỒ (${rangeLbl})`;
+          $("rdPassageMeta").textContent = "Tự chạy chữ theo giọng đọc";
+        } else if (showTranscriptPanel) {
+          $("rdPassageTitle").textContent = `ĐOẠN VĂN NGHE (${rangeLbl})`;
+          $("rdPassageMeta").textContent = "Tự chạy chữ theo giọng đọc";
+        } else if (graphic) {
+          $("rdPassageTitle").textContent = `PART ${state.part} · BIỂU ĐỒ (${rangeLbl})`;
+          $("rdPassageMeta").textContent = "Hình đính kèm";
+        }
+      }
+
+      const tToggleBtn = $("btnRdTranscript");
+      if (tToggleBtn) tToggleBtn.classList.toggle("on", state.showTranscript);
+
+      // Rebuild audio bar, transcript & media ONLY when entering a new cluster so clicking answers or toggling transcript keeps audio playing!
       if (state.rdAudioKey !== clusterKey) {
         audioCtl.stop();
+        clearListenHighlights();
         state.rdAudioKey = clusterKey;
-        $("rdLeftAudioSlot").innerHTML = "";
-        $("rdRightAudioSlot").innerHTML = "";
+        state.rdTranscriptModel = null;
+        topAudioSlot.innerHTML = "";
+        tSlot.innerHTML = "";
         pSlot.innerHTML = "";
 
         if (isListenCl) {
@@ -682,26 +1145,118 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
           const durSec = (aStart != null && aEnd != null) ? Math.max(1, Math.round(aEnd - aStart)) : 0;
           const labelType = state.part === 3 ? "Hội thoại" : "Bài nói";
 
+          // Build transcript word spans & exact per-line timing model for live highlight
+          const dStart = cluster[0].dialogueStart != null ? cluster[0].dialogueStart : (aStart != null ? aStart + 5.5 : 0);
+          const dEnd = cluster[0].dialogueEnd != null ? cluster[0].dialogueEnd : (aStart != null && aEnd != null ? aStart + Math.max(8, (aEnd - aStart) * 0.52) : dStart + 25);
+          const qTimes = Array.isArray(cluster[0].questionTimes) ? cluster[0].questionTimes : null;
+
+          if (hasTranscript) {
+            const rawLineTimes = Array.isArray(cluster[0].lineTimes) && cluster[0].lineTimes.length === transcriptLines.length
+              ? cluster[0].lineTimes
+              : null;
+
+            const words = [];
+            const wordWeight = (tok) => {
+              const letters = tok.replace(/[^A-Za-z0-9]/g, "").length;
+              let w = Math.max(1.8, letters) + 1.5;
+              if (/[.!?]$/.test(tok)) w += 5.5;
+              else if (/[,;:]$/.test(tok)) w += 3.0;
+              return w;
+            };
+
+            const parsedLines = transcriptLines.map((line) => {
+              const spkMatch = String(line).match(/^([MW]\d?:)\s*(.*)$/);
+              const spk = spkMatch ? spkMatch[1] : "";
+              const body = spkMatch ? spkMatch[2] : String(line);
+              const tokens = body.match(/\S+/g) || [];
+              const wts = tokens.map(wordWeight);
+              const sumW = wts.reduce((a, b) => a + b, 0) || 1;
+              return { spk, body, tokens, wts, sumW };
+            });
+
+            // Compute [ls, le] per line from exact MP3 silence alignment (or proportional fallback)
+            const totalAllW = parsedLines.reduce((a, p) => a + p.sumW + 4.5, 0) || 1;
+            let cursorT = dStart;
+            const lineWordOffsets = [];
+            parsedLines.forEach((pl, li) => {
+              let ls, le;
+              if (rawLineTimes) {
+                ls = rawLineTimes[li][0];
+                le = rawLineTimes[li][1];
+              } else {
+                const dur = Math.max(0.5, dEnd - dStart);
+                ls = cursorT;
+                le = ls + dur * (pl.sumW / totalAllW);
+                cursorT = le + dur * (4.5 / totalAllW);
+              }
+              const lDur = Math.max(0.2, le - ls);
+              let acc = 0;
+              lineWordOffsets.push(words.length);
+              pl.tokens.forEach((tok, ti) => {
+                const tStart = ls + lDur * (acc / pl.sumW);
+                acc += pl.wts[ti];
+                const tEnd = ls + lDur * (acc / pl.sumW);
+                words.push({ li, tStart, tEnd });
+              });
+            });
+
+            state.rdTranscriptModel = {
+              parsedLines,
+              lineWordOffsets,
+              words,
+              wordEls: [],
+              lineEls: [],
+              dStart,
+              dEnd,
+              aEnd: aEnd || dEnd + 20,
+              questionTimes: qTimes,
+              lastWi: -1,
+              lastLi: -1,
+              glossBuilt: null,
+            };
+            renderTranscriptSlotHtml();
+          } else {
+            state.rdTranscriptModel = {
+              words: [],
+              wordEls: [],
+              lineEls: [],
+              dStart,
+              dEnd,
+              aEnd: aEnd || dEnd + 20,
+              questionTimes: qTimes,
+              lastWi: -1,
+              lastLi: -1,
+            };
+          }
+
           const bar = document.createElement("div");
           bar.className = "audio-bar";
           bar.innerHTML = `
             <button id="rdPlayBtn" class="audio-play-btn" type="button" title="Phát / Tạm dừng (S)">${SVG.playSm}</button>
             <div class="audio-info">
               <div class="audio-info-top">
-                <span id="rdAudioTxt">${labelType} · ${rangeLbl}</span>
+                <span id="rdAudioTxt">Part ${state.part} · Đoạn ${state.readingIdx + 1}/${totalCl} · ${labelType} ${rangeLbl}</span>
                 <span id="rdAudioTime">00:00 / ${fmtMMSS(durSec)}</span>
               </div>
               <div class="audio-track"><div id="rdAudioProg" class="audio-prog"></div></div>
             </div>
+            ${hasTranscript ? `<button id="btnRdTranscript" class="audio-pill-toggle${state.showTranscript ? " on" : ""}" type="button" title="Hiện hoặc ẩn đoạn văn nghe (T)">${SVG.docSm}<span>Đoạn văn</span></button>` : ""}
             <span class="audio-tag">Phím S</span>`;
+          topAudioSlot.appendChild(bar);
 
-          const host = showLeft ? $("rdLeftAudioSlot") : $("rdRightAudioSlot");
-          host.appendChild(bar);
+          if (hasTranscript && $("btnRdTranscript")) {
+            $("btnRdTranscript").onclick = () => {
+              state.showTranscript = !state.showTranscript;
+              saveSession();
+              renderReadingCluster(false);
+            };
+          }
 
-          $("rdPlayBtn").onclick = () => {
+          const triggerRdPlay = () => {
             const pb = $("rdPlayBtn");
             if (audioCtl.playing) {
               audioCtl.stop();
+              clearListenHighlights();
               if (pb) pb.innerHTML = SVG.playSm;
               const txt = $("rdAudioTxt");
               if (txt) txt.textContent = `Tạm dừng ${labelType} ${rangeLbl}`;
@@ -713,9 +1268,10 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
             }
             if (pb) pb.innerHTML = SVG.pauseSm;
             const txt = $("rdAudioTxt");
-            if (txt) txt.textContent = `Đang phát ${labelType} ${rangeLbl}...`;
+            if (txt) txt.textContent = `Đang phát · Part ${state.part} · Đoạn ${state.readingIdx + 1}/${totalCl} · ${rangeLbl}`;
             audioCtl.playSegment(audioFile, aStart, aEnd, {
               onFail: () => {
+                clearListenHighlights();
                 if (pb) pb.innerHTML = SVG.playSm;
                 if (txt) txt.textContent = `Nhấn Phát để nghe ${labelType} ${rangeLbl}`;
               },
@@ -726,22 +1282,28 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
                 const tEl = $("rdAudioTime");
                 if (prog) prog.style.width = `${pct}%`;
                 if (tEl) tEl.textContent = `${fmtMMSS(elap)} / ${fmtMMSS(durSec)}`;
+                updateTranscriptHighlight(cur);
               },
               onEnd: (finished) => {
+                clearListenHighlights();
                 if (pb) pb.innerHTML = SVG.playSm;
                 if (finished && txt) txt.textContent = `Đã phát xong ${rangeLbl} (Bấm để nghe lại)`;
               }
             });
           };
 
+          $("rdPlayBtn").onclick = triggerRdPlay;
+
           if (graphic) {
-            $("rdPassageTitle").textContent = `PART ${state.part} · BIỂU ĐỒ (${rangeLbl})`;
-            $("rdPassageMeta").textContent = "Âm thanh";
             const img = document.createElement("img");
             img.src = fixMediaPath(graphic);
             img.className = "media-img";
             img.alt = `Graphic ${rangeLbl}`;
             pSlot.appendChild(img);
+          }
+
+          if (autoPlay && audioFile && aStart != null) {
+            triggerRdPlay();
           }
         } else {
           $("rdPassageTitle").textContent = `PART ${state.part} · ĐOẠN VĂN GỐC (${rangeLbl})`;
@@ -754,6 +1316,10 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
             pSlot.appendChild(img);
           });
         }
+      }
+
+      if (state.rdTranscriptModel && state.rdTranscriptModel.glossBuilt !== state.showGloss) {
+        renderTranscriptSlotHtml();
       }
 
       $("rdQuestionsTitle").textContent = state.part === 6
@@ -780,7 +1346,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         top.className = "rd-q-top";
         const titleHtml = state.part === 6
           ? `<span class="rd-q-title"><span class="rd-q-num">Chỗ trống [${c.q}]</span></span>`
-          : `<span class="rd-q-title"><span class="rd-q-num">Câu ${c.q}.</span>${c.front || ""}</span>`;
+          : `<span class="rd-q-title"><span class="rd-q-num">Câu ${c.q}.</span>${renderGlossedHtml(c.front || "")}</span>`;
         top.innerHTML = titleHtml;
 
         const tools = document.createElement("div");
@@ -820,7 +1386,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         card.appendChild(top);
 
         const entries = Object.entries(c.options || {});
-        const longOpt = entries.some(([, v]) => String(v).length > 32);
+        const longOpt = entries.some(([, v]) => String(v).length > (isListenCl ? (state.showGloss ? 48 : 68) : (state.showGloss ? 28 : 32)));
         const optsWrap = document.createElement("div");
         optsWrap.className = "rd-opts" + (longOpt ? " single" : "");
 
@@ -831,7 +1397,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
           if (pick.chosen === k && k === c.ans) cls += " right";
           else if (pick.wrong === k) cls += " wrong";
           b.className = cls;
-          b.innerHTML = `<span class="eq-dot">${k}</span><span>${v}</span>`;
+          b.innerHTML = `<span class="eq-dot">${k}</span><span>${renderGlossedHtml(v)}</span>`;
           b.onclick = () => {
             const cur = state.readingPicks[c.id] || {};
             const prevProg = state.progress[c.id] || {};
@@ -887,11 +1453,18 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       if (state.mode !== "study" || state.queue.length === 0 || state.index >= state.queue.length) return;
       state.flipped = !state.flipped;
       $("cardInner").classList.toggle("flipped", state.flipped);
+      if (state.flipped) {
+        playFlashcardAudio(null, true);
+      } else {
+        ttsHl.stop();
+      }
     }
 
     function judgeCard(status) {
       if (state.mode !== "study" || state.queue.length === 0 || state.index >= state.queue.length) return;
       audioCtl.stop();
+      ttsHl.stop();
+      clearListenHighlights();
       const card = state.queue[state.index];
       const prev = state.progress[card.id] || {};
       state.progress[card.id] = { ...prev, status };
@@ -905,7 +1478,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       state.hintShown = false;
       state.peekCurrent = false;
       saveProgress();
-      renderStudy();
+      renderStudy(true);
     }
 
     function toggleStar(e) {
@@ -923,31 +1496,62 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       const card = state.queue[state.index];
       if (!card) return;
       if (!useAnswerTts && card.part <= 4 && card.audioFile && card.audioStart != null) {
+        ttsHl.stop();
         if (audioCtl.playing) {
           audioCtl.stop();
+          clearListenHighlights();
           $("fcAudioBtn").classList.remove("playing");
-          $("fcAudioLbl").textContent = card.part === 1 ? "Nghe A–D (S)" : "Nghe câu hỏi (S)";
+          $("fcAudioLbl").textContent = "Nghe (S)";
           return;
         }
         $("fcAudioBtn").classList.add("playing");
         $("fcAudioLbl").textContent = "Đang phát...";
-        audioCtl.playSegment(card.audioFile, card.audioStart, card.audioEnd, {
+        const aStart = card.audioStart;
+        const aEnd = card.audioEnd;
+        const audioFile = fixMediaPath(card.audioFile);
+        audioCtl.playSegment(audioFile, aStart, aEnd, {
+          onFail: () => {
+            clearListenHighlights();
+            $("fcAudioBtn").classList.remove("playing");
+            $("fcAudioLbl").textContent = "Nghe (S)";
+          },
+          onTick: (cur) => {
+            const ratio = Math.max(0, Math.min(1, (cur - aStart) / Math.max(0.5, aEnd - aStart)));
+            const opts = Array.from(document.querySelectorAll("#frontOptions .opt-btn"));
+            opts.forEach((o) => o.classList.remove("speaking"));
+            const ft = $("frontText");
+            if (ft) ft.classList.remove("speaking");
+
+            if (card.part === 1 && opts.length > 0) {
+              if (ratio >= 0.12) {
+                const idx = Math.min(opts.length - 1, Math.floor(((ratio - 0.12) / 0.84) * opts.length));
+                if (opts[idx]) opts[idx].classList.add("speaking");
+              }
+            } else if (card.part === 2) {
+              if (ratio < 0.34) {
+                if (ft && ft.style.display !== "none") ft.classList.add("speaking");
+              } else if (opts.length > 0) {
+                const idx = Math.min(opts.length - 1, Math.floor(((ratio - 0.34) / 0.62) * opts.length));
+                if (opts[idx]) opts[idx].classList.add("speaking");
+              }
+            }
+          },
           onEnd: () => {
+            clearListenHighlights();
             $("fcAudioBtn").classList.remove("playing");
             $("fcAudioLbl").textContent = "Nghe lại (S)";
           }
         });
         return;
       }
-      // Fallback TTS
+      // Fallback TTS with live word-by-word highlight
       if (!("speechSynthesis" in window)) return;
+      audioCtl.stop();
+      clearListenHighlights();
       const text = useAnswerTts ? (card.answerText || "").replace(/^\([A-D]\)\s*/, "") : (card.tts || card.front || "");
       if (!text) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "en-US";
-      u.rate = 0.96;
-      window.speechSynthesis.speak(u);
+      const targetEl = useAnswerTts ? $("backAns") : $("frontText");
+      ttsHl.speak(text, targetEl);
     }
 
     function exportPartCsv() {
@@ -1493,9 +2097,16 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
             optsWrap.querySelectorAll(".eq-opt").forEach((x) => x.classList.remove("picked"));
             btn.classList.add("picked");
             renderOmr();
-            // Update counts
+            // Update counts immediately on section pill & progress bar
             const allAns = Object.keys(ex.answers).length;
             $("progressFill").style.width = `${Math.round((allAns / ex.totalQuestions) * 100)}%`;
+            if (isL) {
+              const curLAns = ex.listeningUnits.flatMap((u) => u.questions).filter((qq) => ex.answers[qq.examNo]).length;
+              $("secListeningLbl").textContent = `Listening (${curLAns}/${lTot})`;
+            } else {
+              const curRAns = ex.readingUnits.flatMap((u) => u.questions).filter((qq) => ex.answers[qq.examNo]).length;
+              $("secReadingLbl").textContent = `Reading (${curRAns}/${rTot})`;
+            }
           };
           optsWrap.appendChild(btn);
         });
@@ -1503,14 +2114,14 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         qSlot.appendChild(card);
       });
 
-      // Nav buttons: lock both Prev & Next during Listening (strict mode) so audio paces the exam
+      // Nav buttons: lock Prev (cannot go back) in strict Listening, allow Next (deducts remaining audio time)
       const lockListenNav = isL && ex.audioMode === "strict";
       const lastListenDone = isL && ex.unitIdx >= units.length - 1 && !!ex.playedUnits[ex.unitIdx];
       $("btnExamPrev").disabled = ex.unitIdx === 0 || lockListenNav;
-      $("btnExamNext").disabled = lockListenNav && !lastListenDone;
+      $("btnExamNext").disabled = false;
       $("btnExamNext").textContent = ex.unitIdx >= units.length - 1 ? (isL ? "Sang Reading" : "Nộp bài") : "Tiếp";
       if (isL && ex.audioMode === "strict") {
-        $("btnFinishListening").style.display = lastListenDone ? "inline-flex" : "none";
+        $("btnFinishListening").style.display = (ex.unitIdx >= units.length - 1 || lastListenDone) ? "inline-flex" : "none";
       }
 
       renderOmr();
@@ -1713,7 +2324,10 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
     // ========= MODE SWITCHING & IMPORT =========
     function switchMode(mode) {
       audioCtl.stop();
+      ttsHl.stop();
+      clearListenHighlights();
       state.rdAudioKey = "";
+      state.rdTranscriptModel = null;
       if (state.mode === "exam" && state.exam && mode === "study") {
         stopExamTimer();
         saveActiveExam();
@@ -1725,6 +2339,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       $("viewExam").classList.toggle("active", mode === "exam");
       $("deckSelect").style.display = mode === "study" ? "inline-block" : "none";
       $("btnBlindGlobal").style.display = mode === "study" ? "grid" : "none";
+      if ($("btnGlossGlobal")) $("btnGlossGlobal").style.display = mode === "study" ? "grid" : "none";
 
       if (mode === "study") {
         renderStudy();
@@ -1786,6 +2401,19 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       state.peekCurrent = !state.peekCurrent;
       renderStudy();
     };
+    if ($("btnGlossGlobal")) {
+      $("btnGlossGlobal").onclick = () => {
+        state.showGloss = !state.showGloss;
+        saveSession();
+        updateGlossButton();
+        if (isReadingClusterMode()) {
+          renderReadingCluster(false);
+        } else {
+          renderStudy(false);
+        }
+        showToast(state.showGloss ? "Đã bật dịch cụm từ khó" : "Đã tắt dịch cụm từ");
+      };
+    }
     $("btnBlindGlobal").onclick = () => {
       state.blindListening = !state.blindListening;
       state.peekCurrent = false;
@@ -1835,21 +2463,27 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
     $("btnRdPrev").onclick = () => {
       if (state.readingIdx <= 0) return;
       audioCtl.stop();
+      clearListenHighlights();
       state.rdAudioKey = "";
+      state.rdTranscriptModel = null;
       state.readingIdx -= 1;
       saveSession();
-      renderStudy();
+      renderStudy(true);
     };
     $("btnRdNext").onclick = () => {
       audioCtl.stop();
+      clearListenHighlights();
       state.rdAudioKey = "";
+      state.rdTranscriptModel = null;
       state.readingIdx += 1;
       saveSession();
-      renderStudy();
+      renderStudy(true);
     };
     $("btnRdShuffle").onclick = () => {
       audioCtl.stop();
+      clearListenHighlights();
       state.rdAudioKey = "";
+      state.rdTranscriptModel = null;
       state.shuffleEnabled = !state.shuffleEnabled;
       buildPartQueue(state.shuffleEnabled);
       renderStudy();
@@ -1857,7 +2491,9 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
     };
     $("btnRdFilter").onclick = () => {
       audioCtl.stop();
+      clearListenHighlights();
       state.rdAudioKey = "";
+      state.rdTranscriptModel = null;
       state.filterMissed = !state.filterMissed;
       buildPartQueue(state.shuffleEnabled);
       renderStudy();
@@ -1931,7 +2567,28 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       if (!state.exam) return;
       const units = getCurrentExamUnits();
       const isStrictL = state.exam.section === "listening" && state.exam.audioMode === "strict";
-      if (isStrictL && (state.exam.unitIdx < units.length - 1 || !state.exam.playedUnits[state.exam.unitIdx])) return;
+      if (isStrictL) {
+        const curUnit = units[state.exam.unitIdx];
+        let deductSec = 0;
+        if (!state.exam.playedUnits[state.exam.unitIdx] && curUnit && curUnit.audioStart != null && curUnit.audioEnd != null) {
+          if (audioCtl.playing && audioCtl.el.currentTime >= curUnit.audioStart && audioCtl.el.currentTime <= curUnit.audioEnd) {
+            deductSec = Math.max(0, Math.round(curUnit.audioEnd - audioCtl.el.currentTime));
+          } else {
+            deductSec = Math.max(0, Math.round(curUnit.audioEnd - curUnit.audioStart));
+          }
+          state.exam.playedUnits[state.exam.unitIdx] = true;
+        }
+        audioCtl.stop();
+        if (deductSec > 0) {
+          state.exam.listeningRemainSec = Math.max(0, state.exam.listeningRemainSec - deductSec);
+          $("phaseTimerVal").textContent = fmtMMSS(state.exam.listeningRemainSec);
+          showToast(`Chuyển câu · Trừ ${deductSec}s phần băng còn lại`);
+          if (state.exam.listeningRemainSec <= 0) {
+            transitionToReading(true);
+            return;
+          }
+        }
+      }
       if (state.exam.unitIdx < units.length - 1) {
         state.exam.unitIdx += 1;
         saveActiveExam();
@@ -1967,9 +2624,17 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
           playFlashcardAudio(null, state.flipped);
         }
       } else if (e.key.toLowerCase() === "f") toggleStar();
-      else if (e.key.toLowerCase() === "t") {
-        state.peekCurrent = !state.peekCurrent;
-        renderStudy();
+      else if (e.key.toLowerCase() === "g") {
+        if ($("btnGlossGlobal")) $("btnGlossGlobal").click();
+      } else if (e.key.toLowerCase() === "t") {
+        if (isReadingClusterMode() && (state.part === 3 || state.part === 4)) {
+          state.showTranscript = !state.showTranscript;
+          saveSession();
+          renderReadingCluster(false);
+        } else {
+          state.peekCurrent = !state.peekCurrent;
+          renderStudy();
+        }
       } else if (e.key === "Enter" && $("completeBox").classList.contains("show") && $("btnNextPart").style.display !== "none") {
         $("btnNextPart").click();
       }
@@ -1982,6 +2647,10 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
     });
 
     // Init
+    if ("speechSynthesis" in window) {
+      ttsHl.pickBestVoice();
+      window.speechSynthesis.onvoiceschanged = () => ttsHl.pickBestVoice();
+    }
     loadProgress();
     loadDecks();
     applyTheme(localStorage.getItem(KEY_THEME) === "dark");

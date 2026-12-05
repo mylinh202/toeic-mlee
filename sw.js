@@ -1,4 +1,4 @@
-const CACHE_NAME = "toeic-mlee-v1";
+const CACHE_NAME = "toeic-mlee-v7";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const APP_SHELL = [
   "./css/style.css",
   "./js/app.js",
   "./data/builtin_decks.js",
+  "./data/vocab_gloss.js",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
 ];

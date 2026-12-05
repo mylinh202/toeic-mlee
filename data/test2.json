@@ -683,7 +683,47 @@
       "groupId": "test2_g_32_34",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 844.6,
-      "audioEnd": 908.98
+      "audioEnd": 908.98,
+      "transcript": [
+        "M: Hi, Ms. Smith. I'm sorry I missed the staff meeting yesterday. Can you tell me what I missed?",
+        "W: No problem, Mr. Cole. At the meeting, I announced that we will be having extended store hours during the holiday season.",
+        "M: That's probably a good idea with the rush of holiday shoppers. Will working extra hours be a requirement?",
+        "W: We are making it optional and will hire temporary employees to achieve our sales goal for this holiday season."
+      ],
+      "dialogueStart": 850.14,
+      "dialogueEnd": 876.93,
+      "lineTimes": [
+        [
+          850.14,
+          855.69
+        ],
+        [
+          856.37,
+          863.49
+        ],
+        [
+          864.18,
+          869.99
+        ],
+        [
+          870.63,
+          876.93
+        ]
+      ],
+      "questionTimes": [
+        [
+          878.35,
+          889.88
+        ],
+        [
+          889.88,
+          901.71
+        ],
+        [
+          901.71,
+          908.98
+        ]
+      ]
     },
     {
       "id": "t2_q33",
@@ -704,7 +744,47 @@
       "groupId": "test2_g_32_34",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 844.6,
-      "audioEnd": 908.98
+      "audioEnd": 908.98,
+      "transcript": [
+        "M: Hi, Ms. Smith. I'm sorry I missed the staff meeting yesterday. Can you tell me what I missed?",
+        "W: No problem, Mr. Cole. At the meeting, I announced that we will be having extended store hours during the holiday season.",
+        "M: That's probably a good idea with the rush of holiday shoppers. Will working extra hours be a requirement?",
+        "W: We are making it optional and will hire temporary employees to achieve our sales goal for this holiday season."
+      ],
+      "dialogueStart": 850.14,
+      "dialogueEnd": 876.93,
+      "lineTimes": [
+        [
+          850.14,
+          855.69
+        ],
+        [
+          856.37,
+          863.49
+        ],
+        [
+          864.18,
+          869.99
+        ],
+        [
+          870.63,
+          876.93
+        ]
+      ],
+      "questionTimes": [
+        [
+          878.35,
+          889.88
+        ],
+        [
+          889.88,
+          901.71
+        ],
+        [
+          901.71,
+          908.98
+        ]
+      ]
     },
     {
       "id": "t2_q34",
@@ -725,7 +805,47 @@
       "groupId": "test2_g_32_34",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 844.6,
-      "audioEnd": 908.98
+      "audioEnd": 908.98,
+      "transcript": [
+        "M: Hi, Ms. Smith. I'm sorry I missed the staff meeting yesterday. Can you tell me what I missed?",
+        "W: No problem, Mr. Cole. At the meeting, I announced that we will be having extended store hours during the holiday season.",
+        "M: That's probably a good idea with the rush of holiday shoppers. Will working extra hours be a requirement?",
+        "W: We are making it optional and will hire temporary employees to achieve our sales goal for this holiday season."
+      ],
+      "dialogueStart": 850.14,
+      "dialogueEnd": 876.93,
+      "lineTimes": [
+        [
+          850.14,
+          855.69
+        ],
+        [
+          856.37,
+          863.49
+        ],
+        [
+          864.18,
+          869.99
+        ],
+        [
+          870.63,
+          876.93
+        ]
+      ],
+      "questionTimes": [
+        [
+          878.35,
+          889.88
+        ],
+        [
+          889.88,
+          901.71
+        ],
+        [
+          901.71,
+          908.98
+        ]
+      ]
     },
     {
       "id": "t2_q35",
@@ -746,7 +866,47 @@
       "groupId": "test2_g_35_37",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 913.39,
-      "audioEnd": 986.28
+      "audioEnd": 986.28,
+      "transcript": [
+        "W: Hello. I'm calling regarding an ink cartridge I ordered for my copy machine that hasn't arrived yet, Can you please let me know the status of this order please?",
+        "M: Delivery usually takes three business days at the most, but sometimes there may be a delay. Can you tell me the number of your account, please?",
+        "W: The name of the company is Kamon Products, Inc., and the account number is 403-101-7399. We ordered it on June 10.",
+        "M: Let me see. Yes, your order was shipped out on June 15. It should be there tomorrow."
+      ],
+      "dialogueStart": 918.77,
+      "dialogueEnd": 954.45,
+      "lineTimes": [
+        [
+          918.77,
+          928.52
+        ],
+        [
+          929.16,
+          936.91
+        ],
+        [
+          937.55,
+          946.56
+        ],
+        [
+          947.01,
+          954.45
+        ]
+      ],
+      "questionTimes": [
+        [
+          955.88,
+          966.97
+        ],
+        [
+          966.97,
+          978.87
+        ],
+        [
+          978.87,
+          986.28
+        ]
+      ]
     },
     {
       "id": "t2_q36",
@@ -767,7 +927,47 @@
       "groupId": "test2_g_35_37",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 913.39,
-      "audioEnd": 986.28
+      "audioEnd": 986.28,
+      "transcript": [
+        "W: Hello. I'm calling regarding an ink cartridge I ordered for my copy machine that hasn't arrived yet, Can you please let me know the status of this order please?",
+        "M: Delivery usually takes three business days at the most, but sometimes there may be a delay. Can you tell me the number of your account, please?",
+        "W: The name of the company is Kamon Products, Inc., and the account number is 403-101-7399. We ordered it on June 10.",
+        "M: Let me see. Yes, your order was shipped out on June 15. It should be there tomorrow."
+      ],
+      "dialogueStart": 918.77,
+      "dialogueEnd": 954.45,
+      "lineTimes": [
+        [
+          918.77,
+          928.52
+        ],
+        [
+          929.16,
+          936.91
+        ],
+        [
+          937.55,
+          946.56
+        ],
+        [
+          947.01,
+          954.45
+        ]
+      ],
+      "questionTimes": [
+        [
+          955.88,
+          966.97
+        ],
+        [
+          966.97,
+          978.87
+        ],
+        [
+          978.87,
+          986.28
+        ]
+      ]
     },
     {
       "id": "t2_q37",
@@ -788,7 +988,47 @@
       "groupId": "test2_g_35_37",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 913.39,
-      "audioEnd": 986.28
+      "audioEnd": 986.28,
+      "transcript": [
+        "W: Hello. I'm calling regarding an ink cartridge I ordered for my copy machine that hasn't arrived yet, Can you please let me know the status of this order please?",
+        "M: Delivery usually takes three business days at the most, but sometimes there may be a delay. Can you tell me the number of your account, please?",
+        "W: The name of the company is Kamon Products, Inc., and the account number is 403-101-7399. We ordered it on June 10.",
+        "M: Let me see. Yes, your order was shipped out on June 15. It should be there tomorrow."
+      ],
+      "dialogueStart": 918.77,
+      "dialogueEnd": 954.45,
+      "lineTimes": [
+        [
+          918.77,
+          928.52
+        ],
+        [
+          929.16,
+          936.91
+        ],
+        [
+          937.55,
+          946.56
+        ],
+        [
+          947.01,
+          954.45
+        ]
+      ],
+      "questionTimes": [
+        [
+          955.88,
+          966.97
+        ],
+        [
+          966.97,
+          978.87
+        ],
+        [
+          978.87,
+          986.28
+        ]
+      ]
     },
     {
       "id": "t2_q38",
@@ -809,7 +1049,47 @@
       "groupId": "test2_g_38_40",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 990.67,
-      "audioEnd": 1070.09
+      "audioEnd": 1070.09,
+      "transcript": [
+        "W: Mr. Parker, I don't think I can make it to the meeting today. Could you please tell me about the details later?",
+        "M: Well, we will deal with important research data regarding current global market trends and will analyze some of our rival companies. I think you should be there, Ms. Cane.",
+        "W: I know. But I got an urgent phone call this morning from the chief executive officer, and he asked me to go back to headquarters in Ireland as soon as possible. He told me we've decided to recall thousands of pickup trucks in Canada and Mexico next week. So I don't have any choice but to take off at 3.",
+        "M: That's really serious. You'd better hurry up if you want to get to the international airport on time."
+      ],
+      "dialogueStart": 995.76,
+      "dialogueEnd": 1038.62,
+      "lineTimes": [
+        [
+          995.76,
+          1001.71
+        ],
+        [
+          1002.21,
+          1009.95
+        ],
+        [
+          1010.43,
+          1034.72
+        ],
+        [
+          1035.16,
+          1038.62
+        ]
+      ],
+      "questionTimes": [
+        [
+          1040.0,
+          1051.38
+        ],
+        [
+          1051.38,
+          1063.05
+        ],
+        [
+          1063.05,
+          1070.09
+        ]
+      ]
     },
     {
       "id": "t2_q39",
@@ -830,7 +1110,47 @@
       "groupId": "test2_g_38_40",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 990.67,
-      "audioEnd": 1070.09
+      "audioEnd": 1070.09,
+      "transcript": [
+        "W: Mr. Parker, I don't think I can make it to the meeting today. Could you please tell me about the details later?",
+        "M: Well, we will deal with important research data regarding current global market trends and will analyze some of our rival companies. I think you should be there, Ms. Cane.",
+        "W: I know. But I got an urgent phone call this morning from the chief executive officer, and he asked me to go back to headquarters in Ireland as soon as possible. He told me we've decided to recall thousands of pickup trucks in Canada and Mexico next week. So I don't have any choice but to take off at 3.",
+        "M: That's really serious. You'd better hurry up if you want to get to the international airport on time."
+      ],
+      "dialogueStart": 995.76,
+      "dialogueEnd": 1038.62,
+      "lineTimes": [
+        [
+          995.76,
+          1001.71
+        ],
+        [
+          1002.21,
+          1009.95
+        ],
+        [
+          1010.43,
+          1034.72
+        ],
+        [
+          1035.16,
+          1038.62
+        ]
+      ],
+      "questionTimes": [
+        [
+          1040.0,
+          1051.38
+        ],
+        [
+          1051.38,
+          1063.05
+        ],
+        [
+          1063.05,
+          1070.09
+        ]
+      ]
     },
     {
       "id": "t2_q40",
@@ -851,7 +1171,47 @@
       "groupId": "test2_g_38_40",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 990.67,
-      "audioEnd": 1070.09
+      "audioEnd": 1070.09,
+      "transcript": [
+        "W: Mr. Parker, I don't think I can make it to the meeting today. Could you please tell me about the details later?",
+        "M: Well, we will deal with important research data regarding current global market trends and will analyze some of our rival companies. I think you should be there, Ms. Cane.",
+        "W: I know. But I got an urgent phone call this morning from the chief executive officer, and he asked me to go back to headquarters in Ireland as soon as possible. He told me we've decided to recall thousands of pickup trucks in Canada and Mexico next week. So I don't have any choice but to take off at 3.",
+        "M: That's really serious. You'd better hurry up if you want to get to the international airport on time."
+      ],
+      "dialogueStart": 995.76,
+      "dialogueEnd": 1038.62,
+      "lineTimes": [
+        [
+          995.76,
+          1001.71
+        ],
+        [
+          1002.21,
+          1009.95
+        ],
+        [
+          1010.43,
+          1034.72
+        ],
+        [
+          1035.16,
+          1038.62
+        ]
+      ],
+      "questionTimes": [
+        [
+          1040.0,
+          1051.38
+        ],
+        [
+          1051.38,
+          1063.05
+        ],
+        [
+          1063.05,
+          1070.09
+        ]
+      ]
     },
     {
       "id": "t2_q41",
@@ -872,7 +1232,47 @@
       "groupId": "test2_g_41_43",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1074.48,
-      "audioEnd": 1139.58
+      "audioEnd": 1139.58,
+      "transcript": [
+        "M: Good morning. This is Joshua Archer calling from the law office. I would like to speak to Ms. Margaret Farmer, please.",
+        "W: I am sorry, Mr. Archer. Ms. Farmer is away at an international accounting conference all week. Can I take a message for you, or is it urgent?",
+        "M: I really need to speak to her as soon as possible. Could you tell me how I might reach her?",
+        "W: I will give you the phone number of her hotel in London. You should be able to reach her there."
+      ],
+      "dialogueStart": 1079.9,
+      "dialogueEnd": 1107.36,
+      "lineTimes": [
+        [
+          1079.9,
+          1086.38
+        ],
+        [
+          1087.08,
+          1096.42
+        ],
+        [
+          1097.08,
+          1101.56
+        ],
+        [
+          1102.26,
+          1107.36
+        ]
+      ],
+      "questionTimes": [
+        [
+          1108.83,
+          1120.28
+        ],
+        [
+          1120.28,
+          1132.18
+        ],
+        [
+          1132.18,
+          1139.58
+        ]
+      ]
     },
     {
       "id": "t2_q42",
@@ -893,7 +1293,47 @@
       "groupId": "test2_g_41_43",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1074.48,
-      "audioEnd": 1139.58
+      "audioEnd": 1139.58,
+      "transcript": [
+        "M: Good morning. This is Joshua Archer calling from the law office. I would like to speak to Ms. Margaret Farmer, please.",
+        "W: I am sorry, Mr. Archer. Ms. Farmer is away at an international accounting conference all week. Can I take a message for you, or is it urgent?",
+        "M: I really need to speak to her as soon as possible. Could you tell me how I might reach her?",
+        "W: I will give you the phone number of her hotel in London. You should be able to reach her there."
+      ],
+      "dialogueStart": 1079.9,
+      "dialogueEnd": 1107.36,
+      "lineTimes": [
+        [
+          1079.9,
+          1086.38
+        ],
+        [
+          1087.08,
+          1096.42
+        ],
+        [
+          1097.08,
+          1101.56
+        ],
+        [
+          1102.26,
+          1107.36
+        ]
+      ],
+      "questionTimes": [
+        [
+          1108.83,
+          1120.28
+        ],
+        [
+          1120.28,
+          1132.18
+        ],
+        [
+          1132.18,
+          1139.58
+        ]
+      ]
     },
     {
       "id": "t2_q43",
@@ -914,7 +1354,47 @@
       "groupId": "test2_g_41_43",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1074.48,
-      "audioEnd": 1139.58
+      "audioEnd": 1139.58,
+      "transcript": [
+        "M: Good morning. This is Joshua Archer calling from the law office. I would like to speak to Ms. Margaret Farmer, please.",
+        "W: I am sorry, Mr. Archer. Ms. Farmer is away at an international accounting conference all week. Can I take a message for you, or is it urgent?",
+        "M: I really need to speak to her as soon as possible. Could you tell me how I might reach her?",
+        "W: I will give you the phone number of her hotel in London. You should be able to reach her there."
+      ],
+      "dialogueStart": 1079.9,
+      "dialogueEnd": 1107.36,
+      "lineTimes": [
+        [
+          1079.9,
+          1086.38
+        ],
+        [
+          1087.08,
+          1096.42
+        ],
+        [
+          1097.08,
+          1101.56
+        ],
+        [
+          1102.26,
+          1107.36
+        ]
+      ],
+      "questionTimes": [
+        [
+          1108.83,
+          1120.28
+        ],
+        [
+          1120.28,
+          1132.18
+        ],
+        [
+          1132.18,
+          1139.58
+        ]
+      ]
     },
     {
       "id": "t2_q44",
@@ -935,7 +1415,57 @@
       "groupId": "test2_g_44_46",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1150.58,
-      "audioEnd": 1233.07
+      "audioEnd": 1233.07,
+      "transcript": [
+        "W: Hello. This is Mina Sohn, the building manager. I've just received your text message about a problem in your office.",
+        "M: Thank you for calling back so quickly. There's a damp patch on the ceiling in my office, and it seems to be getting bigger.",
+        "W: Actually, our maintenance team is currently repairing a leaking sink of the restaurant above your office. This problem should be soon resolved. So, you don't have to worry about that.",
+        "M: Oh, I see. Do you think the maintenance workers could take a look at my ceiling after the repairs? I just want to make sure that this hasn't caused any structural damage to my office.",
+        "W: No problem. I'll send them down to check your ceiling. Is there anything I can do for you?",
+        "M: That's all. Thank you for your concern."
+      ],
+      "dialogueStart": 1155.98,
+      "dialogueEnd": 1199.51,
+      "lineTimes": [
+        [
+          1155.98,
+          1165.15
+        ],
+        [
+          1165.61,
+          1169.72
+        ],
+        [
+          1170.17,
+          1180.87
+        ],
+        [
+          1181.3,
+          1194.72
+        ],
+        [
+          1195.29,
+          1197.01
+        ],
+        [
+          1197.76,
+          1199.51
+        ]
+      ],
+      "questionTimes": [
+        [
+          1200.94,
+          1212.91
+        ],
+        [
+          1212.91,
+          1224.88
+        ],
+        [
+          1224.88,
+          1233.07
+        ]
+      ]
     },
     {
       "id": "t2_q45",
@@ -956,7 +1486,57 @@
       "groupId": "test2_g_44_46",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1150.58,
-      "audioEnd": 1233.07
+      "audioEnd": 1233.07,
+      "transcript": [
+        "W: Hello. This is Mina Sohn, the building manager. I've just received your text message about a problem in your office.",
+        "M: Thank you for calling back so quickly. There's a damp patch on the ceiling in my office, and it seems to be getting bigger.",
+        "W: Actually, our maintenance team is currently repairing a leaking sink of the restaurant above your office. This problem should be soon resolved. So, you don't have to worry about that.",
+        "M: Oh, I see. Do you think the maintenance workers could take a look at my ceiling after the repairs? I just want to make sure that this hasn't caused any structural damage to my office.",
+        "W: No problem. I'll send them down to check your ceiling. Is there anything I can do for you?",
+        "M: That's all. Thank you for your concern."
+      ],
+      "dialogueStart": 1155.98,
+      "dialogueEnd": 1199.51,
+      "lineTimes": [
+        [
+          1155.98,
+          1165.15
+        ],
+        [
+          1165.61,
+          1169.72
+        ],
+        [
+          1170.17,
+          1180.87
+        ],
+        [
+          1181.3,
+          1194.72
+        ],
+        [
+          1195.29,
+          1197.01
+        ],
+        [
+          1197.76,
+          1199.51
+        ]
+      ],
+      "questionTimes": [
+        [
+          1200.94,
+          1212.91
+        ],
+        [
+          1212.91,
+          1224.88
+        ],
+        [
+          1224.88,
+          1233.07
+        ]
+      ]
     },
     {
       "id": "t2_q46",
@@ -977,7 +1557,57 @@
       "groupId": "test2_g_44_46",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1150.58,
-      "audioEnd": 1233.07
+      "audioEnd": 1233.07,
+      "transcript": [
+        "W: Hello. This is Mina Sohn, the building manager. I've just received your text message about a problem in your office.",
+        "M: Thank you for calling back so quickly. There's a damp patch on the ceiling in my office, and it seems to be getting bigger.",
+        "W: Actually, our maintenance team is currently repairing a leaking sink of the restaurant above your office. This problem should be soon resolved. So, you don't have to worry about that.",
+        "M: Oh, I see. Do you think the maintenance workers could take a look at my ceiling after the repairs? I just want to make sure that this hasn't caused any structural damage to my office.",
+        "W: No problem. I'll send them down to check your ceiling. Is there anything I can do for you?",
+        "M: That's all. Thank you for your concern."
+      ],
+      "dialogueStart": 1155.98,
+      "dialogueEnd": 1199.51,
+      "lineTimes": [
+        [
+          1155.98,
+          1165.15
+        ],
+        [
+          1165.61,
+          1169.72
+        ],
+        [
+          1170.17,
+          1180.87
+        ],
+        [
+          1181.3,
+          1194.72
+        ],
+        [
+          1195.29,
+          1197.01
+        ],
+        [
+          1197.76,
+          1199.51
+        ]
+      ],
+      "questionTimes": [
+        [
+          1200.94,
+          1212.91
+        ],
+        [
+          1212.91,
+          1224.88
+        ],
+        [
+          1224.88,
+          1233.07
+        ]
+      ]
     },
     {
       "id": "t2_q47",
@@ -998,7 +1628,52 @@
       "groupId": "test2_g_47_49",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1237.45,
-      "audioEnd": 1335.79
+      "audioEnd": 1335.79,
+      "transcript": [
+        "M: Hello, My name is Wesley Kim, and I'm calling regarding your job advertisement for a professional chef in last week's local newspaper. Has the position already been filled?",
+        "W: No, we're still accepting applications now. But, as you already know, you should have at least five years of work experience to apply for this job.",
+        "M: Sure, no problem at all. I graduated from the Culinary Institute in New York to become an innovative chef with the delicate art of steak, meat and various vegetable dishes. Then, I was the head chef of Kennedy Hotel with rich traditions built in the early 1900's for six years.",
+        "W: Wonderful. I think you're the most qualified one who we've been looking for. We're very short-staffed right now, so we have to hire a head chef and other restaurant employees as soon as possible. Could you send your cover letter and résumé immediately through the Internet today?",
+        "M: Yes, I can do that. Please let me know your e-mail address."
+      ],
+      "dialogueStart": 1242.82,
+      "dialogueEnd": 1301.44,
+      "lineTimes": [
+        [
+          1242.82,
+          1253.57
+        ],
+        [
+          1253.57,
+          1263.07
+        ],
+        [
+          1263.07,
+          1280.29
+        ],
+        [
+          1280.29,
+          1297.42
+        ],
+        [
+          1297.42,
+          1301.44
+        ]
+      ],
+      "questionTimes": [
+        [
+          1302.81,
+          1315.4
+        ],
+        [
+          1315.4,
+          1328.4
+        ],
+        [
+          1328.4,
+          1335.79
+        ]
+      ]
     },
     {
       "id": "t2_q48",
@@ -1019,7 +1694,52 @@
       "groupId": "test2_g_47_49",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1237.45,
-      "audioEnd": 1335.79
+      "audioEnd": 1335.79,
+      "transcript": [
+        "M: Hello, My name is Wesley Kim, and I'm calling regarding your job advertisement for a professional chef in last week's local newspaper. Has the position already been filled?",
+        "W: No, we're still accepting applications now. But, as you already know, you should have at least five years of work experience to apply for this job.",
+        "M: Sure, no problem at all. I graduated from the Culinary Institute in New York to become an innovative chef with the delicate art of steak, meat and various vegetable dishes. Then, I was the head chef of Kennedy Hotel with rich traditions built in the early 1900's for six years.",
+        "W: Wonderful. I think you're the most qualified one who we've been looking for. We're very short-staffed right now, so we have to hire a head chef and other restaurant employees as soon as possible. Could you send your cover letter and résumé immediately through the Internet today?",
+        "M: Yes, I can do that. Please let me know your e-mail address."
+      ],
+      "dialogueStart": 1242.82,
+      "dialogueEnd": 1301.44,
+      "lineTimes": [
+        [
+          1242.82,
+          1253.57
+        ],
+        [
+          1253.57,
+          1263.07
+        ],
+        [
+          1263.07,
+          1280.29
+        ],
+        [
+          1280.29,
+          1297.42
+        ],
+        [
+          1297.42,
+          1301.44
+        ]
+      ],
+      "questionTimes": [
+        [
+          1302.81,
+          1315.4
+        ],
+        [
+          1315.4,
+          1328.4
+        ],
+        [
+          1328.4,
+          1335.79
+        ]
+      ]
     },
     {
       "id": "t2_q49",
@@ -1040,7 +1760,52 @@
       "groupId": "test2_g_47_49",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1237.45,
-      "audioEnd": 1335.79
+      "audioEnd": 1335.79,
+      "transcript": [
+        "M: Hello, My name is Wesley Kim, and I'm calling regarding your job advertisement for a professional chef in last week's local newspaper. Has the position already been filled?",
+        "W: No, we're still accepting applications now. But, as you already know, you should have at least five years of work experience to apply for this job.",
+        "M: Sure, no problem at all. I graduated from the Culinary Institute in New York to become an innovative chef with the delicate art of steak, meat and various vegetable dishes. Then, I was the head chef of Kennedy Hotel with rich traditions built in the early 1900's for six years.",
+        "W: Wonderful. I think you're the most qualified one who we've been looking for. We're very short-staffed right now, so we have to hire a head chef and other restaurant employees as soon as possible. Could you send your cover letter and résumé immediately through the Internet today?",
+        "M: Yes, I can do that. Please let me know your e-mail address."
+      ],
+      "dialogueStart": 1242.82,
+      "dialogueEnd": 1301.44,
+      "lineTimes": [
+        [
+          1242.82,
+          1253.57
+        ],
+        [
+          1253.57,
+          1263.07
+        ],
+        [
+          1263.07,
+          1280.29
+        ],
+        [
+          1280.29,
+          1297.42
+        ],
+        [
+          1297.42,
+          1301.44
+        ]
+      ],
+      "questionTimes": [
+        [
+          1302.81,
+          1315.4
+        ],
+        [
+          1315.4,
+          1328.4
+        ],
+        [
+          1328.4,
+          1335.79
+        ]
+      ]
     },
     {
       "id": "t2_q50",
@@ -1061,7 +1826,42 @@
       "groupId": "test2_g_50_52",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1340.18,
-      "audioEnd": 1410.36
+      "audioEnd": 1410.36,
+      "transcript": [
+        "W: Hi, Mr. Morris. How's your new business going? I heard you started providing food for large professional events.",
+        "M: It's been good but slow. We've just been using referrals from family and friends so far. Last month, though, we started to advertise online. We're hoping that will help attract new clients.",
+        "W: No doubt it will. Oh, maybe I can help. My company is opening a new branch office and planning a little soiree to help celebrate. I'll contact my friend in the Events Department and give her your information."
+      ],
+      "dialogueStart": 1345.37,
+      "dialogueEnd": 1378.57,
+      "lineTimes": [
+        [
+          1345.37,
+          1352.98
+        ],
+        [
+          1352.98,
+          1365.32
+        ],
+        [
+          1365.32,
+          1378.57
+        ]
+      ],
+      "questionTimes": [
+        [
+          1379.9,
+          1391.75
+        ],
+        [
+          1391.75,
+          1403.3
+        ],
+        [
+          1403.3,
+          1410.36
+        ]
+      ]
     },
     {
       "id": "t2_q51",
@@ -1082,7 +1882,42 @@
       "groupId": "test2_g_50_52",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1340.18,
-      "audioEnd": 1410.36
+      "audioEnd": 1410.36,
+      "transcript": [
+        "W: Hi, Mr. Morris. How's your new business going? I heard you started providing food for large professional events.",
+        "M: It's been good but slow. We've just been using referrals from family and friends so far. Last month, though, we started to advertise online. We're hoping that will help attract new clients.",
+        "W: No doubt it will. Oh, maybe I can help. My company is opening a new branch office and planning a little soiree to help celebrate. I'll contact my friend in the Events Department and give her your information."
+      ],
+      "dialogueStart": 1345.37,
+      "dialogueEnd": 1378.57,
+      "lineTimes": [
+        [
+          1345.37,
+          1352.98
+        ],
+        [
+          1352.98,
+          1365.32
+        ],
+        [
+          1365.32,
+          1378.57
+        ]
+      ],
+      "questionTimes": [
+        [
+          1379.9,
+          1391.75
+        ],
+        [
+          1391.75,
+          1403.3
+        ],
+        [
+          1403.3,
+          1410.36
+        ]
+      ]
     },
     {
       "id": "t2_q52",
@@ -1103,7 +1938,42 @@
       "groupId": "test2_g_50_52",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1340.18,
-      "audioEnd": 1410.36
+      "audioEnd": 1410.36,
+      "transcript": [
+        "W: Hi, Mr. Morris. How's your new business going? I heard you started providing food for large professional events.",
+        "M: It's been good but slow. We've just been using referrals from family and friends so far. Last month, though, we started to advertise online. We're hoping that will help attract new clients.",
+        "W: No doubt it will. Oh, maybe I can help. My company is opening a new branch office and planning a little soiree to help celebrate. I'll contact my friend in the Events Department and give her your information."
+      ],
+      "dialogueStart": 1345.37,
+      "dialogueEnd": 1378.57,
+      "lineTimes": [
+        [
+          1345.37,
+          1352.98
+        ],
+        [
+          1352.98,
+          1365.32
+        ],
+        [
+          1365.32,
+          1378.57
+        ]
+      ],
+      "questionTimes": [
+        [
+          1379.9,
+          1391.75
+        ],
+        [
+          1391.75,
+          1403.3
+        ],
+        [
+          1403.3,
+          1410.36
+        ]
+      ]
     },
     {
       "id": "t2_q53",
@@ -1124,7 +1994,47 @@
       "groupId": "test2_g_53_55",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1414.8,
-      "audioEnd": 1497.99
+      "audioEnd": 1497.99,
+      "transcript": [
+        "M: Ms. Parker, I think this will be the perfect art studio for you. It's 60 square meters and has high ceilings and lots of lights. This studio is perfect for your painting.",
+        "W: Good, Mr. Kiesling. This studio is the best one that I've ever seen. Moreover, there are many art galleries and museums all around. I cannot wait to move in. How much is the monthly rent?",
+        "M: It's $2,700 a month. If you pay two months rent in advance, you will get one month free.",
+        "W: That's too much. That's much more than expected. Well, I think I need some time to make a final decision. Can I get back to you on Friday?"
+      ],
+      "dialogueStart": 1420.16,
+      "dialogueEnd": 1462.25,
+      "lineTimes": [
+        [
+          1420.16,
+          1430.44
+        ],
+        [
+          1431.17,
+          1444.09
+        ],
+        [
+          1444.61,
+          1451.11
+        ],
+        [
+          1451.59,
+          1462.25
+        ]
+      ],
+      "questionTimes": [
+        [
+          1463.61,
+          1476.46
+        ],
+        [
+          1476.46,
+          1490.49
+        ],
+        [
+          1490.49,
+          1497.99
+        ]
+      ]
     },
     {
       "id": "t2_q54",
@@ -1145,7 +2055,47 @@
       "groupId": "test2_g_53_55",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1414.8,
-      "audioEnd": 1497.99
+      "audioEnd": 1497.99,
+      "transcript": [
+        "M: Ms. Parker, I think this will be the perfect art studio for you. It's 60 square meters and has high ceilings and lots of lights. This studio is perfect for your painting.",
+        "W: Good, Mr. Kiesling. This studio is the best one that I've ever seen. Moreover, there are many art galleries and museums all around. I cannot wait to move in. How much is the monthly rent?",
+        "M: It's $2,700 a month. If you pay two months rent in advance, you will get one month free.",
+        "W: That's too much. That's much more than expected. Well, I think I need some time to make a final decision. Can I get back to you on Friday?"
+      ],
+      "dialogueStart": 1420.16,
+      "dialogueEnd": 1462.25,
+      "lineTimes": [
+        [
+          1420.16,
+          1430.44
+        ],
+        [
+          1431.17,
+          1444.09
+        ],
+        [
+          1444.61,
+          1451.11
+        ],
+        [
+          1451.59,
+          1462.25
+        ]
+      ],
+      "questionTimes": [
+        [
+          1463.61,
+          1476.46
+        ],
+        [
+          1476.46,
+          1490.49
+        ],
+        [
+          1490.49,
+          1497.99
+        ]
+      ]
     },
     {
       "id": "t2_q55",
@@ -1166,7 +2116,47 @@
       "groupId": "test2_g_53_55",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1414.8,
-      "audioEnd": 1497.99
+      "audioEnd": 1497.99,
+      "transcript": [
+        "M: Ms. Parker, I think this will be the perfect art studio for you. It's 60 square meters and has high ceilings and lots of lights. This studio is perfect for your painting.",
+        "W: Good, Mr. Kiesling. This studio is the best one that I've ever seen. Moreover, there are many art galleries and museums all around. I cannot wait to move in. How much is the monthly rent?",
+        "M: It's $2,700 a month. If you pay two months rent in advance, you will get one month free.",
+        "W: That's too much. That's much more than expected. Well, I think I need some time to make a final decision. Can I get back to you on Friday?"
+      ],
+      "dialogueStart": 1420.16,
+      "dialogueEnd": 1462.25,
+      "lineTimes": [
+        [
+          1420.16,
+          1430.44
+        ],
+        [
+          1431.17,
+          1444.09
+        ],
+        [
+          1444.61,
+          1451.11
+        ],
+        [
+          1451.59,
+          1462.25
+        ]
+      ],
+      "questionTimes": [
+        [
+          1463.61,
+          1476.46
+        ],
+        [
+          1476.46,
+          1490.49
+        ],
+        [
+          1490.49,
+          1497.99
+        ]
+      ]
     },
     {
       "id": "t2_q56",
@@ -1187,7 +2177,57 @@
       "groupId": "test2_g_56_58",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1502.45,
-      "audioEnd": 1593.39
+      "audioEnd": 1593.39,
+      "transcript": [
+        "M1: Hello, my name is Jim Preston. I heard the membership program to this art gallery is available and I know that members get cheaper admission, but are there any other benefits?",
+        "W: Yes, we provide special events for members only, such as media arts exhibitions and seminars about culture, art, and academics.",
+        "M1: That sounds interesting. How do I apply for an individual membership?",
+        "W: Sir, I have to get into a conference room for our regular meeting right now. So, Mr. Smith here explains how to apply for an individual membership to you.",
+        "M2: Mr. Preston, all you have to do is present your photo identification card and fill out this form. I can give you your membership card right after you fill it out.",
+        "M1: Oh, I got it. I'd like to sign up for an individual membership. Please give me a copy of the application form."
+      ],
+      "dialogueStart": 1509.13,
+      "dialogueEnd": 1561.2,
+      "lineTimes": [
+        [
+          1509.13,
+          1519.25
+        ],
+        [
+          1519.73,
+          1531.23
+        ],
+        [
+          1531.71,
+          1533.96
+        ],
+        [
+          1534.62,
+          1544.3
+        ],
+        [
+          1544.98,
+          1554.01
+        ],
+        [
+          1554.76,
+          1561.2
+        ]
+      ],
+      "questionTimes": [
+        [
+          1562.57,
+          1573.76
+        ],
+        [
+          1573.76,
+          1586.31
+        ],
+        [
+          1586.31,
+          1593.39
+        ]
+      ]
     },
     {
       "id": "t2_q57",
@@ -1208,7 +2248,57 @@
       "groupId": "test2_g_56_58",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1502.45,
-      "audioEnd": 1593.39
+      "audioEnd": 1593.39,
+      "transcript": [
+        "M1: Hello, my name is Jim Preston. I heard the membership program to this art gallery is available and I know that members get cheaper admission, but are there any other benefits?",
+        "W: Yes, we provide special events for members only, such as media arts exhibitions and seminars about culture, art, and academics.",
+        "M1: That sounds interesting. How do I apply for an individual membership?",
+        "W: Sir, I have to get into a conference room for our regular meeting right now. So, Mr. Smith here explains how to apply for an individual membership to you.",
+        "M2: Mr. Preston, all you have to do is present your photo identification card and fill out this form. I can give you your membership card right after you fill it out.",
+        "M1: Oh, I got it. I'd like to sign up for an individual membership. Please give me a copy of the application form."
+      ],
+      "dialogueStart": 1509.13,
+      "dialogueEnd": 1561.2,
+      "lineTimes": [
+        [
+          1509.13,
+          1519.25
+        ],
+        [
+          1519.73,
+          1531.23
+        ],
+        [
+          1531.71,
+          1533.96
+        ],
+        [
+          1534.62,
+          1544.3
+        ],
+        [
+          1544.98,
+          1554.01
+        ],
+        [
+          1554.76,
+          1561.2
+        ]
+      ],
+      "questionTimes": [
+        [
+          1562.57,
+          1573.76
+        ],
+        [
+          1573.76,
+          1586.31
+        ],
+        [
+          1586.31,
+          1593.39
+        ]
+      ]
     },
     {
       "id": "t2_q58",
@@ -1229,7 +2319,57 @@
       "groupId": "test2_g_56_58",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1502.45,
-      "audioEnd": 1593.39
+      "audioEnd": 1593.39,
+      "transcript": [
+        "M1: Hello, my name is Jim Preston. I heard the membership program to this art gallery is available and I know that members get cheaper admission, but are there any other benefits?",
+        "W: Yes, we provide special events for members only, such as media arts exhibitions and seminars about culture, art, and academics.",
+        "M1: That sounds interesting. How do I apply for an individual membership?",
+        "W: Sir, I have to get into a conference room for our regular meeting right now. So, Mr. Smith here explains how to apply for an individual membership to you.",
+        "M2: Mr. Preston, all you have to do is present your photo identification card and fill out this form. I can give you your membership card right after you fill it out.",
+        "M1: Oh, I got it. I'd like to sign up for an individual membership. Please give me a copy of the application form."
+      ],
+      "dialogueStart": 1509.13,
+      "dialogueEnd": 1561.2,
+      "lineTimes": [
+        [
+          1509.13,
+          1519.25
+        ],
+        [
+          1519.73,
+          1531.23
+        ],
+        [
+          1531.71,
+          1533.96
+        ],
+        [
+          1534.62,
+          1544.3
+        ],
+        [
+          1544.98,
+          1554.01
+        ],
+        [
+          1554.76,
+          1561.2
+        ]
+      ],
+      "questionTimes": [
+        [
+          1562.57,
+          1573.76
+        ],
+        [
+          1573.76,
+          1586.31
+        ],
+        [
+          1586.31,
+          1593.39
+        ]
+      ]
     },
     {
       "id": "t2_q59",
@@ -1250,7 +2390,47 @@
       "groupId": "test2_g_59_61",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1597.77,
-      "audioEnd": 1675.43
+      "audioEnd": 1675.43,
+      "transcript": [
+        "W: Have a look at our projected sales for this new album we released last week. We are expecting to be up at least 35% in the next quarter.",
+        "M: Everyone is very excited about the title song of the new album. It has gotten great reviews from radio shows and music reporters. How is it expected to sell overseas? And has it been promoted really well?",
+        "W: We are not expecting a sales increase in Europe as the Europeans aren't into this style of music, but in North America and Africa, we expect that it will sell very well, and it should also do well in some parts of Asia.",
+        "M: I believe it's going to be a huge hit all over the world."
+      ],
+      "dialogueStart": 1603.16,
+      "dialogueEnd": 1641.95,
+      "lineTimes": [
+        [
+          1603.16,
+          1611.55
+        ],
+        [
+          1612.29,
+          1624.23
+        ],
+        [
+          1624.81,
+          1638.25
+        ],
+        [
+          1638.9,
+          1641.95
+        ]
+      ],
+      "questionTimes": [
+        [
+          1643.48,
+          1654.8
+        ],
+        [
+          1654.8,
+          1667.16
+        ],
+        [
+          1667.16,
+          1675.43
+        ]
+      ]
     },
     {
       "id": "t2_q60",
@@ -1271,7 +2451,47 @@
       "groupId": "test2_g_59_61",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1597.77,
-      "audioEnd": 1675.43
+      "audioEnd": 1675.43,
+      "transcript": [
+        "W: Have a look at our projected sales for this new album we released last week. We are expecting to be up at least 35% in the next quarter.",
+        "M: Everyone is very excited about the title song of the new album. It has gotten great reviews from radio shows and music reporters. How is it expected to sell overseas? And has it been promoted really well?",
+        "W: We are not expecting a sales increase in Europe as the Europeans aren't into this style of music, but in North America and Africa, we expect that it will sell very well, and it should also do well in some parts of Asia.",
+        "M: I believe it's going to be a huge hit all over the world."
+      ],
+      "dialogueStart": 1603.16,
+      "dialogueEnd": 1641.95,
+      "lineTimes": [
+        [
+          1603.16,
+          1611.55
+        ],
+        [
+          1612.29,
+          1624.23
+        ],
+        [
+          1624.81,
+          1638.25
+        ],
+        [
+          1638.9,
+          1641.95
+        ]
+      ],
+      "questionTimes": [
+        [
+          1643.48,
+          1654.8
+        ],
+        [
+          1654.8,
+          1667.16
+        ],
+        [
+          1667.16,
+          1675.43
+        ]
+      ]
     },
     {
       "id": "t2_q61",
@@ -1292,7 +2512,47 @@
       "groupId": "test2_g_59_61",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1597.77,
-      "audioEnd": 1675.43
+      "audioEnd": 1675.43,
+      "transcript": [
+        "W: Have a look at our projected sales for this new album we released last week. We are expecting to be up at least 35% in the next quarter.",
+        "M: Everyone is very excited about the title song of the new album. It has gotten great reviews from radio shows and music reporters. How is it expected to sell overseas? And has it been promoted really well?",
+        "W: We are not expecting a sales increase in Europe as the Europeans aren't into this style of music, but in North America and Africa, we expect that it will sell very well, and it should also do well in some parts of Asia.",
+        "M: I believe it's going to be a huge hit all over the world."
+      ],
+      "dialogueStart": 1603.16,
+      "dialogueEnd": 1641.95,
+      "lineTimes": [
+        [
+          1603.16,
+          1611.55
+        ],
+        [
+          1612.29,
+          1624.23
+        ],
+        [
+          1624.81,
+          1638.25
+        ],
+        [
+          1638.9,
+          1641.95
+        ]
+      ],
+      "questionTimes": [
+        [
+          1643.48,
+          1654.8
+        ],
+        [
+          1654.8,
+          1667.16
+        ],
+        [
+          1667.16,
+          1675.43
+        ]
+      ]
     },
     {
       "id": "t2_q62",
@@ -1313,7 +2573,57 @@
       "groupId": "test2_g_62_64",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1679.88,
-      "audioEnd": 1775.97
+      "audioEnd": 1775.97,
+      "transcript": [
+        "M: Ms. Morgan, could you please lend me your ID card to the computer lab for a moment?",
+        "W1: No problem, Mr. Wilson. But what happened to yours? Since the company increased our internal security last January, no one has been allowed to enter the computer data storage room without the ID card.",
+        "M: I have no idea. When I touched my ID card to the sensor at the computer lab yesterday, it couldn't read mine. So I submitted my application form for an ID card before I left the office at 6. Um... I heard it usually takes three or four days to get a new one.",
+        "W1: I don't think so. You can get yours just one day after you submit an application form. Why don't you go to the security department to check and see if it has been issued?",
+        "W2: Oh, hey, Mr. Wilson! Good to see you here. I'm on my way to your office to get you a new ID card.",
+        "M: Wow, right on time! Thank you very much, Ms. Smith."
+      ],
+      "dialogueStart": 1686.59,
+      "dialogueEnd": 1742.45,
+      "lineTimes": [
+        [
+          1686.59,
+          1690.71
+        ],
+        [
+          1691.42,
+          1704.05
+        ],
+        [
+          1704.53,
+          1721.07
+        ],
+        [
+          1721.67,
+          1732.11
+        ],
+        [
+          1732.8,
+          1738.73
+        ],
+        [
+          1739.17,
+          1742.45
+        ]
+      ],
+      "questionTimes": [
+        [
+          1743.9,
+          1755.67
+        ],
+        [
+          1755.67,
+          1767.38
+        ],
+        [
+          1767.38,
+          1775.97
+        ]
+      ]
     },
     {
       "id": "t2_q63",
@@ -1334,7 +2644,57 @@
       "groupId": "test2_g_62_64",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1679.88,
-      "audioEnd": 1775.97
+      "audioEnd": 1775.97,
+      "transcript": [
+        "M: Ms. Morgan, could you please lend me your ID card to the computer lab for a moment?",
+        "W1: No problem, Mr. Wilson. But what happened to yours? Since the company increased our internal security last January, no one has been allowed to enter the computer data storage room without the ID card.",
+        "M: I have no idea. When I touched my ID card to the sensor at the computer lab yesterday, it couldn't read mine. So I submitted my application form for an ID card before I left the office at 6. Um... I heard it usually takes three or four days to get a new one.",
+        "W1: I don't think so. You can get yours just one day after you submit an application form. Why don't you go to the security department to check and see if it has been issued?",
+        "W2: Oh, hey, Mr. Wilson! Good to see you here. I'm on my way to your office to get you a new ID card.",
+        "M: Wow, right on time! Thank you very much, Ms. Smith."
+      ],
+      "dialogueStart": 1686.59,
+      "dialogueEnd": 1742.45,
+      "lineTimes": [
+        [
+          1686.59,
+          1690.71
+        ],
+        [
+          1691.42,
+          1704.05
+        ],
+        [
+          1704.53,
+          1721.07
+        ],
+        [
+          1721.67,
+          1732.11
+        ],
+        [
+          1732.8,
+          1738.73
+        ],
+        [
+          1739.17,
+          1742.45
+        ]
+      ],
+      "questionTimes": [
+        [
+          1743.9,
+          1755.67
+        ],
+        [
+          1755.67,
+          1767.38
+        ],
+        [
+          1767.38,
+          1775.97
+        ]
+      ]
     },
     {
       "id": "t2_q64",
@@ -1355,7 +2715,57 @@
       "groupId": "test2_g_62_64",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1679.88,
-      "audioEnd": 1775.97
+      "audioEnd": 1775.97,
+      "transcript": [
+        "M: Ms. Morgan, could you please lend me your ID card to the computer lab for a moment?",
+        "W1: No problem, Mr. Wilson. But what happened to yours? Since the company increased our internal security last January, no one has been allowed to enter the computer data storage room without the ID card.",
+        "M: I have no idea. When I touched my ID card to the sensor at the computer lab yesterday, it couldn't read mine. So I submitted my application form for an ID card before I left the office at 6. Um... I heard it usually takes three or four days to get a new one.",
+        "W1: I don't think so. You can get yours just one day after you submit an application form. Why don't you go to the security department to check and see if it has been issued?",
+        "W2: Oh, hey, Mr. Wilson! Good to see you here. I'm on my way to your office to get you a new ID card.",
+        "M: Wow, right on time! Thank you very much, Ms. Smith."
+      ],
+      "dialogueStart": 1686.59,
+      "dialogueEnd": 1742.45,
+      "lineTimes": [
+        [
+          1686.59,
+          1690.71
+        ],
+        [
+          1691.42,
+          1704.05
+        ],
+        [
+          1704.53,
+          1721.07
+        ],
+        [
+          1721.67,
+          1732.11
+        ],
+        [
+          1732.8,
+          1738.73
+        ],
+        [
+          1739.17,
+          1742.45
+        ]
+      ],
+      "questionTimes": [
+        [
+          1743.9,
+          1755.67
+        ],
+        [
+          1755.67,
+          1767.38
+        ],
+        [
+          1767.38,
+          1775.97
+        ]
+      ]
     },
     {
       "id": "t2_q65",
@@ -1377,7 +2787,57 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1787.06,
       "audioEnd": 1879.08,
-      "graphic": "assets/images/exam/test2_g_65_67.jpg"
+      "graphic": "assets/images/exam/test2_g_65_67.jpg",
+      "transcript": [
+        "M: Hi, I'm here to buy a new digital camera. Could you please recommend a good one for me?",
+        "W: I think KS-110 camera is outstanding. But I'm afraid that KS-110 cameras are currently out of stock. They are very popular among photographers. Naturally, they are selling like hot cakes.",
+        "M: Could you please tell me when I can buy the camera?",
+        "W: We put in an order this morning, so we'll have them in stock in two days, I mean, Thursday. If you leave your number, I'll call you as soon as they arrive.",
+        "M: Um...actually, tomorrow is my cousin's birthday, and I wanna give him the camera for his birthday present. So I have to buy one today, What am I going to do? It's a disaster.",
+        "W: In that case, I'll take a quick look on the stock database of some branches in the nearby cities. Please wait for a few minutes."
+      ],
+      "dialogueStart": 1793.52,
+      "dialogueEnd": 1844.95,
+      "lineTimes": [
+        [
+          1793.52,
+          1798.54
+        ],
+        [
+          1799.2,
+          1812.28
+        ],
+        [
+          1812.93,
+          1815.16
+        ],
+        [
+          1815.85,
+          1825.3
+        ],
+        [
+          1825.99,
+          1837.08
+        ],
+        [
+          1837.74,
+          1844.95
+        ]
+      ],
+      "questionTimes": [
+        [
+          1846.28,
+          1857.23
+        ],
+        [
+          1857.23,
+          1870.24
+        ],
+        [
+          1870.24,
+          1879.08
+        ]
+      ]
     },
     {
       "id": "t2_q66",
@@ -1399,7 +2859,57 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1787.06,
       "audioEnd": 1879.08,
-      "graphic": "assets/images/exam/test2_g_65_67.jpg"
+      "graphic": "assets/images/exam/test2_g_65_67.jpg",
+      "transcript": [
+        "M: Hi, I'm here to buy a new digital camera. Could you please recommend a good one for me?",
+        "W: I think KS-110 camera is outstanding. But I'm afraid that KS-110 cameras are currently out of stock. They are very popular among photographers. Naturally, they are selling like hot cakes.",
+        "M: Could you please tell me when I can buy the camera?",
+        "W: We put in an order this morning, so we'll have them in stock in two days, I mean, Thursday. If you leave your number, I'll call you as soon as they arrive.",
+        "M: Um...actually, tomorrow is my cousin's birthday, and I wanna give him the camera for his birthday present. So I have to buy one today, What am I going to do? It's a disaster.",
+        "W: In that case, I'll take a quick look on the stock database of some branches in the nearby cities. Please wait for a few minutes."
+      ],
+      "dialogueStart": 1793.52,
+      "dialogueEnd": 1844.95,
+      "lineTimes": [
+        [
+          1793.52,
+          1798.54
+        ],
+        [
+          1799.2,
+          1812.28
+        ],
+        [
+          1812.93,
+          1815.16
+        ],
+        [
+          1815.85,
+          1825.3
+        ],
+        [
+          1825.99,
+          1837.08
+        ],
+        [
+          1837.74,
+          1844.95
+        ]
+      ],
+      "questionTimes": [
+        [
+          1846.28,
+          1857.23
+        ],
+        [
+          1857.23,
+          1870.24
+        ],
+        [
+          1870.24,
+          1879.08
+        ]
+      ]
     },
     {
       "id": "t2_q67",
@@ -1421,7 +2931,57 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1787.06,
       "audioEnd": 1879.08,
-      "graphic": "assets/images/exam/test2_g_65_67.jpg"
+      "graphic": "assets/images/exam/test2_g_65_67.jpg",
+      "transcript": [
+        "M: Hi, I'm here to buy a new digital camera. Could you please recommend a good one for me?",
+        "W: I think KS-110 camera is outstanding. But I'm afraid that KS-110 cameras are currently out of stock. They are very popular among photographers. Naturally, they are selling like hot cakes.",
+        "M: Could you please tell me when I can buy the camera?",
+        "W: We put in an order this morning, so we'll have them in stock in two days, I mean, Thursday. If you leave your number, I'll call you as soon as they arrive.",
+        "M: Um...actually, tomorrow is my cousin's birthday, and I wanna give him the camera for his birthday present. So I have to buy one today, What am I going to do? It's a disaster.",
+        "W: In that case, I'll take a quick look on the stock database of some branches in the nearby cities. Please wait for a few minutes."
+      ],
+      "dialogueStart": 1793.52,
+      "dialogueEnd": 1844.95,
+      "lineTimes": [
+        [
+          1793.52,
+          1798.54
+        ],
+        [
+          1799.2,
+          1812.28
+        ],
+        [
+          1812.93,
+          1815.16
+        ],
+        [
+          1815.85,
+          1825.3
+        ],
+        [
+          1825.99,
+          1837.08
+        ],
+        [
+          1837.74,
+          1844.95
+        ]
+      ],
+      "questionTimes": [
+        [
+          1846.28,
+          1857.23
+        ],
+        [
+          1857.23,
+          1870.24
+        ],
+        [
+          1870.24,
+          1879.08
+        ]
+      ]
     },
     {
       "id": "t2_q68",
@@ -1443,7 +3003,57 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1883.43,
       "audioEnd": 1965.56,
-      "graphic": "assets/images/exam/test2_g_68_70.jpg"
+      "graphic": "assets/images/exam/test2_g_68_70.jpg",
+      "transcript": [
+        "M: Excuse me, I'm here to purchase tickets to the new play \"Romantic Cats\". Could you tell me where I can buy them?",
+        "W: I'm sorry, but tickets to \"Romantic Cats\" are not available on site yet. I mean, they are available only through the Internet.",
+        "M: Um... can I access the Internet through my mobile phone and purchase a ticket?",
+        "W: Yes, you can purchase your tickets on your cellular phone now. Just log on to the theater's official Web site, choose the period of your preference, and pay for it. That's all.",
+        "M: Thanks a lot. I've just chosen this one and approved this transaction, the process is complete? Everything is all right?",
+        "W: Yes. You have now reserved two tickets for \"Romantic Cats\" for the opening night."
+      ],
+      "dialogueStart": 1889.84,
+      "dialogueEnd": 1932.49,
+      "lineTimes": [
+        [
+          1889.84,
+          1895.96
+        ],
+        [
+          1896.64,
+          1904.24
+        ],
+        [
+          1904.77,
+          1908.7
+        ],
+        [
+          1909.39,
+          1919.49
+        ],
+        [
+          1920.09,
+          1926.84
+        ],
+        [
+          1927.34,
+          1932.49
+        ]
+      ],
+      "questionTimes": [
+        [
+          1933.83,
+          1945.18
+        ],
+        [
+          1945.18,
+          1957.09
+        ],
+        [
+          1957.09,
+          1965.56
+        ]
+      ]
     },
     {
       "id": "t2_q69",
@@ -1465,7 +3075,57 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1883.43,
       "audioEnd": 1965.56,
-      "graphic": "assets/images/exam/test2_g_68_70.jpg"
+      "graphic": "assets/images/exam/test2_g_68_70.jpg",
+      "transcript": [
+        "M: Excuse me, I'm here to purchase tickets to the new play \"Romantic Cats\". Could you tell me where I can buy them?",
+        "W: I'm sorry, but tickets to \"Romantic Cats\" are not available on site yet. I mean, they are available only through the Internet.",
+        "M: Um... can I access the Internet through my mobile phone and purchase a ticket?",
+        "W: Yes, you can purchase your tickets on your cellular phone now. Just log on to the theater's official Web site, choose the period of your preference, and pay for it. That's all.",
+        "M: Thanks a lot. I've just chosen this one and approved this transaction, the process is complete? Everything is all right?",
+        "W: Yes. You have now reserved two tickets for \"Romantic Cats\" for the opening night."
+      ],
+      "dialogueStart": 1889.84,
+      "dialogueEnd": 1932.49,
+      "lineTimes": [
+        [
+          1889.84,
+          1895.96
+        ],
+        [
+          1896.64,
+          1904.24
+        ],
+        [
+          1904.77,
+          1908.7
+        ],
+        [
+          1909.39,
+          1919.49
+        ],
+        [
+          1920.09,
+          1926.84
+        ],
+        [
+          1927.34,
+          1932.49
+        ]
+      ],
+      "questionTimes": [
+        [
+          1933.83,
+          1945.18
+        ],
+        [
+          1945.18,
+          1957.09
+        ],
+        [
+          1957.09,
+          1965.56
+        ]
+      ]
     },
     {
       "id": "t2_q70",
@@ -1487,7 +3147,57 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1883.43,
       "audioEnd": 1965.56,
-      "graphic": "assets/images/exam/test2_g_68_70.jpg"
+      "graphic": "assets/images/exam/test2_g_68_70.jpg",
+      "transcript": [
+        "M: Excuse me, I'm here to purchase tickets to the new play \"Romantic Cats\". Could you tell me where I can buy them?",
+        "W: I'm sorry, but tickets to \"Romantic Cats\" are not available on site yet. I mean, they are available only through the Internet.",
+        "M: Um... can I access the Internet through my mobile phone and purchase a ticket?",
+        "W: Yes, you can purchase your tickets on your cellular phone now. Just log on to the theater's official Web site, choose the period of your preference, and pay for it. That's all.",
+        "M: Thanks a lot. I've just chosen this one and approved this transaction, the process is complete? Everything is all right?",
+        "W: Yes. You have now reserved two tickets for \"Romantic Cats\" for the opening night."
+      ],
+      "dialogueStart": 1889.84,
+      "dialogueEnd": 1932.49,
+      "lineTimes": [
+        [
+          1889.84,
+          1895.96
+        ],
+        [
+          1896.64,
+          1904.24
+        ],
+        [
+          1904.77,
+          1908.7
+        ],
+        [
+          1909.39,
+          1919.49
+        ],
+        [
+          1920.09,
+          1926.84
+        ],
+        [
+          1927.34,
+          1932.49
+        ]
+      ],
+      "questionTimes": [
+        [
+          1933.83,
+          1945.18
+        ],
+        [
+          1945.18,
+          1957.09
+        ],
+        [
+          1957.09,
+          1965.56
+        ]
+      ]
     },
     {
       "id": "t2_q71",
@@ -1508,7 +3218,52 @@
       "groupId": "test2_g_71_73",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1993.6,
-      "audioEnd": 2065.8
+      "audioEnd": 2065.8,
+      "transcript": [
+        "Good morning, Mr. Wilson. This is Whitney Hess from Member Services at the Florida Fitness Center.",
+        "I'm calling to confirm that we received your application for membership to the health spa and gym facilities.",
+        "In order to complete the membership process, we also require two forms of identification from you.",
+        "One of these must include a photograph. You can scan and e-mail these to me at members@floridafitness.com at any time.",
+        "Once we have received these documents, we will send you your membership card."
+      ],
+      "dialogueStart": 1999.07,
+      "dialogueEnd": 2033.27,
+      "lineTimes": [
+        [
+          1999.07,
+          2004.89
+        ],
+        [
+          2005.4,
+          2011.77
+        ],
+        [
+          2012.43,
+          2019.0
+        ],
+        [
+          2019.88,
+          2028.7
+        ],
+        [
+          2029.33,
+          2033.27
+        ]
+      ],
+      "questionTimes": [
+        [
+          2034.65,
+          2046.45
+        ],
+        [
+          2046.45,
+          2058.11
+        ],
+        [
+          2058.11,
+          2065.8
+        ]
+      ]
     },
     {
       "id": "t2_q72",
@@ -1529,7 +3284,52 @@
       "groupId": "test2_g_71_73",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1993.6,
-      "audioEnd": 2065.8
+      "audioEnd": 2065.8,
+      "transcript": [
+        "Good morning, Mr. Wilson. This is Whitney Hess from Member Services at the Florida Fitness Center.",
+        "I'm calling to confirm that we received your application for membership to the health spa and gym facilities.",
+        "In order to complete the membership process, we also require two forms of identification from you.",
+        "One of these must include a photograph. You can scan and e-mail these to me at members@floridafitness.com at any time.",
+        "Once we have received these documents, we will send you your membership card."
+      ],
+      "dialogueStart": 1999.07,
+      "dialogueEnd": 2033.27,
+      "lineTimes": [
+        [
+          1999.07,
+          2004.89
+        ],
+        [
+          2005.4,
+          2011.77
+        ],
+        [
+          2012.43,
+          2019.0
+        ],
+        [
+          2019.88,
+          2028.7
+        ],
+        [
+          2029.33,
+          2033.27
+        ]
+      ],
+      "questionTimes": [
+        [
+          2034.65,
+          2046.45
+        ],
+        [
+          2046.45,
+          2058.11
+        ],
+        [
+          2058.11,
+          2065.8
+        ]
+      ]
     },
     {
       "id": "t2_q73",
@@ -1550,7 +3350,52 @@
       "groupId": "test2_g_71_73",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 1993.6,
-      "audioEnd": 2065.8
+      "audioEnd": 2065.8,
+      "transcript": [
+        "Good morning, Mr. Wilson. This is Whitney Hess from Member Services at the Florida Fitness Center.",
+        "I'm calling to confirm that we received your application for membership to the health spa and gym facilities.",
+        "In order to complete the membership process, we also require two forms of identification from you.",
+        "One of these must include a photograph. You can scan and e-mail these to me at members@floridafitness.com at any time.",
+        "Once we have received these documents, we will send you your membership card."
+      ],
+      "dialogueStart": 1999.07,
+      "dialogueEnd": 2033.27,
+      "lineTimes": [
+        [
+          1999.07,
+          2004.89
+        ],
+        [
+          2005.4,
+          2011.77
+        ],
+        [
+          2012.43,
+          2019.0
+        ],
+        [
+          2019.88,
+          2028.7
+        ],
+        [
+          2029.33,
+          2033.27
+        ]
+      ],
+      "questionTimes": [
+        [
+          2034.65,
+          2046.45
+        ],
+        [
+          2046.45,
+          2058.11
+        ],
+        [
+          2058.11,
+          2065.8
+        ]
+      ]
     },
     {
       "id": "t2_q74",
@@ -1571,7 +3416,57 @@
       "groupId": "test2_g_74_76",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2070.22,
-      "audioEnd": 2150.74
+      "audioEnd": 2150.74,
+      "transcript": [
+        "Hello. I'm calling to leave a message for Mr. Wrightson.",
+        "This is Lisa Wick from Marlowe's Carpet and Flooring. We were scheduled to deliver and install some carpeting in your store early tomorrow morning, but during the thunderstorm this morning, a telephone pole and an electric transformer came down, and they're blocking the road from our factory.",
+        "We simply can't move our trucks until the pole and transformer are cleared.",
+        "I'm sorry for the inconvenience; I hope it doesn't affect your business!",
+        "Please call me when you get this message, and we can reschedule a time convenient for you.",
+        "You know my cell phone number. Thank you."
+      ],
+      "dialogueStart": 2075.84,
+      "dialogueEnd": 2114.32,
+      "lineTimes": [
+        [
+          2075.84,
+          2079.17
+        ],
+        [
+          2079.67,
+          2097.42
+        ],
+        [
+          2098.01,
+          2102.05
+        ],
+        [
+          2102.67,
+          2106.7
+        ],
+        [
+          2107.27,
+          2111.71
+        ],
+        [
+          2112.27,
+          2114.32
+        ]
+      ],
+      "questionTimes": [
+        [
+          2115.66,
+          2128.02
+        ],
+        [
+          2128.02,
+          2143.05
+        ],
+        [
+          2143.05,
+          2150.74
+        ]
+      ]
     },
     {
       "id": "t2_q75",
@@ -1592,7 +3487,57 @@
       "groupId": "test2_g_74_76",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2070.22,
-      "audioEnd": 2150.74
+      "audioEnd": 2150.74,
+      "transcript": [
+        "Hello. I'm calling to leave a message for Mr. Wrightson.",
+        "This is Lisa Wick from Marlowe's Carpet and Flooring. We were scheduled to deliver and install some carpeting in your store early tomorrow morning, but during the thunderstorm this morning, a telephone pole and an electric transformer came down, and they're blocking the road from our factory.",
+        "We simply can't move our trucks until the pole and transformer are cleared.",
+        "I'm sorry for the inconvenience; I hope it doesn't affect your business!",
+        "Please call me when you get this message, and we can reschedule a time convenient for you.",
+        "You know my cell phone number. Thank you."
+      ],
+      "dialogueStart": 2075.84,
+      "dialogueEnd": 2114.32,
+      "lineTimes": [
+        [
+          2075.84,
+          2079.17
+        ],
+        [
+          2079.67,
+          2097.42
+        ],
+        [
+          2098.01,
+          2102.05
+        ],
+        [
+          2102.67,
+          2106.7
+        ],
+        [
+          2107.27,
+          2111.71
+        ],
+        [
+          2112.27,
+          2114.32
+        ]
+      ],
+      "questionTimes": [
+        [
+          2115.66,
+          2128.02
+        ],
+        [
+          2128.02,
+          2143.05
+        ],
+        [
+          2143.05,
+          2150.74
+        ]
+      ]
     },
     {
       "id": "t2_q76",
@@ -1613,7 +3558,57 @@
       "groupId": "test2_g_74_76",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2070.22,
-      "audioEnd": 2150.74
+      "audioEnd": 2150.74,
+      "transcript": [
+        "Hello. I'm calling to leave a message for Mr. Wrightson.",
+        "This is Lisa Wick from Marlowe's Carpet and Flooring. We were scheduled to deliver and install some carpeting in your store early tomorrow morning, but during the thunderstorm this morning, a telephone pole and an electric transformer came down, and they're blocking the road from our factory.",
+        "We simply can't move our trucks until the pole and transformer are cleared.",
+        "I'm sorry for the inconvenience; I hope it doesn't affect your business!",
+        "Please call me when you get this message, and we can reschedule a time convenient for you.",
+        "You know my cell phone number. Thank you."
+      ],
+      "dialogueStart": 2075.84,
+      "dialogueEnd": 2114.32,
+      "lineTimes": [
+        [
+          2075.84,
+          2079.17
+        ],
+        [
+          2079.67,
+          2097.42
+        ],
+        [
+          2098.01,
+          2102.05
+        ],
+        [
+          2102.67,
+          2106.7
+        ],
+        [
+          2107.27,
+          2111.71
+        ],
+        [
+          2112.27,
+          2114.32
+        ]
+      ],
+      "questionTimes": [
+        [
+          2115.66,
+          2128.02
+        ],
+        [
+          2128.02,
+          2143.05
+        ],
+        [
+          2143.05,
+          2150.74
+        ]
+      ]
     },
     {
       "id": "t2_q77",
@@ -1634,7 +3629,47 @@
       "groupId": "test2_g_77_79",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2155.13,
-      "audioEnd": 2224.01
+      "audioEnd": 2224.01,
+      "transcript": [
+        "Don't miss the annual Mega Sale at Lucky Mart this week.",
+        "Our entire selection of organic fruits and vegetables will be 40% off, and there will be various discounts on beverages, cereals, meat, and much more.",
+        "When you buy any amount of our organic fruits or vegetables, you'll also receive a free sampler of our fresh fruit juices.",
+        "Take advantage of the healthiest products in town. And don't forget that the sale ends at the end of the week."
+      ],
+      "dialogueStart": 2160.77,
+      "dialogueEnd": 2190.35,
+      "lineTimes": [
+        [
+          2160.77,
+          2164.38
+        ],
+        [
+          2164.89,
+          2175.25
+        ],
+        [
+          2176.02,
+          2183.22
+        ],
+        [
+          2184.02,
+          2190.35
+        ]
+      ],
+      "questionTimes": [
+        [
+          2191.64,
+          2204.15
+        ],
+        [
+          2204.15,
+          2215.88
+        ],
+        [
+          2215.88,
+          2224.01
+        ]
+      ]
     },
     {
       "id": "t2_q78",
@@ -1655,7 +3690,47 @@
       "groupId": "test2_g_77_79",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2155.13,
-      "audioEnd": 2224.01
+      "audioEnd": 2224.01,
+      "transcript": [
+        "Don't miss the annual Mega Sale at Lucky Mart this week.",
+        "Our entire selection of organic fruits and vegetables will be 40% off, and there will be various discounts on beverages, cereals, meat, and much more.",
+        "When you buy any amount of our organic fruits or vegetables, you'll also receive a free sampler of our fresh fruit juices.",
+        "Take advantage of the healthiest products in town. And don't forget that the sale ends at the end of the week."
+      ],
+      "dialogueStart": 2160.77,
+      "dialogueEnd": 2190.35,
+      "lineTimes": [
+        [
+          2160.77,
+          2164.38
+        ],
+        [
+          2164.89,
+          2175.25
+        ],
+        [
+          2176.02,
+          2183.22
+        ],
+        [
+          2184.02,
+          2190.35
+        ]
+      ],
+      "questionTimes": [
+        [
+          2191.64,
+          2204.15
+        ],
+        [
+          2204.15,
+          2215.88
+        ],
+        [
+          2215.88,
+          2224.01
+        ]
+      ]
     },
     {
       "id": "t2_q79",
@@ -1676,7 +3751,47 @@
       "groupId": "test2_g_77_79",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2155.13,
-      "audioEnd": 2224.01
+      "audioEnd": 2224.01,
+      "transcript": [
+        "Don't miss the annual Mega Sale at Lucky Mart this week.",
+        "Our entire selection of organic fruits and vegetables will be 40% off, and there will be various discounts on beverages, cereals, meat, and much more.",
+        "When you buy any amount of our organic fruits or vegetables, you'll also receive a free sampler of our fresh fruit juices.",
+        "Take advantage of the healthiest products in town. And don't forget that the sale ends at the end of the week."
+      ],
+      "dialogueStart": 2160.77,
+      "dialogueEnd": 2190.35,
+      "lineTimes": [
+        [
+          2160.77,
+          2164.38
+        ],
+        [
+          2164.89,
+          2175.25
+        ],
+        [
+          2176.02,
+          2183.22
+        ],
+        [
+          2184.02,
+          2190.35
+        ]
+      ],
+      "questionTimes": [
+        [
+          2191.64,
+          2204.15
+        ],
+        [
+          2204.15,
+          2215.88
+        ],
+        [
+          2215.88,
+          2224.01
+        ]
+      ]
     },
     {
       "id": "t2_q80",
@@ -1697,7 +3812,62 @@
       "groupId": "test2_g_80_82",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2228.38,
-      "audioEnd": 2315.44
+      "audioEnd": 2315.44,
+      "transcript": [
+        "Greetings, everyone. As you know, we're here to learn more to enhance our public speaking ability, a vital skill for corporate leaders and management.",
+        "Do you prepare for days for important work presentations but still fail to make the impression you want to?",
+        "Well, many people have that problem. In fact, the majority of people rank public speaking as their greatest fear.",
+        "But have no fear: Good public speaking is not just a talent.",
+        "It's a skill within us all and can be harnessed in a way that communicates the best you and your company have to offer.",
+        "Today, I'll teach you the simplest ways to project a confident demeanor whenever you speak in front of other people.",
+        "I'd like everyone to find a partner now. We're going to start with a quick exercise."
+      ],
+      "dialogueStart": 2234.11,
+      "dialogueEnd": 2281.65,
+      "lineTimes": [
+        [
+          2234.11,
+          2242.4
+        ],
+        [
+          2243.22,
+          2249.98
+        ],
+        [
+          2250.41,
+          2257.04
+        ],
+        [
+          2257.74,
+          2259.09
+        ],
+        [
+          2259.75,
+          2269.26
+        ],
+        [
+          2270.03,
+          2276.3
+        ],
+        [
+          2277.03,
+          2281.65
+        ]
+      ],
+      "questionTimes": [
+        [
+          2282.99,
+          2294.27
+        ],
+        [
+          2294.27,
+          2307.79
+        ],
+        [
+          2307.79,
+          2315.44
+        ]
+      ]
     },
     {
       "id": "t2_q81",
@@ -1718,7 +3888,62 @@
       "groupId": "test2_g_80_82",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2228.38,
-      "audioEnd": 2315.44
+      "audioEnd": 2315.44,
+      "transcript": [
+        "Greetings, everyone. As you know, we're here to learn more to enhance our public speaking ability, a vital skill for corporate leaders and management.",
+        "Do you prepare for days for important work presentations but still fail to make the impression you want to?",
+        "Well, many people have that problem. In fact, the majority of people rank public speaking as their greatest fear.",
+        "But have no fear: Good public speaking is not just a talent.",
+        "It's a skill within us all and can be harnessed in a way that communicates the best you and your company have to offer.",
+        "Today, I'll teach you the simplest ways to project a confident demeanor whenever you speak in front of other people.",
+        "I'd like everyone to find a partner now. We're going to start with a quick exercise."
+      ],
+      "dialogueStart": 2234.11,
+      "dialogueEnd": 2281.65,
+      "lineTimes": [
+        [
+          2234.11,
+          2242.4
+        ],
+        [
+          2243.22,
+          2249.98
+        ],
+        [
+          2250.41,
+          2257.04
+        ],
+        [
+          2257.74,
+          2259.09
+        ],
+        [
+          2259.75,
+          2269.26
+        ],
+        [
+          2270.03,
+          2276.3
+        ],
+        [
+          2277.03,
+          2281.65
+        ]
+      ],
+      "questionTimes": [
+        [
+          2282.99,
+          2294.27
+        ],
+        [
+          2294.27,
+          2307.79
+        ],
+        [
+          2307.79,
+          2315.44
+        ]
+      ]
     },
     {
       "id": "t2_q82",
@@ -1739,7 +3964,62 @@
       "groupId": "test2_g_80_82",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2228.38,
-      "audioEnd": 2315.44
+      "audioEnd": 2315.44,
+      "transcript": [
+        "Greetings, everyone. As you know, we're here to learn more to enhance our public speaking ability, a vital skill for corporate leaders and management.",
+        "Do you prepare for days for important work presentations but still fail to make the impression you want to?",
+        "Well, many people have that problem. In fact, the majority of people rank public speaking as their greatest fear.",
+        "But have no fear: Good public speaking is not just a talent.",
+        "It's a skill within us all and can be harnessed in a way that communicates the best you and your company have to offer.",
+        "Today, I'll teach you the simplest ways to project a confident demeanor whenever you speak in front of other people.",
+        "I'd like everyone to find a partner now. We're going to start with a quick exercise."
+      ],
+      "dialogueStart": 2234.11,
+      "dialogueEnd": 2281.65,
+      "lineTimes": [
+        [
+          2234.11,
+          2242.4
+        ],
+        [
+          2243.22,
+          2249.98
+        ],
+        [
+          2250.41,
+          2257.04
+        ],
+        [
+          2257.74,
+          2259.09
+        ],
+        [
+          2259.75,
+          2269.26
+        ],
+        [
+          2270.03,
+          2276.3
+        ],
+        [
+          2277.03,
+          2281.65
+        ]
+      ],
+      "questionTimes": [
+        [
+          2282.99,
+          2294.27
+        ],
+        [
+          2294.27,
+          2307.79
+        ],
+        [
+          2307.79,
+          2315.44
+        ]
+      ]
     },
     {
       "id": "t2_q83",
@@ -1760,7 +4040,47 @@
       "groupId": "test2_g_83_85",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2326.58,
-      "audioEnd": 2399.12
+      "audioEnd": 2399.12,
+      "transcript": [
+        "Next, we have some local news. Mr. John Adams, the principal of Syracuse High School, has announced that the school will merge with East Concord Academy.",
+        "The merger will occur in August shortly before the beginning of the new school semester in September.",
+        "In a statement to a local newspaper, Mr. Adams said that the merger will result in the new school becoming one of the most elite educational institutions in America thanks to the combined experience of both schools' teaching staff.",
+        "The merged high school, likely to be called East Concord Syracuse High, will have the largest number of students of any school in North America."
+      ],
+      "dialogueStart": 2331.74,
+      "dialogueEnd": 2367.49,
+      "lineTimes": [
+        [
+          2331.74,
+          2340.5
+        ],
+        [
+          2341.13,
+          2345.75
+        ],
+        [
+          2346.47,
+          2358.85
+        ],
+        [
+          2359.39,
+          2367.49
+        ]
+      ],
+      "questionTimes": [
+        [
+          2368.82,
+          2380.3
+        ],
+        [
+          2380.3,
+          2391.81
+        ],
+        [
+          2391.81,
+          2399.12
+        ]
+      ]
     },
     {
       "id": "t2_q84",
@@ -1781,7 +4101,47 @@
       "groupId": "test2_g_83_85",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2326.58,
-      "audioEnd": 2399.12
+      "audioEnd": 2399.12,
+      "transcript": [
+        "Next, we have some local news. Mr. John Adams, the principal of Syracuse High School, has announced that the school will merge with East Concord Academy.",
+        "The merger will occur in August shortly before the beginning of the new school semester in September.",
+        "In a statement to a local newspaper, Mr. Adams said that the merger will result in the new school becoming one of the most elite educational institutions in America thanks to the combined experience of both schools' teaching staff.",
+        "The merged high school, likely to be called East Concord Syracuse High, will have the largest number of students of any school in North America."
+      ],
+      "dialogueStart": 2331.74,
+      "dialogueEnd": 2367.49,
+      "lineTimes": [
+        [
+          2331.74,
+          2340.5
+        ],
+        [
+          2341.13,
+          2345.75
+        ],
+        [
+          2346.47,
+          2358.85
+        ],
+        [
+          2359.39,
+          2367.49
+        ]
+      ],
+      "questionTimes": [
+        [
+          2368.82,
+          2380.3
+        ],
+        [
+          2380.3,
+          2391.81
+        ],
+        [
+          2391.81,
+          2399.12
+        ]
+      ]
     },
     {
       "id": "t2_q85",
@@ -1802,7 +4162,47 @@
       "groupId": "test2_g_83_85",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2326.58,
-      "audioEnd": 2399.12
+      "audioEnd": 2399.12,
+      "transcript": [
+        "Next, we have some local news. Mr. John Adams, the principal of Syracuse High School, has announced that the school will merge with East Concord Academy.",
+        "The merger will occur in August shortly before the beginning of the new school semester in September.",
+        "In a statement to a local newspaper, Mr. Adams said that the merger will result in the new school becoming one of the most elite educational institutions in America thanks to the combined experience of both schools' teaching staff.",
+        "The merged high school, likely to be called East Concord Syracuse High, will have the largest number of students of any school in North America."
+      ],
+      "dialogueStart": 2331.74,
+      "dialogueEnd": 2367.49,
+      "lineTimes": [
+        [
+          2331.74,
+          2340.5
+        ],
+        [
+          2341.13,
+          2345.75
+        ],
+        [
+          2346.47,
+          2358.85
+        ],
+        [
+          2359.39,
+          2367.49
+        ]
+      ],
+      "questionTimes": [
+        [
+          2368.82,
+          2380.3
+        ],
+        [
+          2380.3,
+          2391.81
+        ],
+        [
+          2391.81,
+          2399.12
+        ]
+      ]
     },
     {
       "id": "t2_q86",
@@ -1823,7 +4223,57 @@
       "groupId": "test2_g_86_88",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2403.44,
-      "audioEnd": 2476.74
+      "audioEnd": 2476.74,
+      "transcript": [
+        "Before we begin our meeting today, I have a quick announcement to make.",
+        "I realize that many of our workers have been struggling to get to work because of the heavy traffic on the highways.",
+        "Well, from next Monday, our firm will be providing a company bus service for employees that live more than twenty miles from our offices.",
+        "If you would like to enroll in the company bus program, you must fill out an application form.",
+        "A list of pickup points will be finalized and presented to you on Thursday.",
+        "We hope this makes your commuting time less stressful."
+      ],
+      "dialogueStart": 2408.47,
+      "dialogueEnd": 2441.43,
+      "lineTimes": [
+        [
+          2408.47,
+          2412.41
+        ],
+        [
+          2413.04,
+          2418.86
+        ],
+        [
+          2419.47,
+          2427.44
+        ],
+        [
+          2428.16,
+          2432.9
+        ],
+        [
+          2433.61,
+          2437.83
+        ],
+        [
+          2438.5,
+          2441.43
+        ]
+      ],
+      "questionTimes": [
+        [
+          2442.82,
+          2456.38
+        ],
+        [
+          2456.38,
+          2468.38
+        ],
+        [
+          2468.38,
+          2476.74
+        ]
+      ]
     },
     {
       "id": "t2_q87",
@@ -1844,7 +4294,57 @@
       "groupId": "test2_g_86_88",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2403.44,
-      "audioEnd": 2476.74
+      "audioEnd": 2476.74,
+      "transcript": [
+        "Before we begin our meeting today, I have a quick announcement to make.",
+        "I realize that many of our workers have been struggling to get to work because of the heavy traffic on the highways.",
+        "Well, from next Monday, our firm will be providing a company bus service for employees that live more than twenty miles from our offices.",
+        "If you would like to enroll in the company bus program, you must fill out an application form.",
+        "A list of pickup points will be finalized and presented to you on Thursday.",
+        "We hope this makes your commuting time less stressful."
+      ],
+      "dialogueStart": 2408.47,
+      "dialogueEnd": 2441.43,
+      "lineTimes": [
+        [
+          2408.47,
+          2412.41
+        ],
+        [
+          2413.04,
+          2418.86
+        ],
+        [
+          2419.47,
+          2427.44
+        ],
+        [
+          2428.16,
+          2432.9
+        ],
+        [
+          2433.61,
+          2437.83
+        ],
+        [
+          2438.5,
+          2441.43
+        ]
+      ],
+      "questionTimes": [
+        [
+          2442.82,
+          2456.38
+        ],
+        [
+          2456.38,
+          2468.38
+        ],
+        [
+          2468.38,
+          2476.74
+        ]
+      ]
     },
     {
       "id": "t2_q88",
@@ -1865,7 +4365,57 @@
       "groupId": "test2_g_86_88",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2403.44,
-      "audioEnd": 2476.74
+      "audioEnd": 2476.74,
+      "transcript": [
+        "Before we begin our meeting today, I have a quick announcement to make.",
+        "I realize that many of our workers have been struggling to get to work because of the heavy traffic on the highways.",
+        "Well, from next Monday, our firm will be providing a company bus service for employees that live more than twenty miles from our offices.",
+        "If you would like to enroll in the company bus program, you must fill out an application form.",
+        "A list of pickup points will be finalized and presented to you on Thursday.",
+        "We hope this makes your commuting time less stressful."
+      ],
+      "dialogueStart": 2408.47,
+      "dialogueEnd": 2441.43,
+      "lineTimes": [
+        [
+          2408.47,
+          2412.41
+        ],
+        [
+          2413.04,
+          2418.86
+        ],
+        [
+          2419.47,
+          2427.44
+        ],
+        [
+          2428.16,
+          2432.9
+        ],
+        [
+          2433.61,
+          2437.83
+        ],
+        [
+          2438.5,
+          2441.43
+        ]
+      ],
+      "questionTimes": [
+        [
+          2442.82,
+          2456.38
+        ],
+        [
+          2456.38,
+          2468.38
+        ],
+        [
+          2468.38,
+          2476.74
+        ]
+      ]
     },
     {
       "id": "t2_q89",
@@ -1886,7 +4436,57 @@
       "groupId": "test2_g_89_91",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2481.17,
-      "audioEnd": 2557.61
+      "audioEnd": 2557.61,
+      "transcript": [
+        "Do you need to improve your qualifications but don't have time to attend a university?",
+        "At Berkeley City College, you can obtain a certificate in a variety of professions in under two years.",
+        "Once you receive your certificate, our qualified staff will even assist you in finding your first job.",
+        "Our fall semester starts on September 13, and we are accepting applications now.",
+        "Berkeley City College is conveniently located in central Berkeley off Highway 80.",
+        "For more information, call our student services team at 510-946-6657 today."
+      ],
+      "dialogueStart": 2486.43,
+      "dialogueEnd": 2523.31,
+      "lineTimes": [
+        [
+          2486.43,
+          2491.11
+        ],
+        [
+          2491.68,
+          2497.47
+        ],
+        [
+          2498.23,
+          2506.98
+        ],
+        [
+          2507.47,
+          2509.39
+        ],
+        [
+          2510.18,
+          2515.08
+        ],
+        [
+          2515.91,
+          2523.31
+        ]
+      ],
+      "questionTimes": [
+        [
+          2524.67,
+          2536.27
+        ],
+        [
+          2536.27,
+          2549.85
+        ],
+        [
+          2549.85,
+          2557.61
+        ]
+      ]
     },
     {
       "id": "t2_q90",
@@ -1907,7 +4507,57 @@
       "groupId": "test2_g_89_91",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2481.17,
-      "audioEnd": 2557.61
+      "audioEnd": 2557.61,
+      "transcript": [
+        "Do you need to improve your qualifications but don't have time to attend a university?",
+        "At Berkeley City College, you can obtain a certificate in a variety of professions in under two years.",
+        "Once you receive your certificate, our qualified staff will even assist you in finding your first job.",
+        "Our fall semester starts on September 13, and we are accepting applications now.",
+        "Berkeley City College is conveniently located in central Berkeley off Highway 80.",
+        "For more information, call our student services team at 510-946-6657 today."
+      ],
+      "dialogueStart": 2486.43,
+      "dialogueEnd": 2523.31,
+      "lineTimes": [
+        [
+          2486.43,
+          2491.11
+        ],
+        [
+          2491.68,
+          2497.47
+        ],
+        [
+          2498.23,
+          2506.98
+        ],
+        [
+          2507.47,
+          2509.39
+        ],
+        [
+          2510.18,
+          2515.08
+        ],
+        [
+          2515.91,
+          2523.31
+        ]
+      ],
+      "questionTimes": [
+        [
+          2524.67,
+          2536.27
+        ],
+        [
+          2536.27,
+          2549.85
+        ],
+        [
+          2549.85,
+          2557.61
+        ]
+      ]
     },
     {
       "id": "t2_q91",
@@ -1928,7 +4578,57 @@
       "groupId": "test2_g_89_91",
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2481.17,
-      "audioEnd": 2557.61
+      "audioEnd": 2557.61,
+      "transcript": [
+        "Do you need to improve your qualifications but don't have time to attend a university?",
+        "At Berkeley City College, you can obtain a certificate in a variety of professions in under two years.",
+        "Once you receive your certificate, our qualified staff will even assist you in finding your first job.",
+        "Our fall semester starts on September 13, and we are accepting applications now.",
+        "Berkeley City College is conveniently located in central Berkeley off Highway 80.",
+        "For more information, call our student services team at 510-946-6657 today."
+      ],
+      "dialogueStart": 2486.43,
+      "dialogueEnd": 2523.31,
+      "lineTimes": [
+        [
+          2486.43,
+          2491.11
+        ],
+        [
+          2491.68,
+          2497.47
+        ],
+        [
+          2498.23,
+          2506.98
+        ],
+        [
+          2507.47,
+          2509.39
+        ],
+        [
+          2510.18,
+          2515.08
+        ],
+        [
+          2515.91,
+          2523.31
+        ]
+      ],
+      "questionTimes": [
+        [
+          2524.67,
+          2536.27
+        ],
+        [
+          2536.27,
+          2549.85
+        ],
+        [
+          2549.85,
+          2557.61
+        ]
+      ]
     },
     {
       "id": "t2_q92",
@@ -1950,7 +4650,52 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2562.07,
       "audioEnd": 2631.04,
-      "graphic": "assets/images/exam/test2_g_92_94.jpg"
+      "graphic": "assets/images/exam/test2_g_92_94.jpg",
+      "transcript": [
+        "Hi there. I'm calling for James McKrew, the manager at Sims Therapeutics.",
+        "I'm following up on the weekly order you just sent us because I was surprised by the number of coffee cups you requested.",
+        "You usually don't want so many. I'm happy to correct the number to match your usual order if necessary.",
+        "Call me back if that's not okay. By the way, I'll be away on vacation next week.",
+        "If anything comes up, you can call Ms. Kensington. She'll be covering my accounts while I'm gone."
+      ],
+      "dialogueStart": 2568.69,
+      "dialogueEnd": 2595.88,
+      "lineTimes": [
+        [
+          2568.69,
+          2572.72
+        ],
+        [
+          2573.24,
+          2579.34
+        ],
+        [
+          2579.94,
+          2585.54
+        ],
+        [
+          2586.05,
+          2590.64
+        ],
+        [
+          2591.09,
+          2595.88
+        ]
+      ],
+      "questionTimes": [
+        [
+          2597.18,
+          2611.79
+        ],
+        [
+          2611.79,
+          2623.33
+        ],
+        [
+          2623.33,
+          2631.04
+        ]
+      ]
     },
     {
       "id": "t2_q93",
@@ -1972,7 +4717,52 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2562.07,
       "audioEnd": 2631.04,
-      "graphic": "assets/images/exam/test2_g_92_94.jpg"
+      "graphic": "assets/images/exam/test2_g_92_94.jpg",
+      "transcript": [
+        "Hi there. I'm calling for James McKrew, the manager at Sims Therapeutics.",
+        "I'm following up on the weekly order you just sent us because I was surprised by the number of coffee cups you requested.",
+        "You usually don't want so many. I'm happy to correct the number to match your usual order if necessary.",
+        "Call me back if that's not okay. By the way, I'll be away on vacation next week.",
+        "If anything comes up, you can call Ms. Kensington. She'll be covering my accounts while I'm gone."
+      ],
+      "dialogueStart": 2568.69,
+      "dialogueEnd": 2595.88,
+      "lineTimes": [
+        [
+          2568.69,
+          2572.72
+        ],
+        [
+          2573.24,
+          2579.34
+        ],
+        [
+          2579.94,
+          2585.54
+        ],
+        [
+          2586.05,
+          2590.64
+        ],
+        [
+          2591.09,
+          2595.88
+        ]
+      ],
+      "questionTimes": [
+        [
+          2597.18,
+          2611.79
+        ],
+        [
+          2611.79,
+          2623.33
+        ],
+        [
+          2623.33,
+          2631.04
+        ]
+      ]
     },
     {
       "id": "t2_q94",
@@ -1994,7 +4784,52 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2562.07,
       "audioEnd": 2631.04,
-      "graphic": "assets/images/exam/test2_g_92_94.jpg"
+      "graphic": "assets/images/exam/test2_g_92_94.jpg",
+      "transcript": [
+        "Hi there. I'm calling for James McKrew, the manager at Sims Therapeutics.",
+        "I'm following up on the weekly order you just sent us because I was surprised by the number of coffee cups you requested.",
+        "You usually don't want so many. I'm happy to correct the number to match your usual order if necessary.",
+        "Call me back if that's not okay. By the way, I'll be away on vacation next week.",
+        "If anything comes up, you can call Ms. Kensington. She'll be covering my accounts while I'm gone."
+      ],
+      "dialogueStart": 2568.69,
+      "dialogueEnd": 2595.88,
+      "lineTimes": [
+        [
+          2568.69,
+          2572.72
+        ],
+        [
+          2573.24,
+          2579.34
+        ],
+        [
+          2579.94,
+          2585.54
+        ],
+        [
+          2586.05,
+          2590.64
+        ],
+        [
+          2591.09,
+          2595.88
+        ]
+      ],
+      "questionTimes": [
+        [
+          2597.18,
+          2611.79
+        ],
+        [
+          2611.79,
+          2623.33
+        ],
+        [
+          2623.33,
+          2631.04
+        ]
+      ]
     },
     {
       "id": "t2_q95",
@@ -2016,7 +4851,67 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2635.42,
       "audioEnd": 2731.04,
-      "graphic": "assets/images/exam/test2_g_95_97.jpg"
+      "graphic": "assets/images/exam/test2_g_95_97.jpg",
+      "transcript": [
+        "Good morning. It's great to see you all. I personally want to thank you ladies and gentlemen for participating in the survey for assembly line workers.",
+        "Everyone in the room responded in a timely fashion, and that is a testament to your dedication to our company.",
+        "You are what makes our company one of the best in the business.",
+        "At Turbo Machine Works, we're committed to employee satisfaction.",
+        "We received a lot of suggestions on how to improve our factory's cafeteria, so let's take a look at those results now.",
+        "Um... we'd all like a larger luncheon area, but we just can't afford an expansion right now.",
+        "We can, however, address the second-most-popular suggestion.",
+        "So we'll start working on that immediately. And as a token of our thanks, everyone who filled out a survey will receive a voucher for a free lunch."
+      ],
+      "dialogueStart": 2641.45,
+      "dialogueEnd": 2695.59,
+      "lineTimes": [
+        [
+          2641.45,
+          2651.12
+        ],
+        [
+          2651.92,
+          2658.53
+        ],
+        [
+          2659.26,
+          2662.9
+        ],
+        [
+          2663.53,
+          2667.62
+        ],
+        [
+          2668.37,
+          2675.37
+        ],
+        [
+          2676.0,
+          2682.06
+        ],
+        [
+          2682.69,
+          2686.47
+        ],
+        [
+          2686.98,
+          2695.59
+        ]
+      ],
+      "questionTimes": [
+        [
+          2696.91,
+          2709.13
+        ],
+        [
+          2709.13,
+          2722.45
+        ],
+        [
+          2722.45,
+          2731.04
+        ]
+      ]
     },
     {
       "id": "t2_q96",
@@ -2038,7 +4933,67 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2635.42,
       "audioEnd": 2731.04,
-      "graphic": "assets/images/exam/test2_g_95_97.jpg"
+      "graphic": "assets/images/exam/test2_g_95_97.jpg",
+      "transcript": [
+        "Good morning. It's great to see you all. I personally want to thank you ladies and gentlemen for participating in the survey for assembly line workers.",
+        "Everyone in the room responded in a timely fashion, and that is a testament to your dedication to our company.",
+        "You are what makes our company one of the best in the business.",
+        "At Turbo Machine Works, we're committed to employee satisfaction.",
+        "We received a lot of suggestions on how to improve our factory's cafeteria, so let's take a look at those results now.",
+        "Um... we'd all like a larger luncheon area, but we just can't afford an expansion right now.",
+        "We can, however, address the second-most-popular suggestion.",
+        "So we'll start working on that immediately. And as a token of our thanks, everyone who filled out a survey will receive a voucher for a free lunch."
+      ],
+      "dialogueStart": 2641.45,
+      "dialogueEnd": 2695.59,
+      "lineTimes": [
+        [
+          2641.45,
+          2651.12
+        ],
+        [
+          2651.92,
+          2658.53
+        ],
+        [
+          2659.26,
+          2662.9
+        ],
+        [
+          2663.53,
+          2667.62
+        ],
+        [
+          2668.37,
+          2675.37
+        ],
+        [
+          2676.0,
+          2682.06
+        ],
+        [
+          2682.69,
+          2686.47
+        ],
+        [
+          2686.98,
+          2695.59
+        ]
+      ],
+      "questionTimes": [
+        [
+          2696.91,
+          2709.13
+        ],
+        [
+          2709.13,
+          2722.45
+        ],
+        [
+          2722.45,
+          2731.04
+        ]
+      ]
     },
     {
       "id": "t2_q97",
@@ -2060,7 +5015,67 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2635.42,
       "audioEnd": 2731.04,
-      "graphic": "assets/images/exam/test2_g_95_97.jpg"
+      "graphic": "assets/images/exam/test2_g_95_97.jpg",
+      "transcript": [
+        "Good morning. It's great to see you all. I personally want to thank you ladies and gentlemen for participating in the survey for assembly line workers.",
+        "Everyone in the room responded in a timely fashion, and that is a testament to your dedication to our company.",
+        "You are what makes our company one of the best in the business.",
+        "At Turbo Machine Works, we're committed to employee satisfaction.",
+        "We received a lot of suggestions on how to improve our factory's cafeteria, so let's take a look at those results now.",
+        "Um... we'd all like a larger luncheon area, but we just can't afford an expansion right now.",
+        "We can, however, address the second-most-popular suggestion.",
+        "So we'll start working on that immediately. And as a token of our thanks, everyone who filled out a survey will receive a voucher for a free lunch."
+      ],
+      "dialogueStart": 2641.45,
+      "dialogueEnd": 2695.59,
+      "lineTimes": [
+        [
+          2641.45,
+          2651.12
+        ],
+        [
+          2651.92,
+          2658.53
+        ],
+        [
+          2659.26,
+          2662.9
+        ],
+        [
+          2663.53,
+          2667.62
+        ],
+        [
+          2668.37,
+          2675.37
+        ],
+        [
+          2676.0,
+          2682.06
+        ],
+        [
+          2682.69,
+          2686.47
+        ],
+        [
+          2686.98,
+          2695.59
+        ]
+      ],
+      "questionTimes": [
+        [
+          2696.91,
+          2709.13
+        ],
+        [
+          2709.13,
+          2722.45
+        ],
+        [
+          2722.45,
+          2731.04
+        ]
+      ]
     },
     {
       "id": "t2_q98",
@@ -2082,7 +5097,57 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2735.45,
       "audioEnd": 2815.14,
-      "graphic": "assets/images/exam/test2_g_98_100.jpg"
+      "graphic": "assets/images/exam/test2_g_98_100.jpg",
+      "transcript": [
+        "Hi. I'm calling for Mr. Wilson in Conference Room Scheduling. This is Lincoln Scotfield.",
+        "I would like to change my room reservation. I had the Presidential Library reserved for 10:00 this morning for a meeting with some clients.",
+        "However, I realized that's not going to work because I'm serving refreshments to the client.",
+        "I noticed that my colleague Ms. Lawrence has a meeting at the same time, so maybe she can switch rooms with me.",
+        "Could you check with her please and confirm that I can use the room that she signed up for?",
+        "I'm showing a video to the clients, so I need to tell the audio-visual group where to set up the equipment."
+      ],
+      "dialogueStart": 2741.78,
+      "dialogueEnd": 2781.51,
+      "lineTimes": [
+        [
+          2741.78,
+          2747.66
+        ],
+        [
+          2748.28,
+          2756.43
+        ],
+        [
+          2757.03,
+          2762.6
+        ],
+        [
+          2763.34,
+          2769.9
+        ],
+        [
+          2770.65,
+          2774.89
+        ],
+        [
+          2775.59,
+          2781.51
+        ]
+      ],
+      "questionTimes": [
+        [
+          2782.83,
+          2794.41
+        ],
+        [
+          2794.41,
+          2807.93
+        ],
+        [
+          2807.93,
+          2815.14
+        ]
+      ]
     },
     {
       "id": "t2_q99",
@@ -2104,7 +5169,57 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2735.45,
       "audioEnd": 2815.14,
-      "graphic": "assets/images/exam/test2_g_98_100.jpg"
+      "graphic": "assets/images/exam/test2_g_98_100.jpg",
+      "transcript": [
+        "Hi. I'm calling for Mr. Wilson in Conference Room Scheduling. This is Lincoln Scotfield.",
+        "I would like to change my room reservation. I had the Presidential Library reserved for 10:00 this morning for a meeting with some clients.",
+        "However, I realized that's not going to work because I'm serving refreshments to the client.",
+        "I noticed that my colleague Ms. Lawrence has a meeting at the same time, so maybe she can switch rooms with me.",
+        "Could you check with her please and confirm that I can use the room that she signed up for?",
+        "I'm showing a video to the clients, so I need to tell the audio-visual group where to set up the equipment."
+      ],
+      "dialogueStart": 2741.78,
+      "dialogueEnd": 2781.51,
+      "lineTimes": [
+        [
+          2741.78,
+          2747.66
+        ],
+        [
+          2748.28,
+          2756.43
+        ],
+        [
+          2757.03,
+          2762.6
+        ],
+        [
+          2763.34,
+          2769.9
+        ],
+        [
+          2770.65,
+          2774.89
+        ],
+        [
+          2775.59,
+          2781.51
+        ]
+      ],
+      "questionTimes": [
+        [
+          2782.83,
+          2794.41
+        ],
+        [
+          2794.41,
+          2807.93
+        ],
+        [
+          2807.93,
+          2815.14
+        ]
+      ]
     },
     {
       "id": "t2_q100",
@@ -2126,7 +5241,57 @@
       "audioFile": "assets/audio/test2.mp3",
       "audioStart": 2735.45,
       "audioEnd": 2815.14,
-      "graphic": "assets/images/exam/test2_g_98_100.jpg"
+      "graphic": "assets/images/exam/test2_g_98_100.jpg",
+      "transcript": [
+        "Hi. I'm calling for Mr. Wilson in Conference Room Scheduling. This is Lincoln Scotfield.",
+        "I would like to change my room reservation. I had the Presidential Library reserved for 10:00 this morning for a meeting with some clients.",
+        "However, I realized that's not going to work because I'm serving refreshments to the client.",
+        "I noticed that my colleague Ms. Lawrence has a meeting at the same time, so maybe she can switch rooms with me.",
+        "Could you check with her please and confirm that I can use the room that she signed up for?",
+        "I'm showing a video to the clients, so I need to tell the audio-visual group where to set up the equipment."
+      ],
+      "dialogueStart": 2741.78,
+      "dialogueEnd": 2781.51,
+      "lineTimes": [
+        [
+          2741.78,
+          2747.66
+        ],
+        [
+          2748.28,
+          2756.43
+        ],
+        [
+          2757.03,
+          2762.6
+        ],
+        [
+          2763.34,
+          2769.9
+        ],
+        [
+          2770.65,
+          2774.89
+        ],
+        [
+          2775.59,
+          2781.51
+        ]
+      ],
+      "questionTimes": [
+        [
+          2782.83,
+          2794.41
+        ],
+        [
+          2794.41,
+          2807.93
+        ],
+        [
+          2807.93,
+          2815.14
+        ]
+      ]
     },
     {
       "id": "t2_q101",

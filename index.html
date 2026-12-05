@@ -44,6 +44,9 @@
       <button id="btnInstallApp" class="icon-circle" title="Cài lên màn hình chính" style="display:none;">
         <svg class="ico" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
       </button>
+      <button id="btnGlossGlobal" class="icon-circle" type="button" title="Bật/tắt dịch cụm từ khó (G)">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+      </button>
       <button id="btnBlindGlobal" class="icon-circle" title="Ẩn/hiện chữ Part 1–2 để luyện nghe (T)">
         <span id="blindGlobalIco"></span>
       </button>
@@ -76,18 +79,29 @@
 
   <!-- ========= VIEW 1: FLASHCARDS ========= -->
   <section id="viewStudy" class="view active">
-    <nav id="partBar" class="fc-subbar"></nav>
+    <div class="study-shell">
+      <aside class="study-sidebar">
+        <div class="sb-lbl">Các phần học</div>
+        <nav id="partBar" class="sb-list"></nav>
+        <div class="sb-foot">
+          <div class="sb-total-row">
+            <span>Tổng đề</span>
+            <strong id="fcDeckTotal">0/200</strong>
+          </div>
+          <div class="sb-prog"><div id="sbDeckFill" class="sb-fill"></div></div>
+          <div class="fc-saved-badge" id="fcSavedBadge">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Đã lưu tự động</span>
+          </div>
+        </div>
+      </aside>
 
-    <div id="fcMetaRow" class="fc-meta-row">
-      <span id="partTitle">Part 1 · 1 / 6</span>
-      <span id="fcDeckTotal">Tổng đề: 0/200 đã nhớ</span>
-      <span class="fc-saved-badge" id="fcSavedBadge">
-        <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>Đã lưu tự động</span>
-      </span>
-    </div>
+      <div class="study-main">
+        <div id="fcMetaRow" class="fc-meta-row">
+          <span id="partTitle">Part 1 · 1 / 6</span>
+        </div>
 
-    <main id="studyStage" class="stage">
+        <main id="studyStage" class="stage">
       <div id="cardScene" class="card-scene">
         <div id="cardInner" class="card-inner">
           <!-- FRONT -->
@@ -152,35 +166,37 @@
 
       <!-- CLUSTER STUDY (PART 3, 4, 6, 7) -->
       <section id="readingStudy" class="rd-study">
-        <div id="rdLeftPanel" class="rd-panel rd-left">
-          <div class="rd-head">
-            <span id="rdPassageTitle">PART 6 · ĐOẠN VĂN GỐC</span>
-            <span id="rdPassageMeta">Đọc liền mạch câu trước & câu sau</span>
-          </div>
-          <div id="rdLeftAudioSlot"></div>
-          <div id="rdPassageSlot" class="media-stack"></div>
-        </div>
-
-        <div class="rd-panel rd-right">
-          <div class="rd-head">
-            <span id="rdQuestionsTitle">CÂU HỎI TRONG ĐOẠN</span>
-            <span id="rdQuestionsMeta">Chọn đáp án để chấm & hiện Skill tức thì</span>
-          </div>
-          <div id="rdRightAudioSlot"></div>
-          <div id="rdQuestionsSlot" class="rd-q-list"></div>
-          <div class="rd-foot">
-            <div class="rd-foot-left">
-              <button id="btnRdFilter" class="icon-circle" type="button" title="Chỉ ôn đoạn còn câu chưa thuộc">
-                <svg class="ico" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-              </button>
-              <button id="btnRdShuffle" class="btn-secondary" type="button" style="padding:8px 13px;font-size:12.5px;">
-                <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-                <span>Trộn các đoạn</span>
-              </button>
+        <div id="rdTopAudioSlot" class="rd-top-audio"></div>
+        <div id="rdCols" class="rd-cols">
+          <div id="rdLeftPanel" class="rd-panel rd-left">
+            <div class="rd-head">
+              <span id="rdPassageTitle">PART 6 · ĐOẠN VĂN GỐC</span>
+              <span id="rdPassageMeta">Đọc liền mạch câu trước & câu sau</span>
             </div>
-            <div class="rd-foot-right">
-              <button id="btnRdPrev" class="btn-secondary" type="button" style="padding:8px 13px;font-size:13px;">Đoạn trước</button>
-              <button id="btnRdNext" class="btn-primary" type="button" style="padding:8px 16px;font-size:13px;">Đoạn tiếp theo</button>
+            <div id="rdTranscriptSlot" class="transcript-body"></div>
+            <div id="rdPassageSlot" class="media-stack"></div>
+          </div>
+
+          <div class="rd-panel rd-right">
+            <div class="rd-head">
+              <span id="rdQuestionsTitle">CÂU HỎI TRONG ĐOẠN</span>
+              <span id="rdQuestionsMeta">Chọn đáp án để chấm & hiện Skill tức thì</span>
+            </div>
+            <div id="rdQuestionsSlot" class="rd-q-list"></div>
+            <div class="rd-foot">
+              <div class="rd-foot-left">
+                <button id="btnRdFilter" class="icon-circle" type="button" title="Chỉ ôn đoạn còn câu chưa thuộc">
+                  <svg class="ico" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                </button>
+                <button id="btnRdShuffle" class="btn-secondary" type="button" style="padding:7px 12px;font-size:12.5px;">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                  <span>Đang trộn</span>
+                </button>
+              </div>
+              <div class="rd-foot-right">
+                <button id="btnRdPrev" class="btn-secondary" type="button" style="padding:7px 12px;font-size:12.5px;">Đoạn trước</button>
+                <button id="btnRdNext" class="btn-primary" type="button" style="padding:7px 15px;font-size:12.5px;">Đoạn tiếp theo</button>
+              </div>
             </div>
           </div>
         </div>
@@ -235,6 +251,8 @@
         </div>
       </div>
     </main>
+      </div>
+    </div>
   </section>
 
   <!-- ========= VIEW 2: TOEIC MOCK EXAM ========= -->
@@ -461,6 +479,7 @@
   <footer class="app-footer">TOEIC Practice · <strong>Mlee</strong></footer>
 
   <script src="data/builtin_decks.js"></script>
+  <script src="data/vocab_gloss.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
