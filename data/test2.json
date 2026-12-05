@@ -1,0 +1,4300 @@
+{
+  "id": "test2",
+  "title": "TOEIC Test 2",
+  "parts": [
+    {
+      "part": 1,
+      "name": "Part 1 · Mô tả tranh"
+    },
+    {
+      "part": 2,
+      "name": "Part 2 · Hỏi - Đáp"
+    },
+    {
+      "part": 3,
+      "name": "Part 3 · Hội thoại ngắn"
+    },
+    {
+      "part": 4,
+      "name": "Part 4 · Bài nói chuyện"
+    },
+    {
+      "part": 5,
+      "name": "Part 5 · Điền vào câu"
+    },
+    {
+      "part": 6,
+      "name": "Part 6 · Điền đoạn văn"
+    },
+    {
+      "part": 7,
+      "name": "Part 7 · Đọc hiểu"
+    }
+  ],
+  "cards": [
+    {
+      "id": "t2_q1",
+      "q": 1,
+      "part": 1,
+      "ans": "C",
+      "skill": "Khung [Vật + trạng thái]: train platform + is empty (sân ga trống không)",
+      "meaning": "Sân ga tàu trống không",
+      "image": "assets/images/part1/t2_q1.jpg",
+      "front": "Nhìn tranh — Chọn mô tả đúng (A–D)",
+      "options": {
+        "A": "The train tracks are being repaired.",
+        "B": "A train is pulling into the station.",
+        "C": "The train platform is empty.",
+        "D": "The chairs are stacked upside down."
+      },
+      "answerText": "(C) The train platform is empty.",
+      "tts": "The train platform is empty.",
+      "groupId": "test2_q_1",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 84.2,
+      "audioEnd": 107.0
+    },
+    {
+      "id": "t2_q2",
+      "q": 2,
+      "part": 1,
+      "ans": "B",
+      "skill": "Khung [S + V-ing]: pressing a button (bấm nút) vs bẫy đồng âm sewing a button (khâu cúc)",
+      "meaning": "Một người đang bấm nút",
+      "image": "assets/images/part1/t2_q2.jpg",
+      "front": "Nhìn tranh — Chọn mô tả đúng (A–D)",
+      "options": {
+        "A": "A person is leaving a building.",
+        "B": "A person is pressing a button.",
+        "C": "A person is holding a tool with both hands.",
+        "D": "A person is sewing a button on a business suit."
+      },
+      "answerText": "(B) A person is pressing a button.",
+      "tts": "A person is pressing a button.",
+      "groupId": "test2_q_2",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 109.4,
+      "audioEnd": 133.15
+    },
+    {
+      "id": "t2_q3",
+      "q": 3,
+      "part": 1,
+      "ans": "B",
+      "skill": "Khung [S + V-ing]: rearranging some tables (sắp xếp lại bàn)",
+      "meaning": "Họ đang sắp xếp lại một vài cái bàn",
+      "image": "assets/images/part1/t2_q3.jpg",
+      "front": "Nhìn tranh — Chọn mô tả đúng (A–D)",
+      "options": {
+        "A": "They are paying for office furniture items.",
+        "B": "They are rearranging some tables.",
+        "C": "They are turning on the light.",
+        "D": "They are picking up some documents."
+      },
+      "answerText": "(B) They are rearranging some tables.",
+      "tts": "They are rearranging some tables.",
+      "groupId": "test2_q_3",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 142.34,
+      "audioEnd": 166.02
+    },
+    {
+      "id": "t2_q4",
+      "q": 4,
+      "part": 1,
+      "ans": "C",
+      "skill": "Khung [S + V-ing]: looking at merchandise on display (xem hàng trưng bày) vs bẫy produce (nông sản)",
+      "meaning": "Họ đang xem hàng hóa trưng bày",
+      "image": "assets/images/part1/t2_q4.jpg",
+      "front": "Nhìn tranh — Chọn mô tả đúng (A–D)",
+      "options": {
+        "A": "A salesperson is cleaning the floor with a mop.",
+        "B": "A pile of new products is beside the staircase.",
+        "C": "They are looking at merchandise on display.",
+        "D": "The area is surrounded by a large assortment of produce."
+      },
+      "answerText": "(C) They are looking at merchandise on display.",
+      "tts": "They are looking at merchandise on display.",
+      "groupId": "test2_q_4",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 168.42,
+      "audioEnd": 194.5
+    },
+    {
+      "id": "t2_q5",
+      "q": 5,
+      "part": 1,
+      "ans": "C",
+      "skill": "Tranh không người -> loại ngay being V3 (A) và có người (B); chốt open space between the tables",
+      "meaning": "Có một khoảng trống giữa các bàn",
+      "image": "assets/images/part1/t2_q5.jpg",
+      "front": "Nhìn tranh — Chọn mô tả đúng (A–D)",
+      "options": {
+        "A": "A flowerpot is being placed on the floor.",
+        "B": "One man is showing people to their seats.",
+        "C": "There is some open space between the tables.",
+        "D": "There is a stack of plates on the table."
+      },
+      "answerText": "(C) There is some open space between the tables.",
+      "tts": "There is some open space between the tables.",
+      "groupId": "test2_q_5",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 196.88,
+      "audioEnd": 221.84
+    },
+    {
+      "id": "t2_q6",
+      "q": 6,
+      "part": 1,
+      "ans": "C",
+      "skill": "Khung [S + V-ing]: looking into her bag (nhìn vào trong túi xách)",
+      "meaning": "Người phụ nữ đang nhìn vào trong túi",
+      "image": "assets/images/part1/t2_q6.jpg",
+      "front": "Nhìn tranh — Chọn mô tả đúng (A–D)",
+      "options": {
+        "A": "The woman is examining some goods on display.",
+        "B": "The woman is standing on a train platform.",
+        "C": "The woman is looking into her bag.",
+        "D": "The woman is picking up her backpack."
+      },
+      "answerText": "(C) The woman is looking into her bag.",
+      "tts": "The woman is looking into her bag.",
+      "groupId": "test2_q_6",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 224.2,
+      "audioEnd": 248.5
+    },
+    {
+      "id": "t2_q7",
+      "q": 7,
+      "part": 2,
+      "ans": "C",
+      "skill": "Where <-> [Vạn năng] Why? Do you have a problem?",
+      "meaning": "Tại sao? Bạn đang gặp vấn đề gì à?",
+      "front": "Where do you usually go for computer repairs?",
+      "options": {
+        "A": "Last Thursday.",
+        "B": "I think I can fix it.",
+        "C": "Why? Do you have a problem?."
+      },
+      "answerText": "(C) Why? Do you have a problem?.",
+      "tts": "Where do you usually go for computer repairs?",
+      "groupId": "test2_q_7",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 276.7,
+      "audioEnd": 294.0
+    },
+    {
+      "id": "t2_q8",
+      "q": 8,
+      "part": 2,
+      "ans": "B",
+      "skill": "What estimate <-> số tiền: Approximately $25,000",
+      "meaning": "Khoảng 25.000 đô la",
+      "front": "What’s the estimate for our remodeling plan?",
+      "options": {
+        "A": "He is a renowned interior designer.",
+        "B": "Approximately 25,000 dollars.",
+        "C": "Yes, it’s currently under renovation."
+      },
+      "answerText": "(B) Approximately 25,000 dollars.",
+      "tts": "What’s the estimate for our remodeling plan?",
+      "groupId": "test2_q_8",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 296.4,
+      "audioEnd": 316.42
+    },
+    {
+      "id": "t2_q9",
+      "q": 9,
+      "part": 2,
+      "ans": "B",
+      "skill": "Tag (didn't you?) <-> Yes, starts next Monday",
+      "meaning": "Đúng vậy, cô ấy bắt đầu làm vào thứ Hai tới",
+      "front": "You hired another tax accountant, didn’t you?",
+      "options": {
+        "A": "I’d like to open a bank account.",
+        "B": "Yes, she starts next Monday.",
+        "C": "No, please call me a taxi."
+      },
+      "answerText": "(B) Yes, she starts next Monday.",
+      "tts": "You hired another tax accountant, didn’t you?",
+      "groupId": "test2_q_9",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 318.86,
+      "audioEnd": 337.92
+    },
+    {
+      "id": "t2_q10",
+      "q": 10,
+      "part": 2,
+      "ans": "C",
+      "skill": "Do you know who <-> Yes, Ms. Cruise",
+      "meaning": "Có, là cô Cruise",
+      "front": "Do you know who arrived at the staff meeting first?",
+      "options": {
+        "A": "It was held last week.",
+        "B": "No, we need to meet the deadline.",
+        "C": "Yes, it was Ms. Cruise."
+      },
+      "answerText": "(C) Yes, it was Ms. Cruise.",
+      "tts": "Do you know who arrived at the staff meeting first?",
+      "groupId": "test2_q_10",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 340.35,
+      "audioEnd": 358.41
+    },
+    {
+      "id": "t2_q11",
+      "q": 11,
+      "part": 2,
+      "ans": "A",
+      "skill": "How did you like <-> tính từ: very funny",
+      "meaning": "Nó rất hài hước",
+      "front": "How did you like the movie last night?",
+      "options": {
+        "A": "It was very funny.",
+        "B": "We’ll move into a new office.",
+        "C": "It starts at 7:30."
+      },
+      "answerText": "(A) It was very funny.",
+      "tts": "How did you like the movie last night?",
+      "groupId": "test2_q_11",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 360.9,
+      "audioEnd": 377.88
+    },
+    {
+      "id": "t2_q12",
+      "q": 12,
+      "part": 2,
+      "ans": "B",
+      "skill": "Where <-> [Vạn năng] Ms. Keller might know",
+      "meaning": "Cô Keller có thể biết đấy",
+      "front": "Where are the fabric samples Mr. Knight received yesterday?",
+      "options": {
+        "A": "I’ve already sampled the wine.",
+        "B": "Ms. Keller might know.",
+        "C": "There was a reception yesterday."
+      },
+      "answerText": "(B) Ms. Keller might know.",
+      "tts": "Where are the fabric samples Mr. Knight received yesterday?",
+      "groupId": "test2_q_12",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 380.34,
+      "audioEnd": 399.2
+    },
+    {
+      "id": "t2_q13",
+      "q": 13,
+      "part": 2,
+      "ans": "B",
+      "skill": "Who interview <-> chỉ người: asked Mr. Adams",
+      "meaning": "Chúng tôi đã nhờ ông Adams làm việc đó",
+      "front": "Who’s going to interview the final job candidates?",
+      "options": {
+        "A": "Actually, I’m in between jobs.",
+        "B": "We’ve asked Mr. Adams to do it.",
+        "C": "You did a good job."
+      },
+      "answerText": "(B) We’ve asked Mr. Adams to do it.",
+      "tts": "Who’s going to interview the final job candidates?",
+      "groupId": "test2_q_13",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 401.67,
+      "audioEnd": 420.03
+    },
+    {
+      "id": "t2_q14",
+      "q": 14,
+      "part": 2,
+      "ans": "C",
+      "skill": "Trần thuật thời tiết <-> mong muốn: stop snowing soon",
+      "meaning": "Tôi chỉ mong trời sớm ngừng tuyết rơi",
+      "front": "We don’t think you can drive to Toronto in this weather.",
+      "options": {
+        "A": "We can drive you there.",
+        "B": "Yes, I used to work in Toronto.",
+        "C": "I just hope it will stop snowing soon."
+      },
+      "answerText": "(C) I just hope it will stop snowing soon.",
+      "tts": "We don’t think you can drive to Toronto in this weather.",
+      "groupId": "test2_q_14",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 422.48,
+      "audioEnd": 442.34
+    },
+    {
+      "id": "t2_q15",
+      "q": 15,
+      "part": 2,
+      "ans": "B",
+      "skill": "Which logo <-> nhận dạng: the one with black bull",
+      "meaning": "Cái có hình con bò tót đen",
+      "front": "Which logo design should be sent to the printer?",
+      "options": {
+        "A": "It has a very distinctive design.",
+        "B": "The one with the black bull.",
+        "C": "Yes, every board member likes it."
+      },
+      "answerText": "(B) The one with the black bull.",
+      "tts": "Which logo design should be sent to the printer?",
+      "groupId": "test2_q_15",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 444.82,
+      "audioEnd": 463.68
+    },
+    {
+      "id": "t2_q16",
+      "q": 16,
+      "part": 2,
+      "ans": "B",
+      "skill": "Shouldn't we stop <-> đề xuất: wait a few more days",
+      "meaning": "Hãy cứ đợi thêm vài ngày nữa",
+      "front": "Shouldn’t we stop running the ad for the job that is opening up in the Sales Department?",
+      "options": {
+        "A": "No, I’ve already placed an order.",
+        "B": "Let’s just wait a few more days.",
+        "C": "Yes, we open at 9 and close at 6 every day."
+      },
+      "answerText": "(B) Let’s just wait a few more days.",
+      "tts": "Shouldn’t we stop running the ad for the job that is opening up in the Sales Department?",
+      "groupId": "test2_q_16",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 466.09,
+      "audioEnd": 487.76
+    },
+    {
+      "id": "t2_q17",
+      "q": 17,
+      "part": 2,
+      "ans": "A",
+      "skill": "Could you drop off <-> đồng ý: Sure, I can do that",
+      "meaning": "Chắc chắn rồi, tôi có thể giúp bạn việc đó",
+      "front": "Could you please drop me off at my office on your way there?",
+      "options": {
+        "A": "Sure, I can do that for you.",
+        "B": "Yes, our stock price dropped a lot.",
+        "C": "Thanks, but I’m kind of busy now."
+      },
+      "answerText": "(A) Sure, I can do that for you.",
+      "tts": "Could you please drop me off at my office on your way there?",
+      "groupId": "test2_q_17",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 490.22,
+      "audioEnd": 509.9
+    },
+    {
+      "id": "t2_q18",
+      "q": 18,
+      "part": 2,
+      "ans": "A",
+      "skill": "Tag (didn't miss?) <-> xác nhận: already left",
+      "meaning": "Tôi e là nó đã chạy mất rồi",
+      "front": "You didn’t miss the train, did you?",
+      "options": {
+        "A": "I’m afraid it already left.",
+        "B": "No, I found my missing bag a few days ago.",
+        "C": "Yes, they must take a two-week training session."
+      },
+      "answerText": "(A) I’m afraid it already left.",
+      "tts": "You didn’t miss the train, did you?",
+      "groupId": "test2_q_18",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 512.25,
+      "audioEnd": 532.01
+    },
+    {
+      "id": "t2_q19",
+      "q": 19,
+      "part": 2,
+      "ans": "A",
+      "skill": "Hasn't returned <-> [Vạn năng] I think he already has",
+      "meaning": "Tôi nghĩ ông ấy đã về rồi",
+      "front": "Hasn’t Mr. Smith returned from his vacation yet?",
+      "options": {
+        "A": "I think he already has.",
+        "B": "Yes, he left for London yesterday.",
+        "C": "No, she will return it soon."
+      },
+      "answerText": "(A) I think he already has.",
+      "tts": "Hasn’t Mr. Smith returned from his vacation yet?",
+      "groupId": "test2_q_19",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 534.45,
+      "audioEnd": 553.85
+    },
+    {
+      "id": "t2_q20",
+      "q": 20,
+      "part": 2,
+      "ans": "C",
+      "skill": "When last time <-> quá khứ: About a month ago",
+      "meaning": "Khoảng một tháng trước",
+      "front": "When was the last time you were in contact with Mr. Andrew Lee?",
+      "options": {
+        "A": "He’ll be at the Grand Hotel.",
+        "B": "I made a contract with him last week.",
+        "C": "About a month ago."
+      },
+      "answerText": "(C) About a month ago.",
+      "tts": "When was the last time you were in contact with Mr. Andrew Lee?",
+      "groupId": "test2_q_20",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 556.21,
+      "audioEnd": 575.28
+    },
+    {
+      "id": "t2_q21",
+      "q": 21,
+      "part": 2,
+      "ans": "B",
+      "skill": "Which way <-> chỉ đường: down the hall, turn left",
+      "meaning": "Cứ đi dọc hành lang rồi rẽ trái",
+      "front": "Excuse me. Which way should I go to find the Personnel Department office?",
+      "options": {
+        "A": "Yes, it’s very spacious.",
+        "B": "Just go down the hall and turn to the left.",
+        "C": "We need new personal computers."
+      },
+      "answerText": "(B) Just go down the hall and turn to the left.",
+      "tts": "Excuse me. Which way should I go to find the Personnel Department office?",
+      "groupId": "test2_q_21",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 577.72,
+      "audioEnd": 599.79
+    },
+    {
+      "id": "t2_q22",
+      "q": 22,
+      "part": 2,
+      "ans": "A",
+      "skill": "Trần thuật 2 chọn <-> chọn: full-size car",
+      "meaning": "Một chiếc xe cỡ lớn là được rồi",
+      "front": "We have both compact and full-size cars available.",
+      "options": {
+        "A": "A full-size car will be fine.",
+        "B": "I have a flat tire.",
+        "C": "This special offer is only available for a week."
+      },
+      "answerText": "(A) A full-size car will be fine.",
+      "tts": "We have both compact and full-size cars available.",
+      "groupId": "test2_q_22",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 602.22,
+      "audioEnd": 622.44
+    },
+    {
+      "id": "t2_q23",
+      "q": 23,
+      "part": 2,
+      "ans": "B",
+      "skill": "Tag xác nhận <-> Yes, that's right",
+      "meaning": "Đúng vậy, chính xác là thế",
+      "front": "Your company was established about twenty years ago, wasn’t it?",
+      "options": {
+        "A": "I’m going to start my own company.",
+        "B": "Yes, that’s right.",
+        "C": "No, in twenty minutes."
+      },
+      "answerText": "(B) Yes, that’s right.",
+      "tts": "Your company was established about twenty years ago, wasn’t it?",
+      "groupId": "test2_q_23",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 624.79,
+      "audioEnd": 643.93
+    },
+    {
+      "id": "t2_q24",
+      "q": 24,
+      "part": 2,
+      "ans": "C",
+      "skill": "Why didn't pick up <-> lý do: doctor's appointment",
+      "meaning": "Tôi có hẹn khám bác sĩ",
+      "front": "Why didn’t you pick up the phone all morning?",
+      "options": {
+        "A": "I’ll pick you up at 10 o’clock.",
+        "B": "That sounds great.",
+        "C": "I had a doctor’s appointment."
+      },
+      "answerText": "(C) I had a doctor’s appointment.",
+      "tts": "Why didn’t you pick up the phone all morning?",
+      "groupId": "test2_q_24",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 646.35,
+      "audioEnd": 664.43
+    },
+    {
+      "id": "t2_q25",
+      "q": 25,
+      "part": 2,
+      "ans": "B",
+      "skill": "How get to <-> phương tiện: shared a taxi",
+      "meaning": "Cô ấy đi chung taxi với tôi",
+      "front": "How did Ms. Ryan get to the international airport this morning?",
+      "options": {
+        "A": "By registered mail.",
+        "B": "She shared a taxi with me.",
+        "C": "She’ll take an international flight."
+      },
+      "answerText": "(B) She shared a taxi with me.",
+      "tts": "How did Ms. Ryan get to the international airport this morning?",
+      "groupId": "test2_q_25",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 666.82,
+      "audioEnd": 685.86
+    },
+    {
+      "id": "t2_q26",
+      "q": 26,
+      "part": 2,
+      "ans": "B",
+      "skill": "Why <-> [Vạn năng] Let me check",
+      "meaning": "Để tôi kiểm tra xem",
+      "front": "Why did Ms. Ratchford call this morning?",
+      "options": {
+        "A": "I was just called in.",
+        "B": "Let me check.",
+        "C": "It’s very cold today."
+      },
+      "answerText": "(B) Let me check.",
+      "tts": "Why did Ms. Ratchford call this morning?",
+      "groupId": "test2_q_26",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 688.26,
+      "audioEnd": 705.31
+    },
+    {
+      "id": "t2_q27",
+      "q": 27,
+      "part": 2,
+      "ans": "B",
+      "skill": "Khen vest mới <-> giải thích: bought it yesterday",
+      "meaning": "Tôi mới mua nó hôm qua cho hội nghị quốc tế",
+      "front": "Look at you! That’s a brand-new business suit.",
+      "options": {
+        "A": "Wow, it really suits you.",
+        "B": "I just bought it for the international conference yesterday.",
+        "C": "We have to file a suit against the company."
+      },
+      "answerText": "(B) I just bought it for the international conference yesterday.",
+      "tts": "Look at you! That’s a brand-new business suit.",
+      "groupId": "test2_q_27",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 707.73,
+      "audioEnd": 729.25
+    },
+    {
+      "id": "t2_q28",
+      "q": 28,
+      "part": 2,
+      "ans": "A",
+      "skill": "What color <-> tên màu: light green",
+      "meaning": "Tôi nghĩ màu xanh lá nhạt",
+      "front": "What color should we paint the wall?",
+      "options": {
+        "A": "I’d say light green.",
+        "B": "It was painted by a local artist.",
+        "C": "Yes, we should."
+      },
+      "answerText": "(A) I’d say light green.",
+      "tts": "What color should we paint the wall?",
+      "groupId": "test2_q_28",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 731.74,
+      "audioEnd": 749.26
+    },
+    {
+      "id": "t2_q29",
+      "q": 29,
+      "part": 2,
+      "ans": "B",
+      "skill": "A or B <-> [Vạn năng] Whichever is more convenient",
+      "meaning": "Phương án nào tiện cho bạn hơn cũng được",
+      "front": "Do you think we should contact Ms. Thompson today or just wait until tomorrow?",
+      "options": {
+        "A": "Let’s call the waiter now.",
+        "B": "Whichever is more convenient for you.",
+        "C": "Feel free to contact me anytime."
+      },
+      "answerText": "(B) Whichever is more convenient for you.",
+      "tts": "Do you think we should contact Ms. Thompson today or just wait until tomorrow?",
+      "groupId": "test2_q_29",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 751.64,
+      "audioEnd": 772.16
+    },
+    {
+      "id": "t2_q30",
+      "q": 30,
+      "part": 2,
+      "ans": "C",
+      "skill": "Tag dự đoán <-> đồng tình: probably happen",
+      "meaning": "Điều đó có lẽ sẽ xảy ra",
+      "front": "The standard interest rate will rise sharply soon, won’t it?",
+      "options": {
+        "A": "I need a minimum 15-percent pay raise.",
+        "B": "We’re interested in overseas investments.",
+        "C": "That will probably happen."
+      },
+      "answerText": "(C) That will probably happen.",
+      "tts": "The standard interest rate will rise sharply soon, won’t it?",
+      "groupId": "test2_q_30",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 774.54,
+      "audioEnd": 795.23
+    },
+    {
+      "id": "t2_q31",
+      "q": 31,
+      "part": 2,
+      "ans": "C",
+      "skill": "Do we have enough <-> Yes + số tiền: HK$25,000",
+      "meaning": "Có, khoảng 25.000 đô la Hồng Kông",
+      "front": "Do we have enough money left for the upcoming business trip?",
+      "options": {
+        "A": "One round-trip ticket, please.",
+        "B": "Have a nice flight.",
+        "C": "Yes, about 25,000 Hong Kong dollars."
+      },
+      "answerText": "(C) Yes, about 25,000 Hong Kong dollars.",
+      "tts": "Do we have enough money left for the upcoming business trip?",
+      "groupId": "test2_q_31",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 797.66,
+      "audioEnd": 816.99
+    },
+    {
+      "id": "t2_q32",
+      "q": 32,
+      "part": 3,
+      "ans": "B",
+      "skill": "Vai trò: announced extended store hours <-> store manager",
+      "meaning": "Quản lý cửa hàng",
+      "front": "Who most likely is Ms. Smith?",
+      "options": {
+        "A": "A customer",
+        "B": "A store manager",
+        "C": "A marketing agent",
+        "D": "A seasonal employee"
+      },
+      "answerText": "(B) A store manager",
+      "tts": "Who most likely is Ms. Smith?",
+      "groupId": "test2_g_32_34",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 844.6,
+      "audioEnd": 908.98
+    },
+    {
+      "id": "t2_q33",
+      "q": 33,
+      "part": 3,
+      "ans": "C",
+      "skill": "Lý do: extended hours <-> holiday season",
+      "meaning": "Mùa lễ hội sắp bắt đầu",
+      "front": "Why are the business hours changing?",
+      "options": {
+        "A": "Sales have decreased sharply.",
+        "B": "There is a shortage in workers.",
+        "C": "The holiday season will start soon.",
+        "D": "An annual sale will be held."
+      },
+      "answerText": "(C) The holiday season will start soon.",
+      "tts": "Why are the business hours changing?",
+      "groupId": "test2_g_32_34",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 844.6,
+      "audioEnd": 908.98
+    },
+    {
+      "id": "t2_q34",
+      "q": 34,
+      "part": 3,
+      "ans": "A",
+      "skill": "Tiếp theo: hire temporary employees <-> hire new employees",
+      "meaning": "Tuyển thêm một số nhân viên mới",
+      "front": "What will the woman probably do next?",
+      "options": {
+        "A": "Hire some new employees",
+        "B": "Visit a store",
+        "C": "Set a new goal",
+        "D": "Return some merchandise"
+      },
+      "answerText": "(A) Hire some new employees",
+      "tts": "What will the woman probably do next?",
+      "groupId": "test2_g_32_34",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 844.6,
+      "audioEnd": 908.98
+    },
+    {
+      "id": "t2_q35",
+      "q": 35,
+      "part": 3,
+      "ans": "C",
+      "skill": "Vấn đề: hasn't arrived / order status <-> check delivery",
+      "meaning": "Để kiểm tra tình trạng giao hàng",
+      "front": "Why did the woman call?",
+      "options": {
+        "A": "To request a refund",
+        "B": "To cancel an order",
+        "C": "To check on a delivery",
+        "D": "To change a shipping address"
+      },
+      "answerText": "(C) To check on a delivery",
+      "tts": "Why did the woman call?",
+      "groupId": "test2_g_35_37",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 913.39,
+      "audioEnd": 986.28
+    },
+    {
+      "id": "t2_q36",
+      "q": 36,
+      "part": 3,
+      "ans": "C",
+      "skill": "Chi tiết ngày: ordered it <-> June 10",
+      "meaning": "Ngày 10 tháng 6",
+      "front": "When did the woman place the order?",
+      "options": {
+        "A": "June 2",
+        "B": "June 7",
+        "C": "June 10",
+        "D": "June 15"
+      },
+      "answerText": "(C) June 10",
+      "tts": "When did the woman place the order?",
+      "groupId": "test2_g_35_37",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 913.39,
+      "audioEnd": 986.28
+    },
+    {
+      "id": "t2_q37",
+      "q": 37,
+      "part": 3,
+      "ans": "D",
+      "skill": "Tiếp theo: shipped out, there tomorrow <-> shipment delivered",
+      "meaning": "Một lô hàng sẽ được giao tới",
+      "front": "What does the man say will happen tomorrow?",
+      "options": {
+        "A": "A document will be mailed.",
+        "B": "Some documents will be printed.",
+        "C": "A sales meeting will be held.",
+        "D": "A shipment will be delivered."
+      },
+      "answerText": "(D) A shipment will be delivered.",
+      "tts": "What does the man say will happen tomorrow?",
+      "groupId": "test2_g_35_37",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 913.39,
+      "audioEnd": 986.28
+    },
+    {
+      "id": "t2_q38",
+      "q": 38,
+      "part": 3,
+      "ans": "C",
+      "skill": "Tiếp theo: tell me details later <-> provide information",
+      "meaning": "Cung cấp cho người phụ nữ một số thông tin",
+      "front": "What is the man asked to do?",
+      "options": {
+        "A": "Make a flight reservation",
+        "B": "Order some office supplies",
+        "C": "Provide the woman with some information",
+        "D": "Give the woman a ride to the airport"
+      },
+      "answerText": "(C) Provide the woman with some information",
+      "tts": "What is the man asked to do?",
+      "groupId": "test2_g_38_40",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 990.67,
+      "audioEnd": 1070.09
+    },
+    {
+      "id": "t2_q39",
+      "q": 39,
+      "part": 3,
+      "ans": "A",
+      "skill": "Tape: headquarters <-> Text: head office",
+      "meaning": "Ở Ireland",
+      "front": "Where is the head office located?",
+      "options": {
+        "A": "In Ireland",
+        "B": "In Canada",
+        "C": "In Mexico",
+        "D": "In England"
+      },
+      "answerText": "(A) In Ireland",
+      "tts": "Where is the head office located?",
+      "groupId": "test2_g_38_40",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 990.67,
+      "audioEnd": 1070.09
+    },
+    {
+      "id": "t2_q40",
+      "q": 40,
+      "part": 3,
+      "ans": "C",
+      "skill": "Tiếp theo: hurry up <-> get to airport on time",
+      "meaning": "Đi nhanh ra sân bay",
+      "front": "What does the man advise the woman to do?",
+      "options": {
+        "A": "Avoid taking the highway",
+        "B": "Cancel a meeting",
+        "C": "Go quickly to the airport",
+        "D": "Hire additional truck drivers"
+      },
+      "answerText": "(C) Go quickly to the airport",
+      "tts": "What does the man advise the woman to do?",
+      "groupId": "test2_g_38_40",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 990.67,
+      "audioEnd": 1070.09
+    },
+    {
+      "id": "t2_q41",
+      "q": 41,
+      "part": 3,
+      "ans": "C",
+      "skill": "Vai trò: take a message / urgent <-> receptionist",
+      "meaning": "Một nhân viên lễ tân",
+      "front": "Who most likely is the woman?",
+      "options": {
+        "A": "An accountant",
+        "B": "A lawyer",
+        "C": "A receptionist",
+        "D": "A hotel employee"
+      },
+      "answerText": "(C) A receptionist",
+      "tts": "Who most likely is the woman?",
+      "groupId": "test2_g_41_43",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1074.48,
+      "audioEnd": 1139.58
+    },
+    {
+      "id": "t2_q42",
+      "q": 42,
+      "part": 3,
+      "ans": "B",
+      "skill": "Lý do: away at conference <-> attending conference",
+      "meaning": "Bà ấy đang tham dự một hội nghị",
+      "front": "What does the woman say about Ms. Farmer?",
+      "options": {
+        "A": "She is awaiting a trial.",
+        "B": "She is attending a conference.",
+        "C": "She owns a hotel in London.",
+        "D": "She works as an accountant."
+      },
+      "answerText": "(B) She is attending a conference.",
+      "tts": "What does the woman say about Ms. Farmer?",
+      "groupId": "test2_g_41_43",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1074.48,
+      "audioEnd": 1139.58
+    },
+    {
+      "id": "t2_q43",
+      "q": 43,
+      "part": 3,
+      "ans": "B",
+      "skill": "Giải quyết: phone number of hotel <-> contact hotel",
+      "meaning": "Liên hệ với một khách sạn",
+      "front": "What does the woman suggest the man should do?",
+      "options": {
+        "A": "Leave a message",
+        "B": "Contact a hotel",
+        "C": "Send an e-mail",
+        "D": "File a lawsuit"
+      },
+      "answerText": "(B) Contact a hotel",
+      "tts": "What does the woman suggest the man should do?",
+      "groupId": "test2_g_41_43",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1074.48,
+      "audioEnd": 1139.58
+    },
+    {
+      "id": "t2_q44",
+      "q": 44,
+      "part": 3,
+      "ans": "D",
+      "skill": "Vấn đề: leaking sink <-> plumbing issue",
+      "meaning": "Một sự cố đường ống nước",
+      "front": "What the speakers mainly talking about?",
+      "options": {
+        "A": "A damaged office",
+        "B": "A new restaurant",
+        "C": "A building renovation plan",
+        "D": "A plumbing issue"
+      },
+      "answerText": "(D) A plumbing issue",
+      "tts": "What the speakers mainly talking about?",
+      "groupId": "test2_g_44_46",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1150.58,
+      "audioEnd": 1233.07
+    },
+    {
+      "id": "t2_q45",
+      "q": 45,
+      "part": 3,
+      "ans": "D",
+      "skill": "Giải quyết: take a look <-> inspect",
+      "meaning": "Kiểm tra trần nhà",
+      "front": "What does the man want the woman to do?",
+      "options": {
+        "A": "Replace an old kitchen sink",
+        "B": "Provide a full refund",
+        "C": "Move into a new office",
+        "D": "Inspect a ceiling"
+      },
+      "answerText": "(D) Inspect a ceiling",
+      "tts": "What does the man want the woman to do?",
+      "groupId": "test2_g_44_46",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1150.58,
+      "audioEnd": 1233.07
+    },
+    {
+      "id": "t2_q46",
+      "q": 46,
+      "part": 3,
+      "ans": "C",
+      "skill": "Hàm ý: \"That's all\" <-> không cần gì thêm",
+      "meaning": "Anh ấy không cần gì thêm nữa",
+      "front": "What does the man mean when he says, “That’s all”?",
+      "options": {
+        "A": "He selected the office he wanted.",
+        "B": "He already gave everything he had.",
+        "C": "He does not want anything else.",
+        "D": "He repaired the damaged machines himself."
+      },
+      "answerText": "(C) He does not want anything else.",
+      "tts": "What does the man mean when he says, “That’s all”?",
+      "groupId": "test2_g_44_46",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1150.58,
+      "audioEnd": 1233.07
+    },
+    {
+      "id": "t2_q47",
+      "q": 47,
+      "part": 3,
+      "ans": "C",
+      "skill": "Chi tiết: job ad <-> local newspaper",
+      "meaning": "Từ một tờ báo",
+      "front": "How did Mr. Kim learn about the job opening?",
+      "options": {
+        "A": "From a Web site",
+        "B": "From a colleague",
+        "C": "From a newspaper",
+        "D": "From a radio program"
+      },
+      "answerText": "(C) From a newspaper",
+      "tts": "How did Mr. Kim learn about the job opening?",
+      "groupId": "test2_g_47_49",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1237.45,
+      "audioEnd": 1335.79
+    },
+    {
+      "id": "t2_q48",
+      "q": 48,
+      "part": 3,
+      "ans": "B",
+      "skill": "Yêu cầu: at least five years <-> several years experience",
+      "meaning": "Nhiều năm kinh nghiệm làm việc",
+      "front": "What is required in order to apply for the open position?",
+      "options": {
+        "A": "A bachelor’s degree from college",
+        "B": "Several years of work experience",
+        "C": "A state-authorized professional cooking certificate",
+        "D": "Recommendation letters from former employers"
+      },
+      "answerText": "(B) Several years of work experience",
+      "tts": "What is required in order to apply for the open position?",
+      "groupId": "test2_g_47_49",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1237.45,
+      "audioEnd": 1335.79
+    },
+    {
+      "id": "t2_q49",
+      "q": 49,
+      "part": 3,
+      "ans": "D",
+      "skill": "Tiếp theo: send through Internet <-> e-mail documents",
+      "meaning": "Gửi email các tài liệu liên quan",
+      "front": "What does the woman ask the man to do?",
+      "options": {
+        "A": "Prepare a new menu",
+        "B": "Conduct personal interviews",
+        "C": "Redesign a building",
+        "D": "E-mail relevant documents"
+      },
+      "answerText": "(D) E-mail relevant documents",
+      "tts": "What does the woman ask the man to do?",
+      "groupId": "test2_g_47_49",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1237.45,
+      "audioEnd": 1335.79
+    },
+    {
+      "id": "t2_q50",
+      "q": 50,
+      "part": 3,
+      "ans": "B",
+      "skill": "Bối cảnh: food for large events <-> catering company",
+      "meaning": "Một công ty cung cấp dịch vụ ăn uống",
+      "front": "What type of business does the man own?",
+      "options": {
+        "A": "A meat-processing company",
+        "B": "A catering company",
+        "C": "A software company",
+        "D": "An event-planning service"
+      },
+      "answerText": "(B) A catering company",
+      "tts": "What type of business does the man own?",
+      "groupId": "test2_g_50_52",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1340.18,
+      "audioEnd": 1410.36
+    },
+    {
+      "id": "t2_q51",
+      "q": 51,
+      "part": 3,
+      "ans": "C",
+      "skill": "Mục đích: attract new clients <-> thu hút khách mới",
+      "meaning": "Thu hút khách hàng mới",
+      "front": "What does the man want to do?",
+      "options": {
+        "A": "Open a new branch",
+        "B": "Begin catering for professional events",
+        "C": "Attract new clients",
+        "D": "Talk about a fundraiser"
+      },
+      "answerText": "(C) Attract new clients",
+      "tts": "What does the man want to do?",
+      "groupId": "test2_g_50_52",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1340.18,
+      "audioEnd": 1410.36
+    },
+    {
+      "id": "t2_q52",
+      "q": 52,
+      "part": 3,
+      "ans": "D",
+      "skill": "Giải quyết: give friend your info <-> recommend services",
+      "meaning": "Giới thiệu dịch vụ của người đàn ông",
+      "front": "What does the woman say she will do?",
+      "options": {
+        "A": "Write a review",
+        "B": "Meet with her friends",
+        "C": "Look for some information",
+        "D": "Recommend the man’s services"
+      },
+      "answerText": "(D) Recommend the man’s services",
+      "tts": "What does the woman say she will do?",
+      "groupId": "test2_g_50_52",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1340.18,
+      "audioEnd": 1410.36
+    },
+    {
+      "id": "t2_q53",
+      "q": 53,
+      "part": 3,
+      "ans": "C",
+      "skill": "Bối cảnh: studio 60m2, $2,700/month <-> real estate agency",
+      "meaning": "Một công ty bất động sản",
+      "front": "What kind of business does the man probably work for?",
+      "options": {
+        "A": "A construction company",
+        "B": "An electronics manufacturer",
+        "C": "A real estate agency",
+        "D": "An art auction company"
+      },
+      "answerText": "(C) A real estate agency",
+      "tts": "What kind of business does the man probably work for?",
+      "groupId": "test2_g_53_55",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1414.8,
+      "audioEnd": 1497.99
+    },
+    {
+      "id": "t2_q54",
+      "q": 54,
+      "part": 3,
+      "ans": "A",
+      "skill": "Vấn đề: \"That's too much\" <-> rent too expensive",
+      "meaning": "Cô ấy nghĩ tiền thuê quá đắt",
+      "front": "Why does the woman say, “That’s much more than expected”?",
+      "options": {
+        "A": "She thinks the rent is way too expensive.",
+        "B": "She thinks the man is too talkative.",
+        "C": "She doesn’t want a spacious office.",
+        "D": "She was given too much information about a studio."
+      },
+      "answerText": "(A) She thinks the rent is way too expensive.",
+      "tts": "Why does the woman say, “That’s much more than expected”?",
+      "groupId": "test2_g_53_55",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1414.8,
+      "audioEnd": 1497.99
+    },
+    {
+      "id": "t2_q55",
+      "q": 55,
+      "part": 3,
+      "ans": "C",
+      "skill": "Tiếp theo: get back to you <-> contact Mr. Kiesling",
+      "meaning": "Liên hệ lại với ông Kiesling",
+      "front": "What will the woman probably do on Friday?",
+      "options": {
+        "A": "Move into a new art studio",
+        "B": "Pay her security deposit",
+        "C": "Contact Mr. Kiesling",
+        "D": "Put a painting on display at an exhibition"
+      },
+      "answerText": "(C) Contact Mr. Kiesling",
+      "tts": "What will the woman probably do on Friday?",
+      "groupId": "test2_g_53_55",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1414.8,
+      "audioEnd": 1497.99
+    },
+    {
+      "id": "t2_q56",
+      "q": 56,
+      "part": 3,
+      "ans": "A",
+      "skill": "Bối cảnh: art gallery <-> art museum",
+      "meaning": "Tại một bảo tàng nghệ thuật",
+      "front": "Where are the speakers?",
+      "options": {
+        "A": "At an art museum",
+        "B": "At a concert venue",
+        "C": "At a financial institution",
+        "D": "At a public library"
+      },
+      "answerText": "(A) At an art museum",
+      "tts": "Where are the speakers?",
+      "groupId": "test2_g_56_58",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1502.45,
+      "audioEnd": 1593.39
+    },
+    {
+      "id": "t2_q57",
+      "q": 57,
+      "part": 3,
+      "ans": "B",
+      "skill": "Chi tiết: exhibitions & seminars <-> informative events",
+      "meaning": "Các sự kiện giàu tính thông tin / chuyên đề",
+      "front": "What membership benefit does the woman mention?",
+      "options": {
+        "A": "Savings on taxes",
+        "B": "Informative events",
+        "C": "Free admission",
+        "D": "Gift certificates"
+      },
+      "answerText": "(B) Informative events",
+      "tts": "What membership benefit does the woman mention?",
+      "groupId": "test2_g_56_58",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1502.45,
+      "audioEnd": 1593.39
+    },
+    {
+      "id": "t2_q58",
+      "q": 58,
+      "part": 3,
+      "ans": "D",
+      "skill": "Tiếp theo: fill out form <-> complete paperwork",
+      "meaning": "Hoàn thành một số giấy tờ",
+      "front": "What is Mr. Preston asked to do?",
+      "options": {
+        "A": "Pay a membership fee",
+        "B": "Make a donation",
+        "C": "Provide some information",
+        "D": "Complete some paperwork"
+      },
+      "answerText": "(D) Complete some paperwork",
+      "tts": "What is Mr. Preston asked to do?",
+      "groupId": "test2_g_56_58",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1502.45,
+      "audioEnd": 1593.39
+    },
+    {
+      "id": "t2_q59",
+      "q": 59,
+      "part": 3,
+      "ans": "D",
+      "skill": "Chủ đề: projected sales / new album <-> doanh số dự kiến",
+      "meaning": "Doanh số dự kiến của một sản phẩm mới",
+      "front": "What are the speakers discussing?",
+      "options": {
+        "A": "Additional promotional events",
+        "B": "Different tastes in music",
+        "C": "Aggressive sales strategies",
+        "D": "Expected sales of a new product"
+      },
+      "answerText": "(D) Expected sales of a new product",
+      "tts": "What are the speakers discussing?",
+      "groupId": "test2_g_59_61",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1597.77,
+      "audioEnd": 1675.43
+    },
+    {
+      "id": "t2_q60",
+      "q": 60,
+      "part": 3,
+      "ans": "C",
+      "skill": "Bối cảnh: album / song / music <-> entertainment",
+      "meaning": "Ngành giải trí",
+      "front": "What industry do the speakers most likely work in?",
+      "options": {
+        "A": "Food processing",
+        "B": "Radio broadcasting",
+        "C": "Entertainment",
+        "D": "Web marketing"
+      },
+      "answerText": "(C) Entertainment",
+      "tts": "What industry do the speakers most likely work in?",
+      "groupId": "test2_g_59_61",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1597.77,
+      "audioEnd": 1675.43
+    },
+    {
+      "id": "t2_q61",
+      "q": 61,
+      "part": 3,
+      "ans": "D",
+      "skill": "Lý do: not into this style <-> different music interests",
+      "meaning": "Khách hàng có sở thích âm nhạc khác nhau",
+      "front": "Why may some international results be disappointing?",
+      "options": {
+        "A": "The new album is not well-known.",
+        "B": "The sale of a new product is prohibited.",
+        "C": "A publicity campaign has not been successful.",
+        "D": "Customers have different interests in music."
+      },
+      "answerText": "(D) Customers have different interests in music.",
+      "tts": "Why may some international results be disappointing?",
+      "groupId": "test2_g_59_61",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1597.77,
+      "audioEnd": 1675.43
+    },
+    {
+      "id": "t2_q62",
+      "q": 62,
+      "part": 3,
+      "ans": "A",
+      "skill": "Vấn đề: ID card / internal security <-> security card",
+      "meaning": "Một chiếc thẻ an ninh / thẻ ra vào",
+      "front": "What are the speakers talking about?",
+      "options": {
+        "A": "A security card",
+        "B": "A new computer facility",
+        "C": "A new password",
+        "D": "A performance evaluation"
+      },
+      "answerText": "(A) A security card",
+      "tts": "What are the speakers talking about?",
+      "groupId": "test2_g_62_64",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1679.88,
+      "audioEnd": 1775.97
+    },
+    {
+      "id": "t2_q63",
+      "q": 63,
+      "part": 3,
+      "ans": "B",
+      "skill": "Vai trò: brings new card <-> security staff",
+      "meaning": "Một nhân viên bộ phận an ninh",
+      "front": "Who most likely is Ms. Smith?",
+      "options": {
+        "A": "A computer technician",
+        "B": "A security employee",
+        "C": "A personnel manager",
+        "D": "A magazine subscriber"
+      },
+      "answerText": "(B) A security employee",
+      "tts": "Who most likely is Ms. Smith?",
+      "groupId": "test2_g_62_64",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1679.88,
+      "audioEnd": 1775.97
+    },
+    {
+      "id": "t2_q64",
+      "q": 64,
+      "part": 3,
+      "ans": "B",
+      "skill": "Hàm ý: \"right on time!\" <-> thẻ tới đúng lúc cần",
+      "meaning": "Thẻ của anh ấy đến đúng lúc anh ấy cần",
+      "front": "What does the man mean when he says, “right on time!”?",
+      "options": {
+        "A": "He is running out of time.",
+        "B": "His card will arrive when he needs it.",
+        "C": "He has the right to express his opinion.",
+        "D": "He is not late for the computer workshop."
+      },
+      "answerText": "(B) His card will arrive when he needs it.",
+      "tts": "What does the man mean when he says, “right on time!”?",
+      "groupId": "test2_g_62_64",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1679.88,
+      "audioEnd": 1775.97
+    },
+    {
+      "id": "t2_q65",
+      "q": 65,
+      "part": 3,
+      "ans": "B",
+      "skill": "Vấn đề: out of stock <-> product not available",
+      "meaning": "Một sản phẩm nhất định hiện không có sẵn",
+      "front": "What is the problem?",
+      "options": {
+        "A": "The man’s camera lens is cracked.",
+        "B": "A certain product is not available.",
+        "C": "Some replacement parts have been discontinued.",
+        "D": "No one knows the location of a store."
+      },
+      "answerText": "(B) A certain product is not available.",
+      "tts": "What is the problem?",
+      "groupId": "test2_g_65_67",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1787.06,
+      "audioEnd": 1879.08,
+      "graphic": "assets/images/exam/test2_g_65_67.jpg"
+    },
+    {
+      "id": "t2_q66",
+      "q": 66,
+      "part": 3,
+      "ans": "C",
+      "skill": "Tiếp theo: in stock in two days <-> goods arrive",
+      "meaning": "Một số hàng hóa sẽ về đến cửa hàng",
+      "front": "According to the woman, what will happen in two days?",
+      "options": {
+        "A": "A new kind of camera will be released.",
+        "B": "The man’s birthday party will be held.",
+        "C": "Some goods will arrive at a store.",
+        "D": "A new inventory system will be introduced."
+      },
+      "answerText": "(C) Some goods will arrive at a store.",
+      "tts": "According to the woman, what will happen in two days?",
+      "groupId": "test2_g_65_67",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1787.06,
+      "audioEnd": 1879.08,
+      "graphic": "assets/images/exam/test2_g_65_67.jpg"
+    },
+    {
+      "id": "t2_q67",
+      "q": 67,
+      "part": 3,
+      "ans": "B",
+      "skill": "Biểu đồ: chỉ Hayward còn cột KS-110",
+      "meaning": "Hayward",
+      "front": "Look at the graphic. Which branch will the man probably visit?",
+      "options": {
+        "A": "San Leandro",
+        "B": "Hayward",
+        "C": "Oakland",
+        "D": "Berkley"
+      },
+      "answerText": "(B) Hayward",
+      "tts": "Look at the graphic. Which branch will the man probably visit?",
+      "groupId": "test2_g_65_67",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1787.06,
+      "audioEnd": 1879.08,
+      "graphic": "assets/images/exam/test2_g_65_67.jpg"
+    },
+    {
+      "id": "t2_q68",
+      "q": 68,
+      "part": 3,
+      "ans": "B",
+      "skill": "Mục đích: purchase tickets <-> buy tickets",
+      "meaning": "Mua vé",
+      "front": "What does the man want to do?",
+      "options": {
+        "A": "Locate a theater",
+        "B": "Buy tickets",
+        "C": "Log on to the theater’s Web site",
+        "D": "Change an itinerary"
+      },
+      "answerText": "(B) Buy tickets",
+      "tts": "What does the man want to do?",
+      "groupId": "test2_g_68_70",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1883.43,
+      "audioEnd": 1965.56,
+      "graphic": "assets/images/exam/test2_g_68_70.jpg"
+    },
+    {
+      "id": "t2_q69",
+      "q": 69,
+      "part": 3,
+      "ans": "D",
+      "skill": "Vấn đề: not on site, Internet only <-> không mua trực tiếp",
+      "meaning": "Người đàn ông không thể mua vé trực tiếp từ cô ấy",
+      "front": "What problem does the woman mention?",
+      "options": {
+        "A": "Some of the man’s tickets are missing.",
+        "B": "A deadline is not realistic.",
+        "C": "The play is not that entertaining.",
+        "D": "The man cannot buy tickets from her."
+      },
+      "answerText": "(D) The man cannot buy tickets from her.",
+      "tts": "What problem does the woman mention?",
+      "groupId": "test2_g_68_70",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1883.43,
+      "audioEnd": 1965.56,
+      "graphic": "assets/images/exam/test2_g_68_70.jpg"
+    },
+    {
+      "id": "t2_q70",
+      "q": 70,
+      "part": 3,
+      "ans": "A",
+      "skill": "Bảng: opening night <-> First Showing ($70)",
+      "meaning": "$70",
+      "front": "Look at the graphic. How much did the man pay for each ticket?",
+      "options": {
+        "A": "$70",
+        "B": "$80",
+        "C": "$90",
+        "D": "$100"
+      },
+      "answerText": "(A) $70",
+      "tts": "Look at the graphic. How much did the man pay for each ticket?",
+      "groupId": "test2_g_68_70",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1883.43,
+      "audioEnd": 1965.56,
+      "graphic": "assets/images/exam/test2_g_68_70.jpg"
+    },
+    {
+      "id": "t2_q71",
+      "q": 71,
+      "part": 4,
+      "ans": "B",
+      "skill": "Signpost: \"In order to\" -> require 2 IDs (request documents)",
+      "meaning": "Để yêu cầu một số giấy tờ",
+      "front": "What is the purpose of the woman’s call?",
+      "options": {
+        "A": "To schedule a job interview",
+        "B": "To request some documents",
+        "C": "To purchase some exercise equipment",
+        "D": "To explain a special promotion"
+      },
+      "answerText": "(B) To request some documents",
+      "tts": "What is the purpose of the woman’s call?",
+      "groupId": "test2_g_71_73",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1993.6,
+      "audioEnd": 2065.8
+    },
+    {
+      "id": "t2_q72",
+      "q": 72,
+      "part": 4,
+      "ans": "D",
+      "skill": "Ai: application for membership <-> membership applicant",
+      "meaning": "Một người đăng ký làm hội viên",
+      "front": "Who is this message intended for?",
+      "options": {
+        "A": "A fitness instructor",
+        "B": "A regular customer",
+        "C": "A telephone operator",
+        "D": "A membership applicant"
+      },
+      "answerText": "(D) A membership applicant",
+      "tts": "Who is this message intended for?",
+      "groupId": "test2_g_71_73",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1993.6,
+      "audioEnd": 2065.8
+    },
+    {
+      "id": "t2_q73",
+      "q": 73,
+      "part": 4,
+      "ans": "C",
+      "skill": "Lưu ý: scan and e-mail <-> e-mail paperwork",
+      "meaning": "Gửi email một số giấy tờ",
+      "front": "What does the speaker ask the listener to do?",
+      "options": {
+        "A": "Fax a document",
+        "B": "Discuss some prices",
+        "C": "E-mail some paperwork",
+        "D": "Visit her business"
+      },
+      "answerText": "(C) E-mail some paperwork",
+      "tts": "What does the speaker ask the listener to do?",
+      "groupId": "test2_g_71_73",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 1993.6,
+      "audioEnd": 2065.8
+    },
+    {
+      "id": "t2_q74",
+      "q": 74,
+      "part": 4,
+      "ans": "C",
+      "skill": "Ai: Carpet & Flooring / factory <-> carpet manufacturer",
+      "meaning": "Một nhà sản xuất / cung cấp thảm",
+      "front": "What type of business does the caller work for?",
+      "options": {
+        "A": "A clothing company",
+        "B": "A trucking company",
+        "C": "A carpet manufacturer",
+        "D": "A cable television service"
+      },
+      "answerText": "(C) A carpet manufacturer",
+      "tts": "What type of business does the caller work for?",
+      "groupId": "test2_g_74_76",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2070.22,
+      "audioEnd": 2150.74
+    },
+    {
+      "id": "t2_q75",
+      "q": 75,
+      "part": 4,
+      "ans": "D",
+      "skill": "Hàm ý: blocking road / trucks stuck -> delivery delayed",
+      "meaning": "Một chuyến giao hàng sẽ bị trì hoãn",
+      "front": "What does the woman imply when she says, “they’re blocking the road from our factory”?",
+      "options": {
+        "A": "She cannot enter her factory.",
+        "B": "She will take another road.",
+        "C": "She lost her way to a shop.",
+        "D": "A delivery will be delayed."
+      },
+      "answerText": "(D) A delivery will be delayed.",
+      "tts": "What does the woman imply when she says, “they’re blocking the road from our factory”?",
+      "groupId": "test2_g_74_76",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2070.22,
+      "audioEnd": 2150.74
+    },
+    {
+      "id": "t2_q76",
+      "q": 76,
+      "part": 4,
+      "ans": "B",
+      "skill": "Lưu ý: cell phone number <-> call mobile phone",
+      "meaning": "Gọi vào điện thoại di động của cô ấy",
+      "front": "What does the speaker suggest the listener do?",
+      "options": {
+        "A": "Pay a fee in advance",
+        "B": "Call her mobile phone",
+        "C": "Present a serial number",
+        "D": "Cancel an order"
+      },
+      "answerText": "(B) Call her mobile phone",
+      "tts": "What does the speaker suggest the listener do?",
+      "groupId": "test2_g_74_76",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2070.22,
+      "audioEnd": 2150.74
+    },
+    {
+      "id": "t2_q77",
+      "q": 77,
+      "part": 4,
+      "ans": "C",
+      "skill": "Ở đâu: fruits, cereals, meat <-> food retailer",
+      "meaning": "Một nhà bán lẻ thực phẩm",
+      "front": "What kind of a business is being advertised?",
+      "options": {
+        "A": "A shopping mall",
+        "B": "A sports equipment store",
+        "C": "A food retailer",
+        "D": "A health supplements manufacturer"
+      },
+      "answerText": "(C) A food retailer",
+      "tts": "What kind of a business is being advertised?",
+      "groupId": "test2_g_77_79",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2155.13,
+      "audioEnd": 2224.01
+    },
+    {
+      "id": "t2_q78",
+      "q": 78,
+      "part": 4,
+      "ans": "C",
+      "skill": "Lưu ý hạn: ends at end of week <-> cuối tuần",
+      "meaning": "Vào cuối tuần",
+      "front": "When will the special offer expire?",
+      "options": {
+        "A": "Tomorrow",
+        "B": "In five days",
+        "C": "At the end of the week",
+        "D": "At the start of next week"
+      },
+      "answerText": "(C) At the end of the week",
+      "tts": "When will the special offer expire?",
+      "groupId": "test2_g_77_79",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2155.13,
+      "audioEnd": 2224.01
+    },
+    {
+      "id": "t2_q79",
+      "q": 79,
+      "part": 4,
+      "ans": "B",
+      "skill": "Ưu đãi: free sampler of juices <-> complimentary beverages",
+      "meaning": "Một lựa chọn đồ uống miễn phí",
+      "front": "What is Lucky Mart presently offering to customers?",
+      "options": {
+        "A": "Free samplings",
+        "B": "A complimentary selection of beverages",
+        "C": "A special discount card",
+        "D": "A reduced membership rate"
+      },
+      "answerText": "(B) A complimentary selection of beverages",
+      "tts": "What is Lucky Mart presently offering to customers?",
+      "groupId": "test2_g_77_79",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2155.13,
+      "audioEnd": 2224.01
+    },
+    {
+      "id": "t2_q80",
+      "q": 80,
+      "part": 4,
+      "ans": "D",
+      "skill": "Mục đích: enhance public speaking <-> phát triển kỹ năng nói",
+      "meaning": "Phát triển kỹ năng nói trước công chúng",
+      "front": "What is the subject of the workshop?",
+      "options": {
+        "A": "Creating innovative designs",
+        "B": "Improving working conditions",
+        "C": "Starting a new business",
+        "D": "Developing public speaking skills"
+      },
+      "answerText": "(D) Developing public speaking skills",
+      "tts": "What is the subject of the workshop?",
+      "groupId": "test2_g_80_82",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2228.38,
+      "audioEnd": 2315.44
+    },
+    {
+      "id": "t2_q81",
+      "q": 81,
+      "part": 4,
+      "ans": "D",
+      "skill": "Signpost: \"But have no fear\" -> trấn an người nghe",
+      "meaning": "Để trấn an những người tham dự",
+      "front": "Why does the speaker say, “many people have that problem”?",
+      "options": {
+        "A": "To launch a new brand",
+        "B": "To complain about a company",
+        "C": "To say that questions may be asked",
+        "D": "To reassure the attendees"
+      },
+      "answerText": "(D) To reassure the attendees",
+      "tts": "Why does the speaker say, “many people have that problem”?",
+      "groupId": "test2_g_80_82",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2228.38,
+      "audioEnd": 2315.44
+    },
+    {
+      "id": "t2_q82",
+      "q": 82,
+      "part": 4,
+      "ans": "A",
+      "skill": "Lưu ý tiếp theo: find a partner <-> look for partner",
+      "meaning": "Tìm một người bạn đồng hành",
+      "front": "What does the speaker ask the listeners to do?",
+      "options": {
+        "A": "Look for a partner",
+        "B": "Review some data",
+        "C": "Watch a presentation",
+        "D": "Sign up for a course"
+      },
+      "answerText": "(A) Look for a partner",
+      "tts": "What does the speaker ask the listeners to do?",
+      "groupId": "test2_g_80_82",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2228.38,
+      "audioEnd": 2315.44
+    },
+    {
+      "id": "t2_q83",
+      "q": 83,
+      "part": 4,
+      "ans": "C",
+      "skill": "Mục đích: merge with Academy <-> school merger",
+      "meaning": "Một vụ sáp nhập trường học",
+      "front": "What event does the speaker mention?",
+      "options": {
+        "A": "A job fair for teachers",
+        "B": "A new policy",
+        "C": "A school merger",
+        "D": "An education conference"
+      },
+      "answerText": "(C) A school merger",
+      "tts": "What event does the speaker mention?",
+      "groupId": "test2_g_83_85",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2326.58,
+      "audioEnd": 2399.12
+    },
+    {
+      "id": "t2_q84",
+      "q": 84,
+      "part": 4,
+      "ans": "B",
+      "skill": "Lưu ý mốc: occur in August <-> tháng 8",
+      "meaning": "Vào tháng 8",
+      "front": "When will the event take place?",
+      "options": {
+        "A": "In July",
+        "B": "In August",
+        "C": "In September",
+        "D": "In October"
+      },
+      "answerText": "(B) In August",
+      "tts": "When will the event take place?",
+      "groupId": "test2_g_83_85",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2326.58,
+      "audioEnd": 2399.12
+    },
+    {
+      "id": "t2_q85",
+      "q": 85,
+      "part": 4,
+      "ans": "D",
+      "skill": "Signpost: \"thanks to combined staff\" -> cải thiện học thuật",
+      "meaning": "Hiệu quả học thuật được cải thiện",
+      "front": "What is an expected result of the event?",
+      "options": {
+        "A": "Fewer teaching staff members",
+        "B": "Smaller class sizes",
+        "C": "A more convenient location",
+        "D": "Improved academic effectiveness"
+      },
+      "answerText": "(D) Improved academic effectiveness",
+      "tts": "What is an expected result of the event?",
+      "groupId": "test2_g_83_85",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2326.58,
+      "audioEnd": 2399.12
+    },
+    {
+      "id": "t2_q86",
+      "q": 86,
+      "part": 4,
+      "ans": "C",
+      "skill": "Signpost: \"because of heavy traffic\" -> giao thông tệ",
+      "meaning": "Tình trạng giao thông luôn rất tệ",
+      "front": "Why is the company interested in providing employee transportation?",
+      "options": {
+        "A": "Bus drivers will go on strike.",
+        "B": "Road maintenance work is in progress.",
+        "C": "The traffic is always terrible.",
+        "D": "Most of the employees don’t have cars."
+      },
+      "answerText": "(C) The traffic is always terrible.",
+      "tts": "Why is the company interested in providing employee transportation?",
+      "groupId": "test2_g_86_88",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2403.44,
+      "audioEnd": 2476.74
+    },
+    {
+      "id": "t2_q87",
+      "q": 87,
+      "part": 4,
+      "ans": "A",
+      "skill": "Lưu ý mốc: from next Monday -> bus bắt đầu",
+      "meaning": "Vào thứ Hai",
+      "front": "When will the company bus service begin?",
+      "options": {
+        "A": "On Monday",
+        "B": "On Tuesday",
+        "C": "On Thursday",
+        "D": "On Friday"
+      },
+      "answerText": "(A) On Monday",
+      "tts": "When will the company bus service begin?",
+      "groupId": "test2_g_86_88",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2403.44,
+      "audioEnd": 2476.74
+    },
+    {
+      "id": "t2_q88",
+      "q": 88,
+      "part": 4,
+      "ans": "C",
+      "skill": "Lưu ý hành động: must fill out form <-> điền mẫu đơn",
+      "meaning": "Điền vào một mẫu đơn",
+      "front": "What should the listeners do to enroll in the company bus program?",
+      "options": {
+        "A": "Pay for bus fare",
+        "B": "Buy some bus cards",
+        "C": "Fill out a document form",
+        "D": "Ask for printed bus timetables"
+      },
+      "answerText": "(C) Fill out a document form",
+      "tts": "What should the listeners do to enroll in the company bus program?",
+      "groupId": "test2_g_86_88",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2403.44,
+      "audioEnd": 2476.74
+    },
+    {
+      "id": "t2_q89",
+      "q": 89,
+      "part": 4,
+      "ans": "C",
+      "skill": "Ai: improve qualifications / certificate <-> học viên tiềm năng",
+      "meaning": "Những học viên tiềm năng",
+      "front": "Who most likely are the listeners?",
+      "options": {
+        "A": "Employment agents",
+        "B": "Faculty members",
+        "C": "Potential students",
+        "D": "Government officials"
+      },
+      "answerText": "(C) Potential students",
+      "tts": "Who most likely are the listeners?",
+      "groupId": "test2_g_89_91",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2481.17,
+      "audioEnd": 2557.61
+    },
+    {
+      "id": "t2_q90",
+      "q": 90,
+      "part": 4,
+      "ans": "C",
+      "skill": "Lưu ý: fall semester starts Sep 13 <-> fall term",
+      "meaning": "Học kỳ mùa thu sẽ bắt đầu",
+      "front": "According to the advertisement, what will happen on September 13?",
+      "options": {
+        "A": "An entrance ceremony will be held.",
+        "B": "The open enrollment period will end.",
+        "C": "The fall term will start.",
+        "D": "Applications for the fall semester will be due."
+      },
+      "answerText": "(C) The fall term will start.",
+      "tts": "According to the advertisement, what will happen on September 13?",
+      "groupId": "test2_g_89_91",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2481.17,
+      "audioEnd": 2557.61
+    },
+    {
+      "id": "t2_q91",
+      "q": 91,
+      "part": 4,
+      "ans": "D",
+      "skill": "Signpost: \"For more information\" -> call student services",
+      "meaning": "Gọi đến đường dây hỗ trợ thông tin",
+      "front": "What should the listeners do to get more information?",
+      "options": {
+        "A": "Visit a Web site",
+        "B": "Go to a job fair",
+        "C": "Ask for a college brochure",
+        "D": "Phone an information helpline"
+      },
+      "answerText": "(D) Phone an information helpline",
+      "tts": "What should the listeners do to get more information?",
+      "groupId": "test2_g_89_91",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2481.17,
+      "audioEnd": 2557.61
+    },
+    {
+      "id": "t2_q92",
+      "q": 92,
+      "part": 4,
+      "ans": "C",
+      "skill": "Bảng: coffee cups requested -> tra bảng: 500",
+      "meaning": "500",
+      "front": "Look at the graphic. Which quantity on the order form will most likely be changed?",
+      "options": {
+        "A": "100",
+        "B": "150",
+        "C": "500",
+        "D": "700"
+      },
+      "answerText": "(C) 500",
+      "tts": "Look at the graphic. Which quantity on the order form will most likely be changed?",
+      "groupId": "test2_g_92_94",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2562.07,
+      "audioEnd": 2631.04,
+      "graphic": "assets/images/exam/test2_g_92_94.jpg"
+    },
+    {
+      "id": "t2_q93",
+      "q": 93,
+      "part": 4,
+      "ans": "B",
+      "skill": "Lưu ý vắng mặt: away on vacation <-> nghỉ mát",
+      "meaning": "Ông ấy sẽ đi nghỉ mát",
+      "front": "What will the speaker do next week?",
+      "options": {
+        "A": "He will start a new job.",
+        "B": "He will go on vacation.",
+        "C": "He will import a new kind of coffee.",
+        "D": "He will give a product demonstration."
+      },
+      "answerText": "(B) He will go on vacation.",
+      "tts": "What will the speaker do next week?",
+      "groupId": "test2_g_92_94",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2562.07,
+      "audioEnd": 2631.04,
+      "graphic": "assets/images/exam/test2_g_92_94.jpg"
+    },
+    {
+      "id": "t2_q94",
+      "q": 94,
+      "part": 4,
+      "ans": "D",
+      "skill": "Signpost: \"while I'm gone\" -> covering my accounts",
+      "meaning": "Bà ấy sẽ đảm nhận công việc của người đàn ông",
+      "front": "What does the speaker say Ms. Kensington will do?",
+      "options": {
+        "A": "She will ask for a full refund.",
+        "B": "She will train some new employees.",
+        "C": "She will send new coffee cups.",
+        "D": "She will take care of the man’s work."
+      },
+      "answerText": "(D) She will take care of the man’s work.",
+      "tts": "What does the speaker say Ms. Kensington will do?",
+      "groupId": "test2_g_92_94",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2562.07,
+      "audioEnd": 2631.04,
+      "graphic": "assets/images/exam/test2_g_92_94.jpg"
+    },
+    {
+      "id": "t2_q95",
+      "q": 95,
+      "part": 4,
+      "ans": "C",
+      "skill": "Ở đâu: assembly line / factory <-> manufacturing plant",
+      "meaning": "Tại một nhà máy sản xuất",
+      "front": "Where does the announcement probably take place?",
+      "options": {
+        "A": "In a cafeteria",
+        "B": "At a department store",
+        "C": "At a manufacturing plant",
+        "D": "At a cooking school"
+      },
+      "answerText": "(C) At a manufacturing plant",
+      "tts": "Where does the announcement probably take place?",
+      "groupId": "test2_g_95_97",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2635.42,
+      "audioEnd": 2731.04,
+      "graphic": "assets/images/exam/test2_g_95_97.jpg"
+    },
+    {
+      "id": "t2_q96",
+      "q": 96,
+      "part": 4,
+      "ans": "A",
+      "skill": "Signpost: \"However\" + Biểu đồ -> cột cao thứ 2 (More Food Items)",
+      "meaning": "More Food Items",
+      "front": "Look at the graphic. Which suggestion will the company take?",
+      "options": {
+        "A": "More Food Items",
+        "B": "Longer Lunch Time",
+        "C": "Lower Lunch Prices",
+        "D": "More Seating"
+      },
+      "answerText": "(A) More Food Items",
+      "tts": "Look at the graphic. Which suggestion will the company take?",
+      "groupId": "test2_g_95_97",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2635.42,
+      "audioEnd": 2731.04,
+      "graphic": "assets/images/exam/test2_g_95_97.jpg"
+    },
+    {
+      "id": "t2_q97",
+      "q": 97,
+      "part": 4,
+      "ans": "C",
+      "skill": "Signpost: \"as a token of our thanks\" -> free lunch (complimentary)",
+      "meaning": "Một bữa trưa miễn phí",
+      "front": "What will each respondent receive for filling out the questionnaire?",
+      "options": {
+        "A": "A discount coupon",
+        "B": "A free T-shirt",
+        "C": "A complimentary lunch",
+        "D": "A gift certificate"
+      },
+      "answerText": "(C) A complimentary lunch",
+      "tts": "What will each respondent receive for filling out the questionnaire?",
+      "groupId": "test2_g_95_97",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2635.42,
+      "audioEnd": 2731.04,
+      "graphic": "assets/images/exam/test2_g_95_97.jpg"
+    },
+    {
+      "id": "t2_q98",
+      "q": 98,
+      "part": 4,
+      "ans": "A",
+      "skill": "Mục đích: reserved at 10:00 -> meeting with clients",
+      "meaning": "Để họp với một số khách hàng",
+      "front": "Why did the speaker reserve a room?",
+      "options": {
+        "A": "To meet with some clients",
+        "B": "To give a lecture",
+        "C": "To hold a seminar",
+        "D": "To rehearse a presentation"
+      },
+      "answerText": "(A) To meet with some clients",
+      "tts": "Why did the speaker reserve a room?",
+      "groupId": "test2_g_98_100",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2735.45,
+      "audioEnd": 2815.14,
+      "graphic": "assets/images/exam/test2_g_98_100.jpg"
+    },
+    {
+      "id": "t2_q99",
+      "q": 99,
+      "part": 4,
+      "ans": "B",
+      "skill": "Bảng: đổi phòng Ms. Lawrence -> tra bảng: Diamond Room",
+      "meaning": "Diamond Room",
+      "front": "Look at the graphic. Which room does the speaker want to use?",
+      "options": {
+        "A": "Presidential Library",
+        "B": "Diamond Room",
+        "C": "Conference Room A",
+        "D": "Conference Room B"
+      },
+      "answerText": "(B) Diamond Room",
+      "tts": "Look at the graphic. Which room does the speaker want to use?",
+      "groupId": "test2_g_98_100",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2735.45,
+      "audioEnd": 2815.14,
+      "graphic": "assets/images/exam/test2_g_98_100.jpg"
+    },
+    {
+      "id": "t2_q100",
+      "q": 100,
+      "part": 4,
+      "ans": "D",
+      "skill": "Lưu ý: showing video -> set up audio-visual equipment",
+      "meaning": "Lắp đặt thiết bị video",
+      "front": "What does the speaker say he wants to do?",
+      "options": {
+        "A": "Get a complimentary beverage",
+        "B": "Print some handouts",
+        "C": "Reschedule his reservation",
+        "D": "Set up video equipment"
+      },
+      "answerText": "(D) Set up video equipment",
+      "tts": "What does the speaker say he wants to do?",
+      "groupId": "test2_g_98_100",
+      "audioFile": "assets/audio/test2.mp3",
+      "audioStart": 2735.45,
+      "audioEnd": 2815.14,
+      "graphic": "assets/images/exam/test2_g_98_100.jpg"
+    },
+    {
+      "id": "t2_q101",
+      "q": 101,
+      "part": 5,
+      "ans": "B",
+      "skill": "looking for + ___ -> N(-ce): advice",
+      "meaning": "lời khuyên (danh từ)",
+      "front": "If you are looking for ------- from an expert on medical engineering, Professor Kovach is the person you want to speak with.",
+      "options": {
+        "A": "advise",
+        "B": "advice",
+        "C": "advisory",
+        "D": "advising"
+      },
+      "answerText": "(B) advice",
+      "tts": "If you are looking for ------- from an expert on medical engineering, Professor Kovach is the person you want to speak with.",
+      "groupId": "test2_q_101"
+    },
+    {
+      "id": "t2_q102",
+      "q": 102,
+      "part": 5,
+      "ans": "D",
+      "skill": "in the past few weeks -> HTHT: has risen",
+      "meaning": "đã tăng (HTHT)",
+      "front": "Due to limited supplies and high demand, the cost of Prohen products ------- rapidly in the past few weeks.",
+      "options": {
+        "A": "had been rising",
+        "B": "will have risen",
+        "C": "was rising",
+        "D": "has risen"
+      },
+      "answerText": "(D) has risen",
+      "tts": "Due to limited supplies and high demand, the cost of Prohen products ------- rapidly in the past few weeks.",
+      "groupId": "test2_q_102"
+    },
+    {
+      "id": "t2_q103",
+      "q": 103,
+      "part": 5,
+      "ans": "C",
+      "skill": "N(người) + ___ + V -> ĐTQH chủ ngữ: who",
+      "meaning": "người mà (chủ ngữ)",
+      "front": "One of the aims of the organization is to supply resources for citizens ------- are in immediate need.",
+      "options": {
+        "A": "whoever",
+        "B": "whose",
+        "C": "who",
+        "D": "whom"
+      },
+      "answerText": "(C) who",
+      "tts": "One of the aims of the organization is to supply resources for citizens ------- are in immediate need.",
+      "groupId": "test2_q_103"
+    },
+    {
+      "id": "t2_q104",
+      "q": 104,
+      "part": 5,
+      "ans": "B",
+      "skill": "Cấu trúc: enable + sb + to V",
+      "meaning": "cho phép / giúp",
+      "front": "Technological advancements have ------- staff members to communicate regardless of whether they are in the office or not.",
+      "options": {
+        "A": "posted",
+        "B": "enabled",
+        "C": "decide",
+        "D": "expected"
+      },
+      "answerText": "(B) enabled",
+      "tts": "Technological advancements have ------- staff members to communicate regardless of whether they are in the office or not.",
+      "groupId": "test2_q_104"
+    },
+    {
+      "id": "t2_q105",
+      "q": 105,
+      "part": 5,
+      "ans": "C",
+      "skill": "Ngoại động từ put + ___ -> tân ngữ: them",
+      "meaning": "chúng (tân ngữ)",
+      "front": "The program will simply capture wild animals to get samples of their DNA and then put ------- back in their original habitats.",
+      "options": {
+        "A": "they",
+        "B": "themselves",
+        "C": "them",
+        "D": "their"
+      },
+      "answerText": "(C) them",
+      "tts": "The program will simply capture wild animals to get samples of their DNA and then put ------- back in their original habitats.",
+      "groupId": "test2_q_105"
+    },
+    {
+      "id": "t2_q106",
+      "q": 106,
+      "part": 5,
+      "ans": "B",
+      "skill": "Collocation: required precautions",
+      "meaning": "bắt buộc / theo quy định",
+      "front": "Even though construction workers take all of the ------- precautions, accidents may still occur.",
+      "options": {
+        "A": "equipped",
+        "B": "required",
+        "C": "advisable",
+        "D": "separate"
+      },
+      "answerText": "(B) required",
+      "qVi": "Dù công nhân thực hiện đủ phòng ngừa ___, tai nạn vẫn xảy ra.",
+      "tts": "Even though construction workers take all of the ------- precautions, accidents may still occur.",
+      "groupId": "test2_q_106"
+    },
+    {
+      "id": "t2_q107",
+      "q": 107,
+      "part": 5,
+      "ans": "C",
+      "skill": "Cấu trúc: be convinced that (quá khứ)",
+      "meaning": "tin chắc rằng",
+      "front": "Everyone in the room ------- that the contract would fall apart, but the two negotiators didn’t give up.",
+      "options": {
+        "A": "convinces",
+        "B": "was convincing",
+        "C": "was convinced",
+        "D": "convinced"
+      },
+      "answerText": "(C) was convinced",
+      "tts": "Everyone in the room ------- that the contract would fall apart, but the two negotiators didn’t give up.",
+      "groupId": "test2_q_107"
+    },
+    {
+      "id": "t2_q108",
+      "q": 108,
+      "part": 5,
+      "ans": "A",
+      "skill": "Tín hiệu: despite mistake -> tiếp tục support",
+      "meaning": "ủng hộ",
+      "front": "The company decided it will continue to ------- Ron Green despite his recent mistake.",
+      "options": {
+        "A": "support",
+        "B": "gather",
+        "C": "conserve",
+        "D": "obtain"
+      },
+      "answerText": "(A) support",
+      "qVi": "Công ty quyết định tiếp tục ___ Ron Green dù anh vừa mắc lỗi.",
+      "tts": "The company decided it will continue to ------- Ron Green despite his recent mistake.",
+      "groupId": "test2_q_108"
+    },
+    {
+      "id": "t2_q109",
+      "q": 109,
+      "part": 5,
+      "ans": "B",
+      "skill": "Collocation: method for + V-ing",
+      "meaning": "cho / để",
+      "front": "The new method ------- analyzing sound recordings of whales singing can tell what mood they are in.",
+      "options": {
+        "A": "with",
+        "B": "for",
+        "C": "from",
+        "D": "to"
+      },
+      "answerText": "(B) for",
+      "tts": "The new method ------- analyzing sound recordings of whales singing can tell what mood they are in.",
+      "groupId": "test2_q_109"
+    },
+    {
+      "id": "t2_q110",
+      "q": 110,
+      "part": 5,
+      "ans": "C",
+      "skill": "take time for sb + ___ -> to V: to review",
+      "meaning": "để xem xét",
+      "front": "Since it will take some time for Dr. Itoko ------- the new drug, her team will be assigned to develop new formulas until then.",
+      "options": {
+        "A": "review",
+        "B": "reviewing",
+        "C": "to review",
+        "D": "reviewed"
+      },
+      "answerText": "(C) to review",
+      "tts": "Since it will take some time for Dr. Itoko ------- the new drug, her team will be assigned to develop new formulas until then.",
+      "groupId": "test2_q_110"
+    },
+    {
+      "id": "t2_q111",
+      "q": 111,
+      "part": 5,
+      "ans": "B",
+      "skill": "Collocation: be absent from + sự kiện",
+      "meaning": "vắng mặt",
+      "front": "The marketing manager will be ------- from the seminar since he has to participate in the civil defense drill.",
+      "options": {
+        "A": "active",
+        "B": "absent",
+        "C": "valued",
+        "D": "appraised"
+      },
+      "answerText": "(B) absent",
+      "tts": "The marketing manager will be ------- from the seminar since he has to participate in the civil defense drill.",
+      "groupId": "test2_q_111"
+    },
+    {
+      "id": "t2_q112",
+      "q": 112,
+      "part": 5,
+      "ans": "B",
+      "skill": "The + ___ + of -> N(-tion): inhalation",
+      "meaning": "sự hít phải",
+      "front": "The ------- of smoke from a fire resulting from chemicals will damage the lungs of any breathing creature.",
+      "options": {
+        "A": "inhale",
+        "B": "inhalation",
+        "C": "inhaling",
+        "D": "inhaled"
+      },
+      "answerText": "(B) inhalation",
+      "tts": "The ------- of smoke from a fire resulting from chemicals will damage the lungs of any breathing creature.",
+      "groupId": "test2_q_112"
+    },
+    {
+      "id": "t2_q113",
+      "q": 113,
+      "part": 5,
+      "ans": "C",
+      "skill": "Nối 2 mệnh đề điều kiện -> Conj: as long as",
+      "meaning": "miễn là",
+      "front": "The newest app from Drezen Tech allows a person to control any kind of electronic device ------- it is registered on the app’s database.",
+      "options": {
+        "A": "in order that",
+        "B": "even so",
+        "C": "as long as",
+        "D": "moreover"
+      },
+      "answerText": "(C) as long as",
+      "tts": "The newest app from Drezen Tech allows a person to control any kind of electronic device ------- it is registered on the app’s database.",
+      "groupId": "test2_q_113"
+    },
+    {
+      "id": "t2_q114",
+      "q": 114,
+      "part": 5,
+      "ans": "B",
+      "skill": "Ngữ cảnh: bán cổ phần công ty -> owners",
+      "meaning": "chủ sở hữu",
+      "front": "The ------- of the Prism Company decided to sell their shares of the stock to the highest bidders when they realized they were in debt.",
+      "options": {
+        "A": "mentors",
+        "B": "owners",
+        "C": "viewers",
+        "D": "beneficiaries"
+      },
+      "answerText": "(B) owners",
+      "qVi": "Các ___ công ty Prism quyết bán cổ phần khi thấy mình nợ.",
+      "tts": "The ------- of the Prism Company decided to sell their shares of the stock to the highest bidders when they realized they were in debt.",
+      "groupId": "test2_q_114"
+    },
+    {
+      "id": "t2_q115",
+      "q": 115,
+      "part": 5,
+      "ans": "A",
+      "skill": "Collocation: be based on",
+      "meaning": "trên (dựa trên)",
+      "front": "The play is based ------- Ms. Wayne’s recent book, The Camel Mystery, which was published in 2015.",
+      "options": {
+        "A": "on",
+        "B": "from",
+        "C": "to",
+        "D": "over"
+      },
+      "answerText": "(A) on",
+      "tts": "The play is based ------- Ms. Wayne’s recent book, The Camel Mystery, which was published in 2015.",
+      "groupId": "test2_q_115"
+    },
+    {
+      "id": "t2_q116",
+      "q": 116,
+      "part": 5,
+      "ans": "D",
+      "skill": "of + ___ + O -> V-ing: receiving",
+      "meaning": "việc nhận được",
+      "front": "Please call our headquarters within 3 days of ------- this notification.",
+      "options": {
+        "A": "receive",
+        "B": "received",
+        "C": "receipt",
+        "D": "receiving"
+      },
+      "answerText": "(D) receiving",
+      "tts": "Please call our headquarters within 3 days of ------- this notification.",
+      "groupId": "test2_q_116"
+    },
+    {
+      "id": "t2_q117",
+      "q": 117,
+      "part": 5,
+      "ans": "A",
+      "skill": "Ngữ cảnh: lâu đài dễ lạc -> escorted (dẫn đường)",
+      "meaning": "dẫn đường / hộ tống",
+      "front": "Every guest will be ------- to the party from the entrance since the castle is like a maze and is easy to get lost in.",
+      "options": {
+        "A": "escorted",
+        "B": "arranged",
+        "C": "written",
+        "D": "recruited"
+      },
+      "answerText": "(A) escorted",
+      "qVi": "Mỗi khách sẽ được ___ tới tiệc từ cổng vì lâu đài dễ lạc.",
+      "tts": "Every guest will be ------- to the party from the entrance since the castle is like a maze and is easy to get lost in.",
+      "groupId": "test2_q_117"
+    },
+    {
+      "id": "t2_q118",
+      "q": 118,
+      "part": 5,
+      "ans": "B",
+      "skill": "Collocation: be satisfied with",
+      "meaning": "hài lòng",
+      "front": "The key to the success of a company is to ensure that the employees are ------- with their work.",
+      "options": {
+        "A": "satisfying",
+        "B": "satisfied",
+        "C": "satisfactory",
+        "D": "satisfaction"
+      },
+      "answerText": "(B) satisfied",
+      "tts": "The key to the success of a company is to ensure that the employees are ------- with their work.",
+      "groupId": "test2_q_118"
+    },
+    {
+      "id": "t2_q119",
+      "q": 119,
+      "part": 5,
+      "ans": "B",
+      "skill": "Collocation: expedite processing",
+      "meaning": "đẩy nhanh",
+      "front": "To ------- the processing of your application, be sure to follow the instructions carefully.",
+      "options": {
+        "A": "enlarge",
+        "B": "expedite",
+        "C": "expel",
+        "D": "express"
+      },
+      "answerText": "(B) expedite",
+      "qVi": "Để ___ việc xử lý đơn, hãy làm theo hướng dẫn cẩn thận.",
+      "tts": "To ------- the processing of your application, be sure to follow the instructions carefully.",
+      "groupId": "test2_q_119"
+    },
+    {
+      "id": "t2_q120",
+      "q": 120,
+      "part": 5,
+      "ans": "B",
+      "skill": "2 mệnh đề tương phản -> Conj: Although",
+      "meaning": "Mặc dù",
+      "front": "------- teaching experience would be an asset for the job, it is not a requirement.",
+      "options": {
+        "A": "Nevertheless",
+        "B": "Although",
+        "C": "So that",
+        "D": "Without"
+      },
+      "answerText": "(B) Although",
+      "tts": "------- teaching experience would be an asset for the job, it is not a requirement.",
+      "groupId": "test2_q_120"
+    },
+    {
+      "id": "t2_q121",
+      "q": 121,
+      "part": 5,
+      "ans": "C",
+      "skill": "Collocation: apply sth to sth",
+      "meaning": "áp dụng",
+      "front": "When the director ------- advanced filming techniques to his newest film, the press and fans began to guess what it would look like.",
+      "options": {
+        "A": "moved",
+        "B": "used",
+        "C": "applied",
+        "D": "named"
+      },
+      "answerText": "(C) applied",
+      "tts": "When the director ------- advanced filming techniques to his newest film, the press and fans began to guess what it would look like.",
+      "groupId": "test2_q_121"
+    },
+    {
+      "id": "t2_q122",
+      "q": 122,
+      "part": 5,
+      "ans": "D",
+      "skill": "Collocation: focus on",
+      "meaning": "vào (tập trung vào)",
+      "front": "The program that has been recently funded by the government will be focusing ------- the rational use of land and water resources.",
+      "options": {
+        "A": "in",
+        "B": "at",
+        "C": "of",
+        "D": "on"
+      },
+      "answerText": "(D) on",
+      "tts": "The program that has been recently funded by the government will be focusing ------- the rational use of land and water resources.",
+      "groupId": "test2_q_122"
+    },
+    {
+      "id": "t2_q123",
+      "q": 123,
+      "part": 5,
+      "ans": "A",
+      "skill": "Ngữ cảnh: map to hidden city -> interpret",
+      "meaning": "giải mã / đọc hiểu",
+      "front": "The archaeologist tried to ------- the map to the hidden city of Elenthor, but she had no clue where to start.",
+      "options": {
+        "A": "interpret",
+        "B": "disregard",
+        "C": "contract",
+        "D": "convince"
+      },
+      "answerText": "(A) interpret",
+      "qVi": "Nhà khảo cổ cố ___ bản đồ nhưng không biết bắt đầu đâu.",
+      "tts": "The archaeologist tried to ------- the map to the hidden city of Elenthor, but she had no clue where to start.",
+      "groupId": "test2_q_123"
+    },
+    {
+      "id": "t2_q124",
+      "q": 124,
+      "part": 5,
+      "ans": "D",
+      "skill": "Collocation: rapidly growing rate",
+      "meaning": "nhanh chóng",
+      "front": "Because of the ------- growing rate of immigration, the government decided to update its foreign policy.",
+      "options": {
+        "A": "usually",
+        "B": "thoroughly",
+        "C": "very",
+        "D": "rapidly"
+      },
+      "answerText": "(D) rapidly",
+      "qVi": "Vì tỷ lệ nhập cư tăng ___, chính phủ đổi chính sách đối ngoại.",
+      "tts": "Because of the ------- growing rate of immigration, the government decided to update its foreign policy.",
+      "groupId": "test2_q_124"
+    },
+    {
+      "id": "t2_q125",
+      "q": 125,
+      "part": 5,
+      "ans": "D",
+      "skill": "Collocation: storage capacity",
+      "meaning": "dung lượng",
+      "front": "The storage ------- of this memory chip is 8GB, which is usually enough for an ordinary computer user.",
+      "options": {
+        "A": "average",
+        "B": "longevity",
+        "C": "total",
+        "D": "capacity"
+      },
+      "answerText": "(D) capacity",
+      "tts": "The storage ------- of this memory chip is 8GB, which is usually enough for an ordinary computer user.",
+      "groupId": "test2_q_125"
+    },
+    {
+      "id": "t2_q126",
+      "q": 126,
+      "part": 5,
+      "ans": "B",
+      "skill": "Collocation: nearly complete (Adv + Adj)",
+      "meaning": "gần như",
+      "front": "According to a news report, construction of the city’s tallest skyscraper is ------- complete.",
+      "options": {
+        "A": "frequently",
+        "B": "nearly",
+        "C": "highly",
+        "D": "typically"
+      },
+      "answerText": "(B) nearly",
+      "qVi": "Theo bản tin, tòa nhà cao nhất thành phố đã xây ___ xong.",
+      "tts": "According to a news report, construction of the city’s tallest skyscraper is ------- complete.",
+      "groupId": "test2_q_126"
+    },
+    {
+      "id": "t2_q127",
+      "q": 127,
+      "part": 5,
+      "ans": "C",
+      "skill": "Collocation: take over as + chức danh",
+      "meaning": "với tư cách là",
+      "front": "Jacque Serafino will take over ------- the museum director next spring.",
+      "options": {
+        "A": "than",
+        "B": "in",
+        "C": "as",
+        "D": "within"
+      },
+      "answerText": "(C) as",
+      "tts": "Jacque Serafino will take over ------- the museum director next spring.",
+      "groupId": "test2_q_127"
+    },
+    {
+      "id": "t2_q128",
+      "q": 128,
+      "part": 5,
+      "ans": "B",
+      "skill": "Dấu phẩy + kết quả cả mệnh đề -> V-ing: making",
+      "meaning": "khiến cho (rút gọn)",
+      "front": "Banks and mortgage companies are very strict in today’s market, ------- it very hard for people to buy houses.",
+      "options": {
+        "A": "makes",
+        "B": "making",
+        "C": "made",
+        "D": "to make"
+      },
+      "answerText": "(B) making",
+      "tts": "Banks and mortgage companies are very strict in today’s market, ------- it very hard for people to buy houses.",
+      "groupId": "test2_q_128"
+    },
+    {
+      "id": "t2_q129",
+      "q": 129,
+      "part": 5,
+      "ans": "B",
+      "skill": "Collocation: document for future reference",
+      "meaning": "ghi chép lại",
+      "front": "When you talk with a representative from the Prelin Corporation, the person will ------- the conversation for future reference.",
+      "options": {
+        "A": "repeat",
+        "B": "document",
+        "C": "satisfy",
+        "D": "inform"
+      },
+      "answerText": "(B) document",
+      "qVi": "Khi nói chuyện với đại diện Prelin, họ sẽ ___ để tham khảo sau.",
+      "tts": "When you talk with a representative from the Prelin Corporation, the person will ------- the conversation for future reference.",
+      "groupId": "test2_q_129"
+    },
+    {
+      "id": "t2_q130",
+      "q": 130,
+      "part": 5,
+      "ans": "C",
+      "skill": "Adj bổ nghĩa vật (sales) -> V-ing: disappointing",
+      "meaning": "đáng thất vọng",
+      "front": "Due to ------- sales this year, the company will reduce the budgets of current projects by 20 percent.",
+      "options": {
+        "A": "disappointed",
+        "B": "disappointment",
+        "C": "disappointing",
+        "D": "disappoint"
+      },
+      "answerText": "(C) disappointing",
+      "tts": "Due to ------- sales this year, the company will reduce the budgets of current projects by 20 percent.",
+      "groupId": "test2_q_130"
+    },
+    {
+      "id": "t2_q131",
+      "q": 131,
+      "part": 6,
+      "ans": "C",
+      "skill": "Mạch bị động song song: stored and used",
+      "meaning": "được sử dụng",
+      "front": "Part 6 (Câu 131) — Tài liệu tham khảo chỉ được lưu giữ và ___ trong phòng đọc.",
+      "options": {
+        "A": "using",
+        "B": "usage",
+        "C": "used",
+        "D": "to use"
+      },
+      "answerText": "(C) used",
+      "tts": "used",
+      "groupId": "test2_g_131_134",
+      "passageImages": [
+        "assets/images/exam/test2_p_131_134_1.jpg"
+      ],
+      "passageRange": "131-134"
+    },
+    {
+      "id": "t2_q132",
+      "q": 132,
+      "part": 6,
+      "ans": "A",
+      "skill": "Collocation: submit request to + người nhận",
+      "meaning": "cho / tới",
+      "front": "Part 6 (Câu 132) — Hội viên học thuật phải nộp đơn văn bản ___ trưởng thư viện.",
+      "options": {
+        "A": "to",
+        "B": "for",
+        "C": "into",
+        "D": "with"
+      },
+      "answerText": "(A) to",
+      "tts": "to",
+      "groupId": "test2_g_131_134",
+      "passageImages": [
+        "assets/images/exam/test2_p_131_134_1.jpg"
+      ],
+      "passageRange": "131-134"
+    },
+    {
+      "id": "t2_q133",
+      "q": 133,
+      "part": 6,
+      "ans": "A",
+      "skill": "Quy chiếu câu trước: written request <-> Request forms",
+      "meaning": "Mẫu đơn có ở quầy tham khảo hoặc web",
+      "front": "Part 6 (Câu 133) — Điền câu nối sau yêu cầu nộp đơn cho trưởng thư viện.",
+      "options": {
+        "A": "Request forms can be found at the reference desk or on the library’s Web site.",
+        "B": "Our library can lend books to other libraries for a six-week period.",
+        "C": "A borrower who has a book 30 to 60 days overdue is likely to be contacted.",
+        "D": "Please have all of the information available, including your account username."
+      },
+      "answerText": "(A) Request forms can be found at the reference desk or on the library’s Web site.",
+      "qVi": "Điền câu nối sau yêu cầu nộp đơn cho trưởng thư viện.",
+      "tts": "Request forms can be found at the reference desk or on the library’s Web site.",
+      "groupId": "test2_g_131_134",
+      "passageImages": [
+        "assets/images/exam/test2_p_131_134_1.jpg"
+      ],
+      "passageRange": "131-134"
+    },
+    {
+      "id": "t2_q134",
+      "q": 134,
+      "part": 6,
+      "ans": "D",
+      "skill": "Collocation: Upon approval of the request",
+      "meaning": "sự phê duyệt",
+      "front": "Part 6 (Câu 134) — Khi có ___ yêu cầu, hội viên học thuật được mượn sách 2 ngày.",
+      "options": {
+        "A": "demand",
+        "B": "progress",
+        "C": "development",
+        "D": "approval"
+      },
+      "answerText": "(D) approval",
+      "tts": "approval",
+      "groupId": "test2_g_131_134",
+      "passageImages": [
+        "assets/images/exam/test2_p_131_134_1.jpg"
+      ],
+      "passageRange": "131-134"
+    },
+    {
+      "id": "t2_q135",
+      "q": 135,
+      "part": 6,
+      "ans": "A",
+      "skill": "N(vật: bill) + ___ + V -> ĐTQH: that",
+      "meaning": "cái mà (đại từ quan hệ)",
+      "front": "Part 6 (Câu 135) — Vui lòng xem hóa đơn ___ đính kèm thư này cho cước tháng này.",
+      "options": {
+        "A": "that",
+        "B": "whom",
+        "C": "when",
+        "D": "what"
+      },
+      "answerText": "(A) that",
+      "tts": "that",
+      "groupId": "test2_g_135_138",
+      "passageImages": [
+        "assets/images/exam/test2_p_135_138_1.jpg"
+      ],
+      "passageRange": "135-138"
+    },
+    {
+      "id": "t2_q136",
+      "q": 136,
+      "part": 6,
+      "ans": "B",
+      "skill": "Nối 2 đầu: bill câu trước <-> data câu sau",
+      "meaning": "Tổng tiền $86.65 gồm gói dữ liệu mới bạn muốn",
+      "front": "Part 6 (Câu 136) — Điền câu chi tiết ngay sau khi nhắc hóa đơn cước tháng này.",
+      "options": {
+        "A": "You need to complete the form and return it with your application fee.",
+        "B": "The total cost is $86.65, and that includes the new data plan you wanted.",
+        "C": "There are many smartphone apps designed to help you remain productive.",
+        "D": "Your billing information will be upgraded this weekend."
+      },
+      "answerText": "(B) The total cost is $86.65, and that includes the new data plan you wanted.",
+      "qVi": "Điền câu chi tiết ngay sau khi nhắc hóa đơn cước tháng này.",
+      "tts": "The total cost is $86.65, and that includes the new data plan you wanted.",
+      "groupId": "test2_g_135_138",
+      "passageImages": [
+        "assets/images/exam/test2_p_135_138_1.jpg"
+      ],
+      "passageRange": "135-138"
+    },
+    {
+      "id": "t2_q137",
+      "q": 137,
+      "part": 6,
+      "ans": "C",
+      "skill": "So sánh kép: The more..., the higher...",
+      "meaning": "cao hơn",
+      "front": "Part 6 (Câu 137) — Bạn dùng càng nhiều dữ liệu, cước phí bạn nhận sẽ càng ___.",
+      "options": {
+        "A": "high",
+        "B": "highs",
+        "C": "higher",
+        "D": "highest"
+      },
+      "answerText": "(C) higher",
+      "tts": "higher",
+      "groupId": "test2_g_135_138",
+      "passageImages": [
+        "assets/images/exam/test2_p_135_138_1.jpg"
+      ],
+      "passageRange": "135-138"
+    },
+    {
+      "id": "t2_q138",
+      "q": 138,
+      "part": 6,
+      "ans": "D",
+      "skill": "Collocation: arrange an appointment",
+      "meaning": "sắp xếp",
+      "front": "Part 6 (Câu 138) — Muốn gặp nhân viên, bạn có thể ___ lịch hẹn qua tổng đài.",
+      "options": {
+        "A": "meet",
+        "B": "collect",
+        "C": "visit",
+        "D": "arrange"
+      },
+      "answerText": "(D) arrange",
+      "tts": "arrange",
+      "groupId": "test2_g_135_138",
+      "passageImages": [
+        "assets/images/exam/test2_p_135_138_1.jpg"
+      ],
+      "passageRange": "135-138"
+    },
+    {
+      "id": "t2_q139",
+      "q": 139,
+      "part": 6,
+      "ans": "C",
+      "skill": "Bị động rút gọn trước N -> V3: provided address",
+      "meaning": "đã được cung cấp",
+      "front": "Part 6 (Câu 139) — Gói hàng sẽ được giao tới địa chỉ ___ và mất khoảng hai ngày.",
+      "options": {
+        "A": "providing",
+        "B": "provide",
+        "C": "provided",
+        "D": "provision"
+      },
+      "answerText": "(C) provided",
+      "tts": "provided",
+      "groupId": "test2_g_139_142",
+      "passageImages": [
+        "assets/images/exam/test2_p_139_142_1.jpg"
+      ],
+      "passageRange": "139-142"
+    },
+    {
+      "id": "t2_q140",
+      "q": 140,
+      "part": 6,
+      "ans": "B",
+      "skill": "Bổ sung ý tích cực -> Từ nối: In addition",
+      "meaning": "Ngoài ra",
+      "front": "Part 6 (Câu 140) — ___, chúng tôi gửi kèm quà tặng miễn phí từ chương trình tri ân.",
+      "options": {
+        "A": "However",
+        "B": "In addition",
+        "C": "As a result",
+        "D": "Therefore"
+      },
+      "answerText": "(B) In addition",
+      "tts": "In addition",
+      "groupId": "test2_g_139_142",
+      "passageImages": [
+        "assets/images/exam/test2_p_139_142_1.jpg"
+      ],
+      "passageRange": "139-142"
+    },
+    {
+      "id": "t2_q141",
+      "q": 141,
+      "part": 6,
+      "ans": "C",
+      "skill": "Quy chiếu: \"it\" <-> complimentary gift",
+      "meaning": "Chúng tôi hy vọng bạn sẽ thích món quà đó",
+      "front": "Part 6 (Câu 141) — Điền câu tiếp nối sau câu thông báo gửi kèm quà tặng miễn phí.",
+      "options": {
+        "A": "We will have our new online customer service ready in the spring.",
+        "B": "Free parking is offered to all of our customers.",
+        "C": "We hope that you appreciate it.",
+        "D": "You will be considered for our vacant position."
+      },
+      "answerText": "(C) We hope that you appreciate it.",
+      "qVi": "Điền câu tiếp nối sau câu thông báo gửi kèm quà tặng miễn phí.",
+      "tts": "We hope that you appreciate it.",
+      "groupId": "test2_g_139_142",
+      "passageImages": [
+        "assets/images/exam/test2_p_139_142_1.jpg"
+      ],
+      "passageRange": "139-142"
+    },
+    {
+      "id": "t2_q142",
+      "q": 142,
+      "part": 6,
+      "ans": "A",
+      "skill": "Lựa chọn 1 trong 2: exchange or refund",
+      "meaning": "hoặc",
+      "front": "Part 6 (Câu 142) — Nếu hàng hư hại khi giao, bạn có thể đổi hàng ___ hoàn tiền.",
+      "options": {
+        "A": "or",
+        "B": "and",
+        "C": "but",
+        "D": "so"
+      },
+      "answerText": "(A) or",
+      "tts": "or",
+      "groupId": "test2_g_139_142",
+      "passageImages": [
+        "assets/images/exam/test2_p_139_142_1.jpg"
+      ],
+      "passageRange": "139-142"
+    },
+    {
+      "id": "t2_q143",
+      "q": 143,
+      "part": 6,
+      "ans": "C",
+      "skill": "Cấu trúc: a reminder that + mệnh đề",
+      "meaning": "rằng (mệnh đề danh từ)",
+      "front": "Part 6 (Câu 143) — Đây là lời nhắc ___ lịch khám mắt tới là thứ Tư 28/7.",
+      "options": {
+        "A": "of",
+        "B": "what",
+        "C": "that",
+        "D": "if"
+      },
+      "answerText": "(C) that",
+      "tts": "that",
+      "groupId": "test2_g_143_146",
+      "passageImages": [
+        "assets/images/exam/test2_p_143_146_1.jpg"
+      ],
+      "passageRange": "143-146"
+    },
+    {
+      "id": "t2_q144",
+      "q": 144,
+      "part": 6,
+      "ans": "A",
+      "skill": "Chuyển ý thông báo phụ -> Từ nối: By the way",
+      "meaning": "Nhân tiện",
+      "front": "Part 6 (Câu 144) — ___, số điện thoại của chúng tôi sẽ sớm thay đổi từ ngày 24/7.",
+      "options": {
+        "A": "By the way",
+        "B": "In doing so",
+        "C": "At no time",
+        "D": "Even as"
+      },
+      "answerText": "(A) By the way",
+      "tts": "By the way",
+      "groupId": "test2_g_143_146",
+      "passageImages": [
+        "assets/images/exam/test2_p_143_146_1.jpg"
+      ],
+      "passageRange": "143-146"
+    },
+    {
+      "id": "t2_q145",
+      "q": 145,
+      "part": 6,
+      "ans": "D",
+      "skill": "Mở ý câu sau: mẫu đặt lịch <-> website",
+      "meaning": "Hơn nữa, web vừa cập nhật mẫu đặt lịch hẹn",
+      "front": "Part 6 (Câu 145) — Điền câu nối trước hướng dẫn đặt/sửa/hủy lịch trên website.",
+      "options": {
+        "A": "Our checkup schedule has been less convenient for most of the patients.",
+        "B": "However, we will maintain focus to reach our full potential.",
+        "C": "The entire project depends on the participation of our employees.",
+        "D": "Moreover, we have recently updated our Web site to include an appointment form."
+      },
+      "answerText": "(D) Moreover, we have recently updated our Web site to include an appointment form.",
+      "qVi": "Điền câu nối trước hướng dẫn đặt/sửa/hủy lịch trên website.",
+      "tts": "Moreover, we have recently updated our Web site to include an appointment form.",
+      "groupId": "test2_g_143_146",
+      "passageImages": [
+        "assets/images/exam/test2_p_143_146_1.jpg"
+      ],
+      "passageRange": "143-146"
+    },
+    {
+      "id": "t2_q146",
+      "q": 146,
+      "part": 6,
+      "ans": "D",
+      "skill": "Collocation cuối thư: serve you better",
+      "meaning": "phục vụ",
+      "front": "Part 6 (Câu 146) — Như thường lệ, chúng tôi luôn tìm cách mới để ___ bạn tốt hơn.",
+      "options": {
+        "A": "contract",
+        "B": "thank",
+        "C": "focus",
+        "D": "serve"
+      },
+      "answerText": "(D) serve",
+      "tts": "serve",
+      "groupId": "test2_g_143_146",
+      "passageImages": [
+        "assets/images/exam/test2_p_143_146_1.jpg"
+      ],
+      "passageRange": "143-146"
+    },
+    {
+      "id": "t2_q147",
+      "q": 147,
+      "part": 7,
+      "ans": "A",
+      "skill": "Đầu+cuối bill: Beacon St. + newly opened Prince St.",
+      "meaning": "Có nhiều hơn một chi nhánh",
+      "front": "What is stated about Homestead Bakery?",
+      "options": {
+        "A": "It has more than one location.",
+        "B": "It is open on public holidays",
+        "C": "It specializes in French pastries.",
+        "D": "It is owned by Mr. Ricketts."
+      },
+      "answerText": "(A) It has more than one location.",
+      "qVi": "Điều gì được nêu về tiệm bánh Homestead Bakery?",
+      "tts": "It has more than one location.",
+      "groupId": "test2_g_147_148",
+      "passageImages": [
+        "assets/images/exam/test2_p_147_148_1.jpg"
+      ],
+      "passageRange": "147-148"
+    },
+    {
+      "id": "t2_q148",
+      "q": 148,
+      "part": 7,
+      "ans": "D",
+      "skill": "Cuối bill: 10% off <-> obtain a discount",
+      "meaning": "Để nhận được giảm giá",
+      "front": "Why are customers asked to visit the Prince Street location?",
+      "options": {
+        "A": "To nominate a bread or pastry",
+        "B": "To place a catering order",
+        "C": "To request a refund",
+        "D": "To obtain a discount"
+      },
+      "answerText": "(D) To obtain a discount",
+      "qVi": "Vì sao khách được mời ghé chi nhánh Prince Street?",
+      "tts": "To obtain a discount",
+      "groupId": "test2_g_147_148",
+      "passageImages": [
+        "assets/images/exam/test2_p_147_148_1.jpg"
+      ],
+      "passageRange": "147-148"
+    },
+    {
+      "id": "t2_q149",
+      "q": 149,
+      "part": 7,
+      "ans": "A",
+      "skill": "Đoạn 1: public place / pet on leash -> park",
+      "meaning": "Tại một công viên",
+      "front": "Where is this notice most likely posted?",
+      "options": {
+        "A": "At a park",
+        "B": "At a hotel",
+        "C": "At an apartment",
+        "D": "At a diner"
+      },
+      "answerText": "(A) At a park",
+      "qVi": "Thông báo này nhiều khả năng được dán ở đâu?",
+      "tts": "At a park",
+      "groupId": "test2_g_149_150",
+      "passageImages": [
+        "assets/images/exam/test2_p_149_150_1.jpg"
+      ],
+      "passageRange": "149-150"
+    },
+    {
+      "id": "t2_q150",
+      "q": 150,
+      "part": 7,
+      "ans": "C",
+      "skill": "Đoạn 2: took more than five bags -> lấy quá mức",
+      "meaning": "Một số người đã lấy quá mức cần thiết",
+      "front": "Why can’t people get more than one disposal bag?",
+      "options": {
+        "A": "The office budget is limited.",
+        "B": "The suppliers are on strike.",
+        "C": "Some people took more than they needed.",
+        "D": "Some pets without leashes caused problems."
+      },
+      "answerText": "(C) Some people took more than they needed.",
+      "qVi": "Tại sao mọi người không được lấy quá một túi đựng rác?",
+      "tts": "Some people took more than they needed.",
+      "groupId": "test2_g_149_150",
+      "passageImages": [
+        "assets/images/exam/test2_p_149_150_1.jpg"
+      ],
+      "passageRange": "149-150"
+    },
+    {
+      "id": "t2_q151",
+      "q": 151,
+      "part": 7,
+      "ans": "D",
+      "skill": "Đoạn 1+3: đến 7:48 trước show 9h -> on time",
+      "meaning": "Cô ấy đến đúng giờ xem buổi diễn",
+      "front": "What is implied about Ms. Takashi?",
+      "options": {
+        "A": "She needs to go to the washroom.",
+        "B": "She is lost.",
+        "C": "She is lining up at the entrance.",
+        "D": "She is on time for the show."
+      },
+      "answerText": "(D) She is on time for the show.",
+      "qVi": "Điều gì được ngụ ý về cô Takashi?",
+      "tts": "She is on time for the show.",
+      "groupId": "test2_g_151_152",
+      "passageImages": [
+        "assets/images/exam/test2_p_151_152_1.jpg"
+      ],
+      "passageRange": "151-152"
+    },
+    {
+      "id": "t2_q152",
+      "q": 152,
+      "part": 7,
+      "ans": "B",
+      "skill": "Hàm ý 7:56: hàng dài trước show 9h -> ngạc nhiên",
+      "meaning": "Ngạc nhiên vì mọi người đến xem quá sớm",
+      "front": "At 7:56 P.M., what does Mr. Rutherfield most likely mean when he writes, “No way”?",
+      "options": {
+        "A": "He does not want to hurry.",
+        "B": "He is surprised that people came so early for the show.",
+        "C": "He is disappointed that he will not be able to watch the show.",
+        "D": "He cannot locate Ms. Takashi."
+      },
+      "answerText": "(B) He is surprised that people came so early for the show.",
+      "qVi": "Lúc 7:56 tối, ông Rutherfield viết 'No way' có ý gì?",
+      "tts": "He is surprised that people came so early for the show.",
+      "groupId": "test2_g_151_152",
+      "passageImages": [
+        "assets/images/exam/test2_p_151_152_1.jpg"
+      ],
+      "passageRange": "151-152"
+    },
+    {
+      "id": "t2_q153",
+      "q": 153,
+      "part": 7,
+      "ans": "D",
+      "skill": "Đoạn 1: how often each area frequented -> tần suất dùng",
+      "meaning": "Biết tần suất độc giả dùng từng khu vực",
+      "front": "Why did the Victoria Public Library keep track of facility visitors?",
+      "options": {
+        "A": "To gauge whether membership fees should increase",
+        "B": "To decide if the library was a good use of public funds",
+        "C": "To determine if it could afford to renovate the lobby",
+        "D": "To discover how each area was being used by patrons"
+      },
+      "answerText": "(D) To discover how each area was being used by patrons",
+      "qVi": "Tại sao Thư viện Công cộng Victoria theo dõi khách tham quan?",
+      "tts": "To discover how each area was being used by patrons",
+      "groupId": "test2_g_153_155",
+      "passageImages": [
+        "assets/images/exam/test2_p_153_155_1.jpg"
+      ],
+      "passageRange": "153-155"
+    },
+    {
+      "id": "t2_q154",
+      "q": 154,
+      "part": 7,
+      "ans": "C",
+      "skill": "Bảng giờ: Children's Books (Mon-Fri 11-5) -> Tue 3 PM",
+      "meaning": "Vào 3 giờ chiều thứ Ba",
+      "front": "When can a child find a book appropriate for his reading level?",
+      "options": {
+        "A": "At 8 A.M. on Friday",
+        "B": "At 5 P.M. on Saturday",
+        "C": "At 3 P.M. on Tuesday",
+        "D": "At 11 A.M. on Sunday"
+      },
+      "answerText": "(C) At 3 P.M. on Tuesday",
+      "qVi": "Khi nào trẻ em có thể tìm sách phù hợp trình độ đọc?",
+      "tts": "At 3 P.M. on Tuesday",
+      "groupId": "test2_g_153_155",
+      "passageImages": [
+        "assets/images/exam/test2_p_153_155_1.jpg"
+      ],
+      "passageRange": "153-155"
+    },
+    {
+      "id": "t2_q155",
+      "q": 155,
+      "part": 7,
+      "ans": "B",
+      "skill": "Chèn câu [2]: barely frequented <-> \"In light of this\"",
+      "meaning": "Vị trí [2]",
+      "front": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “What we discovered is that several areas are barely frequented at all.”",
+      "options": {
+        "A": "[1]",
+        "B": "[2]",
+        "C": "[3]",
+        "D": "[4]"
+      },
+      "answerText": "(B) [2]",
+      "qVi": "Chèn câu 'Chúng tôi thấy vài khu hầu như không có khách' vào đâu?",
+      "tts": "[2]",
+      "groupId": "test2_g_153_155",
+      "passageImages": [
+        "assets/images/exam/test2_p_153_155_1.jpg"
+      ],
+      "passageRange": "153-155"
+    },
+    {
+      "id": "t2_q156",
+      "q": 156,
+      "part": 7,
+      "ans": "A",
+      "skill": "Đoạn 1: tackle technology at work <-> software tools",
+      "meaning": "Học các công cụ phần mềm mới",
+      "front": "What is a common struggle for American workers?",
+      "options": {
+        "A": "Learning new software tools",
+        "B": "Maintaining a work and life balance",
+        "C": "Complying with safety regulations",
+        "D": "Wearing work attire"
+      },
+      "answerText": "(A) Learning new software tools",
+      "qVi": "Khó khăn phổ biến của người lao động Mỹ là gì?",
+      "tts": "Learning new software tools",
+      "groupId": "test2_g_156_157",
+      "passageImages": [
+        "assets/images/exam/test2_p_156_157_1.jpg"
+      ],
+      "passageRange": "156-157"
+    },
+    {
+      "id": "t2_q157",
+      "q": 157,
+      "part": 7,
+      "ans": "B",
+      "skill": "Đoạn cuối (NOT): web, call, visit -> thiếu e-mail",
+      "meaning": "Soạn và gửi một e-mail",
+      "front": "What is NOT indicated as a way to register at VIT?",
+      "options": {
+        "A": "Making a telephone call",
+        "B": "Composing an e-mail",
+        "C": "Referring to a Web site",
+        "D": "Taking a campus tour"
+      },
+      "answerText": "(B) Composing an e-mail",
+      "qVi": "Cách nào KHÔNG được nêu để đăng ký học tại VIT?",
+      "tts": "Composing an e-mail",
+      "groupId": "test2_g_156_157",
+      "passageImages": [
+        "assets/images/exam/test2_p_156_157_1.jpg"
+      ],
+      "passageRange": "156-157"
+    },
+    {
+      "id": "t2_q158",
+      "q": 158,
+      "part": 7,
+      "ans": "A",
+      "skill": "Đoạn 1 (NOT): garages \"across from\" -> ngoài khu",
+      "meaning": "Nhà để xe (garage)",
+      "front": "What amenity is NOT offered at Avalon Condominiums?",
+      "options": {
+        "A": "A garage",
+        "B": "A swimming pool",
+        "C": "An outdoor hot tub",
+        "D": "A physical fitness center"
+      },
+      "answerText": "(A) A garage",
+      "qVi": "Tiện ích nào KHÔNG có ngay tại chung cư Avalon?",
+      "tts": "A garage",
+      "groupId": "test2_g_158_161",
+      "passageImages": [
+        "assets/images/exam/test2_p_158_161_1.jpg"
+      ],
+      "passageRange": "158-161"
+    },
+    {
+      "id": "t2_q159",
+      "q": 159,
+      "part": 7,
+      "ans": "C",
+      "skill": "Đoạn 1: helipad <-> helicopter airport",
+      "meaning": "Sân bay trực thăng",
+      "front": "What service is close to Avalon Condominiums?",
+      "options": {
+        "A": "A beauty salon",
+        "B": "A gasoline station",
+        "C": "A helicopter airport",
+        "D": "A luxury car dealership"
+      },
+      "answerText": "(C) A helicopter airport",
+      "qVi": "Dịch vụ nào nằm ngay gần chung cư Avalon?",
+      "tts": "A helicopter airport",
+      "groupId": "test2_g_158_161",
+      "passageImages": [
+        "assets/images/exam/test2_p_158_161_1.jpg"
+      ],
+      "passageRange": "158-161"
+    },
+    {
+      "id": "t2_q160",
+      "q": 160,
+      "part": 7,
+      "ans": "B",
+      "skill": "Đồng nghĩa (Đ2): state-of-the-art <-> up to date",
+      "meaning": "hiện đại / cập nhật nhất",
+      "front": "The phrase “state-of-the-art” in paragraph 2, line 6, is closest in meaning to",
+      "options": {
+        "A": "artificial",
+        "B": "up to date",
+        "C": "fundamental",
+        "D": "old-fashioned"
+      },
+      "answerText": "(B) up to date",
+      "qVi": "Cụm từ 'state-of-the-art' ở đoạn 2 gần nghĩa nhất với từ nào?",
+      "tts": "up to date",
+      "groupId": "test2_g_158_161",
+      "passageImages": [
+        "assets/images/exam/test2_p_158_161_1.jpg"
+      ],
+      "passageRange": "158-161"
+    },
+    {
+      "id": "t2_q161",
+      "q": 161,
+      "part": 7,
+      "ans": "D",
+      "skill": "Đoạn 2: protection services 24/7 <-> security guards",
+      "meaning": "Avalon cung cấp nhân viên bảo vệ",
+      "front": "Which statement is true about the complimentary services at Avalon Condominiums?",
+      "options": {
+        "A": "Avalon announces any guest’s arrival.",
+        "B": "Avalon holds free parties periodically.",
+        "C": "Avalon provides ticket services.",
+        "D": "Avalon provides security guards."
+      },
+      "answerText": "(D) Avalon provides security guards.",
+      "qVi": "Phát biểu nào đúng về dịch vụ đi kèm tại Avalon?",
+      "tts": "Avalon provides security guards.",
+      "groupId": "test2_g_158_161",
+      "passageImages": [
+        "assets/images/exam/test2_p_158_161_1.jpg"
+      ],
+      "passageRange": "158-161"
+    },
+    {
+      "id": "t2_q162",
+      "q": 162,
+      "part": 7,
+      "ans": "C",
+      "skill": "Đoạn 1: only official personnel -> Flannery không dự",
+      "meaning": "Ông không tham gia các buổi giảng",
+      "front": "What is indicated about Mr. Flannery?",
+      "options": {
+        "A": "He has been notified of a schedule change.",
+        "B": "He will be teaching a class next Friday.",
+        "C": "He does not participate in the lectures.",
+        "D": "He has plans to move to Murrayville."
+      },
+      "answerText": "(C) He does not participate in the lectures.",
+      "qVi": "Điều gì được nêu về ông Flannery?",
+      "tts": "He does not participate in the lectures.",
+      "groupId": "test2_g_162_164",
+      "passageImages": [
+        "assets/images/exam/test2_p_162_164_1.jpg"
+      ],
+      "passageRange": "162-164"
+    },
+    {
+      "id": "t2_q163",
+      "q": 163,
+      "part": 7,
+      "ans": "D",
+      "skill": "Đoạn 2: list of allergies & basic information",
+      "meaning": "Có thông tin cơ bản về dị ứng, bệnh lý",
+      "front": "What is indicated about the list?",
+      "options": {
+        "A": "It is regularly updated by Mr. Flannery.",
+        "B": "It was written for the students to be aware of allergies.",
+        "C": "It has the names of the students that have allergies.",
+        "D": "It has information on basic allergies and conditions."
+      },
+      "answerText": "(D) It has information on basic allergies and conditions.",
+      "qVi": "Điều gì được nêu về danh sách đính kèm?",
+      "tts": "It has information on basic allergies and conditions.",
+      "groupId": "test2_g_162_164",
+      "passageImages": [
+        "assets/images/exam/test2_p_162_164_1.jpg"
+      ],
+      "passageRange": "162-164"
+    },
+    {
+      "id": "t2_q164",
+      "q": 164,
+      "part": 7,
+      "ans": "A",
+      "skill": "Chèn câu [1]: nối liền \"pass out\" -> sơ cứu ngay",
+      "meaning": "Vị trí [1]",
+      "front": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong? “She was treated immediately, but the incident was a close call.”",
+      "options": {
+        "A": "[1]",
+        "B": "[2]",
+        "C": "[3]",
+        "D": "[4]"
+      },
+      "answerText": "(A) [1]",
+      "qVi": "Chèn câu 'Cô ấy được sơ cứu ngay nhưng thật hú vía' vào đâu?",
+      "tts": "[1]",
+      "groupId": "test2_g_162_164",
+      "passageImages": [
+        "assets/images/exam/test2_p_162_164_1.jpg"
+      ],
+      "passageRange": "162-164"
+    },
+    {
+      "id": "t2_q165",
+      "q": 165,
+      "part": 7,
+      "ans": "C",
+      "skill": "Đoạn 1: báo giá mở rộng sàn/lò -> building contractor",
+      "meaning": "Nhà thầu xây dựng",
+      "front": "Who most likely is Ms. Tangel?",
+      "options": {
+        "A": "A restaurant owner",
+        "B": "A financial advisor",
+        "C": "A building contractor",
+        "D": "A hotel manager"
+      },
+      "answerText": "(C) A building contractor",
+      "qVi": "Cô Tangel nhiều khả năng làm nghề gì?",
+      "tts": "A building contractor",
+      "groupId": "test2_g_165_168",
+      "passageImages": [
+        "assets/images/exam/test2_p_165_168_1.jpg"
+      ],
+      "passageRange": "165-168"
+    },
+    {
+      "id": "t2_q166",
+      "q": 166,
+      "part": 7,
+      "ans": "A",
+      "skill": "Đoạn 1: enlarge floor space <-> structural changes",
+      "meaning": "Các thay đổi cấu trúc khả thi",
+      "front": "What was discussed at yesterday’s meeting?",
+      "options": {
+        "A": "Possible structural alterations",
+        "B": "Repair for weather damage",
+        "C": "Locations for a new restaurant",
+        "D": "Plans for a marketing campaign"
+      },
+      "answerText": "(A) Possible structural alterations",
+      "qVi": "Cuộc họp hôm qua đã thảo luận về vấn đề gì?",
+      "tts": "Possible structural alterations",
+      "groupId": "test2_g_165_168",
+      "passageImages": [
+        "assets/images/exam/test2_p_165_168_1.jpg"
+      ],
+      "passageRange": "165-168"
+    },
+    {
+      "id": "t2_q167",
+      "q": 167,
+      "part": 7,
+      "ans": "D",
+      "skill": "Đoạn 2: đính kèm labor & materials -> prices for labor",
+      "meaning": "Chi phí nhân công",
+      "front": "What is attached in the e-mail?",
+      "options": {
+        "A": "Detailed floor plans",
+        "B": "Restaurant suppliers",
+        "C": "Receipts for kitchenware",
+        "D": "Prices for labor"
+      },
+      "answerText": "(D) Prices for labor",
+      "qVi": "Tài liệu gì được đính kèm trong e-mail?",
+      "tts": "Prices for labor",
+      "groupId": "test2_g_165_168",
+      "passageImages": [
+        "assets/images/exam/test2_p_165_168_1.jpg"
+      ],
+      "passageRange": "165-168"
+    },
+    {
+      "id": "t2_q168",
+      "q": 168,
+      "part": 7,
+      "ans": "A",
+      "skill": "Đồng nghĩa (Đ2): significantly <-> considerably",
+      "meaning": "đáng kể",
+      "front": "The word “significantly” in paragraph 2, line 3, is closest in meaning to",
+      "options": {
+        "A": "considerably",
+        "B": "importantly",
+        "C": "collectively",
+        "D": "positively"
+      },
+      "answerText": "(A) considerably",
+      "qVi": "Từ 'significantly' ở đoạn 2 gần nghĩa nhất với từ nào?",
+      "tts": "considerably",
+      "groupId": "test2_g_165_168",
+      "passageImages": [
+        "assets/images/exam/test2_p_165_168_1.jpg"
+      ],
+      "passageRange": "165-168"
+    },
+    {
+      "id": "t2_q169",
+      "q": 169,
+      "part": 7,
+      "ans": "B",
+      "skill": "Đoạn giữa: like project proposed last year -> trùng đề xuất",
+      "meaning": "Giống với một đề xuất khác",
+      "front": "What was wrong with Ms. Davis’s marketing strategy?",
+      "options": {
+        "A": "It was overshadowed by other proposals.",
+        "B": "It was similar to another proposal.",
+        "C": "It was not completed in time.",
+        "D": "It did not meet the expected standards."
+      },
+      "answerText": "(B) It was similar to another proposal.",
+      "qVi": "Chiến lược marketing của cô Davis có vấn đề gì?",
+      "tts": "It was similar to another proposal.",
+      "groupId": "test2_g_169_172",
+      "passageImages": [
+        "assets/images/exam/test2_p_169_172_1.jpg"
+      ],
+      "passageRange": "169-172"
+    },
+    {
+      "id": "t2_q170",
+      "q": 170,
+      "part": 7,
+      "ans": "B",
+      "skill": "Đoạn giữa: still have a lot of time <-> not due soon",
+      "meaning": "Chưa đến hạn nộp trong thời gian gần",
+      "front": "What is indicated about the new sales project?",
+      "options": {
+        "A": "Ms. Dubose sent it to the members.",
+        "B": "It isn’t due any time soon.",
+        "C": "It follows a consistent format.",
+        "D": "It needs to be completed by an individual."
+      },
+      "answerText": "(B) It isn’t due any time soon.",
+      "qVi": "Điều gì được nêu về dự án bán hàng mới?",
+      "tts": "It isn’t due any time soon.",
+      "groupId": "test2_g_169_172",
+      "passageImages": [
+        "assets/images/exam/test2_p_169_172_1.jpg"
+      ],
+      "passageRange": "169-172"
+    },
+    {
+      "id": "t2_q171",
+      "q": 171,
+      "part": 7,
+      "ans": "C",
+      "skill": "Tin cuối: have a meeting tomorrow -> tham dự họp",
+      "meaning": "Họ sẽ tham dự một cuộc họp",
+      "front": "What will the writers most likely do next?",
+      "options": {
+        "A": "They will finish their project later than planned.",
+        "B": "They will extend their deadline.",
+        "C": "They will attend a meeting.",
+        "D": "They will make corrections to their project."
+      },
+      "answerText": "(C) They will attend a meeting.",
+      "qVi": "Những người trò chuyện nhiều khả năng sẽ làm gì tiếp theo?",
+      "tts": "They will attend a meeting.",
+      "groupId": "test2_g_169_172",
+      "passageImages": [
+        "assets/images/exam/test2_p_169_172_1.jpg"
+      ],
+      "passageRange": "169-172"
+    },
+    {
+      "id": "t2_q172",
+      "q": 172,
+      "part": 7,
+      "ans": "D",
+      "skill": "Thành ngữ 3:10: back to square one <-> start over",
+      "meaning": "Cần bắt đầu lại từ đầu",
+      "front": "At 3:10 P.M., what does Ms. Davis most likely mean when she writes, “I guess we are back to square one then”?",
+      "options": {
+        "A": "She needs to review the other team’s marketing strategy.",
+        "B": "She is unsure of the team members’ opinions.",
+        "C": "She wants someone else on the team to correct her work.",
+        "D": "She needs to start from the beginning again."
+      },
+      "answerText": "(D) She needs to start from the beginning again.",
+      "qVi": "Lúc 3:10 chiều, câu 'back to square one' của cô Davis có nghĩa gì?",
+      "tts": "She needs to start from the beginning again.",
+      "groupId": "test2_g_169_172",
+      "passageImages": [
+        "assets/images/exam/test2_p_169_172_1.jpg"
+      ],
+      "passageRange": "169-172"
+    },
+    {
+      "id": "t2_q173",
+      "q": 173,
+      "part": 7,
+      "ans": "A",
+      "skill": "Đoạn 1: fifth anniversary concert -> quảng bá lễ kỷ niệm",
+      "meaning": "Quảng bá lễ kỷ niệm hàng năm của tổ chức",
+      "front": "What is the purpose of this notice?",
+      "options": {
+        "A": "To publicize an organization’s yearly celebration",
+        "B": "To request donations for a charity event",
+        "C": "To announce when tickets will go on sale",
+        "D": "To advertise the creation of a new music group"
+      },
+      "answerText": "(A) To publicize an organization’s yearly celebration",
+      "qVi": "Mục đích của thông báo này là gì?",
+      "tts": "To publicize an organization’s yearly celebration",
+      "groupId": "test2_g_173_175",
+      "passageImages": [
+        "assets/images/exam/test2_p_173_175_1.jpg"
+      ],
+      "passageRange": "173-175"
+    },
+    {
+      "id": "t2_q174",
+      "q": 174,
+      "part": 7,
+      "ans": "B",
+      "skill": "Đoạn 2: several music genres <-> wide range of songs",
+      "meaning": "Gồm nhiều thể loại bài hát đa dạng",
+      "front": "What is indicated about the concert?",
+      "options": {
+        "A": "It is not appropriate for young children.",
+        "B": "It will include a wide range of songs.",
+        "C": "It will provide some food and drinks.",
+        "D": "It will collect a free-will donation."
+      },
+      "answerText": "(B) It will include a wide range of songs.",
+      "qVi": "Điều gì được nêu về buổi hòa nhạc?",
+      "tts": "It will include a wide range of songs.",
+      "groupId": "test2_g_173_175",
+      "passageImages": [
+        "assets/images/exam/test2_p_173_175_1.jpg"
+      ],
+      "passageRange": "173-175"
+    },
+    {
+      "id": "t2_q175",
+      "q": 175,
+      "part": 7,
+      "ans": "C",
+      "skill": "Đoạn cuối: For more information -> contact Tom Allen",
+      "meaning": "Để hỏi thêm thông tin chi tiết",
+      "front": "Why would someone contact Mr. Allen?",
+      "options": {
+        "A": "To reserve tickets",
+        "B": "To request a song",
+        "C": "To ask about details",
+        "D": "To apply for membership"
+      },
+      "answerText": "(C) To ask about details",
+      "qVi": "Vì sao người đọc nên liên hệ ông Allen?",
+      "tts": "To ask about details",
+      "groupId": "test2_g_173_175",
+      "passageImages": [
+        "assets/images/exam/test2_p_173_175_1.jpg"
+      ],
+      "passageRange": "173-175"
+    },
+    {
+      "id": "t2_q176",
+      "q": 176,
+      "part": 7,
+      "ans": "C",
+      "skill": "Ghép 2 bài: giảm $10 Powermount -> nhân viên Powermount",
+      "meaning": "Công ty Powermount",
+      "front": "For which company’s employees is the notice most likely intended?",
+      "options": {
+        "A": "The Southport Convention Center",
+        "B": "Multimedia Plus",
+        "C": "The Powermount Company",
+        "D": "Northpoint Business Center"
+      },
+      "answerText": "(C) The Powermount Company",
+      "qVi": "Thông báo này nhiều khả năng dành cho nhân viên công ty nào?",
+      "tts": "The Powermount Company",
+      "groupId": "test2_g_176_180",
+      "passageImages": [
+        "assets/images/exam/test2_p_176_180_1.jpg"
+      ],
+      "passageRange": "176-180"
+    },
+    {
+      "id": "t2_q177",
+      "q": 177,
+      "part": 7,
+      "ans": "C",
+      "skill": "Lịch bài 1: 23/2 đến 8/5 -> trải dài vài tháng",
+      "meaning": "Chúng trải dài trong vài tháng",
+      "front": "What is mentioned about the workshops?",
+      "options": {
+        "A": "They will award certificates of achievement.",
+        "B": "They will be held at the same site.",
+        "C": "They will last for several months.",
+        "D": "They require attendees to have company sponsorship."
+      },
+      "answerText": "(C) They will last for several months.",
+      "qVi": "Điều gì được đề cập về các buổi hội thảo?",
+      "tts": "They will last for several months.",
+      "groupId": "test2_g_176_180",
+      "passageImages": [
+        "assets/images/exam/test2_p_176_180_1.jpg"
+      ],
+      "passageRange": "176-180"
+    },
+    {
+      "id": "t2_q178",
+      "q": 178,
+      "part": 7,
+      "ans": "D",
+      "skill": "Bài 2: bank transfer discounted fee $60 -> phí giảm giá",
+      "meaning": "Khoản thanh toán đã được giảm giá",
+      "front": "According to the e-mail, what will Ms. Dutt send to Mr. Powell?",
+      "options": {
+        "A": "A directory of registered employees",
+        "B": "A workshop questionnaire",
+        "C": "Confirmation of his registration status",
+        "D": "A discounted payment"
+      },
+      "answerText": "(D) A discounted payment",
+      "qVi": "Theo e-mail, cô Dutt sẽ gửi gì cho ông Powell?",
+      "tts": "A discounted payment",
+      "groupId": "test2_g_176_180",
+      "passageImages": [
+        "assets/images/exam/test2_p_176_180_1.jpg"
+      ],
+      "passageRange": "176-180"
+    },
+    {
+      "id": "t2_q179",
+      "q": 179,
+      "part": 7,
+      "ans": "B",
+      "skill": "Đồng nghĩa (Bài 1): reasonably <-> affordably",
+      "meaning": "giá cả phải chăng",
+      "front": "In the notice, the word “reasonably” in paragraph 1, line 2 is closest in meaning to",
+      "options": {
+        "A": "supremely",
+        "B": "affordably",
+        "C": "seasonally",
+        "D": "wholly"
+      },
+      "answerText": "(B) affordably",
+      "qVi": "Từ 'reasonably' trong thông báo gần nghĩa nhất với từ nào?",
+      "tts": "affordably",
+      "groupId": "test2_g_176_180",
+      "passageImages": [
+        "assets/images/exam/test2_p_176_180_1.jpg"
+      ],
+      "passageRange": "176-180"
+    },
+    {
+      "id": "t2_q180",
+      "q": 180,
+      "part": 7,
+      "ans": "B",
+      "skill": "Ghép 2 bài: March + $60 -> Workshop 2 (Web Site Design)",
+      "meaning": "Introduction to Web Site Design",
+      "front": "For which workshop is Ms. Dutt registering?",
+      "options": {
+        "A": "Creative Marketing Ideas",
+        "B": "Introduction to Web Site Design",
+        "C": "Powerful Presentation Applications",
+        "D": "Advanced Online Research"
+      },
+      "answerText": "(B) Introduction to Web Site Design",
+      "qVi": "Cô Dutt đang đăng ký buổi hội thảo nào?",
+      "tts": "Introduction to Web Site Design",
+      "groupId": "test2_g_176_180",
+      "passageImages": [
+        "assets/images/exam/test2_p_176_180_1.jpg"
+      ],
+      "passageRange": "176-180"
+    },
+    {
+      "id": "t2_q181",
+      "q": 181,
+      "part": 7,
+      "ans": "C",
+      "skill": "Bài 1 FAQ: does not participate -> không can dự giao dịch",
+      "meaning": "Không tham gia trực tiếp vào giao dịch",
+      "front": "What is mentioned about Pomo?",
+      "options": {
+        "A": "It has many international locations.",
+        "B": "It delivers products to customers.",
+        "C": "It is not involved in any transactions.",
+        "D": "It sells its own products."
+      },
+      "answerText": "(C) It is not involved in any transactions.",
+      "qVi": "Điều gì được đề cập về nền tảng Pomo?",
+      "tts": "It is not involved in any transactions.",
+      "groupId": "test2_g_181_185",
+      "passageImages": [
+        "assets/images/exam/test2_p_181_185_1.jpg",
+        "assets/images/exam/test2_p_181_185_2.jpg"
+      ],
+      "passageRange": "181-185"
+    },
+    {
+      "id": "t2_q182",
+      "q": 182,
+      "part": 7,
+      "ans": "B",
+      "skill": "Bài 1: fit within seller guidelines <-> theo quy tắc",
+      "meaning": "Phải tuân theo quy tắc nhất định để được duyệt",
+      "front": "What does the Web page indicate about the shops using Pomo?",
+      "options": {
+        "A": "They can sell whatever they want as long as the items are made by the sellers.",
+        "B": "There are certain rules they must follow to be accepted as a shop.",
+        "C": "There is a nonrefundable setup fee of $15 to establish a shop.",
+        "D": "Pomo earns 15% of what the shops make."
+      },
+      "answerText": "(B) There are certain rules they must follow to be accepted as a shop.",
+      "qVi": "Trang web cho biết gì về các cửa hàng dùng Pomo?",
+      "tts": "There are certain rules they must follow to be accepted as a shop.",
+      "groupId": "test2_g_181_185",
+      "passageImages": [
+        "assets/images/exam/test2_p_181_185_1.jpg",
+        "assets/images/exam/test2_p_181_185_2.jpg"
+      ],
+      "passageRange": "181-185"
+    },
+    {
+      "id": "t2_q183",
+      "q": 183,
+      "part": 7,
+      "ans": "C",
+      "skill": "Tiêu đề Bài 2: Suspicious seller -> báo cáo shop lừa đảo",
+      "meaning": "Báo cáo một người bán đáng ngờ",
+      "front": "What is the e-mail about?",
+      "options": {
+        "A": "A proposal for a new function",
+        "B": "A request for promotion codes",
+        "C": "A report of a questionable vendor",
+        "D": "Directions to the headquarters"
+      },
+      "answerText": "(C) A report of a questionable vendor",
+      "qVi": "Nội dung e-mail nói về việc gì?",
+      "tts": "A report of a questionable vendor",
+      "groupId": "test2_g_181_185",
+      "passageImages": [
+        "assets/images/exam/test2_p_181_185_1.jpg",
+        "assets/images/exam/test2_p_181_185_2.jpg"
+      ],
+      "passageRange": "181-185"
+    },
+    {
+      "id": "t2_q184",
+      "q": 184,
+      "part": 7,
+      "ans": "A",
+      "skill": "Ghép 2 bài: giao trễ/không giao -> Pomo suspend seller",
+      "meaning": "Dịch vụ của shop sẽ bị Pomo đình chỉ",
+      "front": "According to the Web page, how might Skyblue Earrings be affected?",
+      "options": {
+        "A": "Its service will be stopped by Pomo.",
+        "B": "Its management will be replaced.",
+        "C": "It will offer discounts on several items.",
+        "D": "It will temporarily shut down its Web site."
+      },
+      "answerText": "(A) Its service will be stopped by Pomo.",
+      "qVi": "Theo trang web, shop Skyblue Earrings có thể bị ảnh hưởng thế nào?",
+      "tts": "Its service will be stopped by Pomo.",
+      "groupId": "test2_g_181_185",
+      "passageImages": [
+        "assets/images/exam/test2_p_181_185_1.jpg",
+        "assets/images/exam/test2_p_181_185_2.jpg"
+      ],
+      "passageRange": "181-185"
+    },
+    {
+      "id": "t2_q185",
+      "q": 185,
+      "part": 7,
+      "ans": "C",
+      "skill": "Bài 2: bị blocked khi phàn nàn -> khiếu nại bị chặn",
+      "meaning": "Khiếu nại của cô không được chấp nhận",
+      "front": "What made Ms. Zhao decide she was cheated?",
+      "options": {
+        "A": "Her purchase was not processed on her credit card.",
+        "B": "Her colleagues had the same problems.",
+        "C": "Her complaint was not accepted.",
+        "D": "Her product was faulty."
+      },
+      "answerText": "(C) Her complaint was not accepted.",
+      "qVi": "Điều gì khiến cô Zhao tin rằng mình đã bị lừa?",
+      "tts": "Her complaint was not accepted.",
+      "groupId": "test2_g_181_185",
+      "passageImages": [
+        "assets/images/exam/test2_p_181_185_1.jpg",
+        "assets/images/exam/test2_p_181_185_2.jpg"
+      ],
+      "passageRange": "181-185"
+    },
+    {
+      "id": "t2_q186",
+      "q": 186,
+      "part": 7,
+      "ans": "D",
+      "skill": "Bài 1: four new branches in Asia -> mở rộng châu Á",
+      "meaning": "Đang mở rộng kinh doanh sang châu Á",
+      "front": "What is mentioned about Pepperno Pizzeria?",
+      "options": {
+        "A": "It is one of the top restaurants in Canada.",
+        "B": "It has been around for more than a century.",
+        "C": "It is notorious for treating its staff horribly.",
+        "D": "It is expanding its business to Asia."
+      },
+      "answerText": "(D) It is expanding its business to Asia.",
+      "qVi": "Điều gì được đề cập về Pepperno Pizzeria?",
+      "tts": "It is expanding its business to Asia.",
+      "groupId": "test2_g_186_190",
+      "passageImages": [
+        "assets/images/exam/test2_p_186_190_1.jpg",
+        "assets/images/exam/test2_p_186_190_2.jpg"
+      ],
+      "passageRange": "186-190"
+    },
+    {
+      "id": "t2_q187",
+      "q": 187,
+      "part": 7,
+      "ans": "A",
+      "skill": "Bài 1 (NOT): entry-level -> experience not necessary",
+      "meaning": "Vị trí mới vào nghề (entry-level)",
+      "front": "What positions do NOT require experience?",
+      "options": {
+        "A": "Entry-level positions",
+        "B": "Management positions",
+        "C": "Restaurant staff positions",
+        "D": "Advertisement crew"
+      },
+      "answerText": "(A) Entry-level positions",
+      "qVi": "Vị trí nào KHÔNG yêu cầu kinh nghiệm?",
+      "tts": "Entry-level positions",
+      "groupId": "test2_g_186_190",
+      "passageImages": [
+        "assets/images/exam/test2_p_186_190_1.jpg",
+        "assets/images/exam/test2_p_186_190_2.jpg"
+      ],
+      "passageRange": "186-190"
+    },
+    {
+      "id": "t2_q188",
+      "q": 188,
+      "part": 7,
+      "ans": "B",
+      "skill": "Bài 2: hướng dẫn 21/5 tới HR -> hướng dẫn nhận việc",
+      "meaning": "Để cung cấp hướng dẫn nhận việc",
+      "front": "Why did Ms. Malvo send the e-mail to Mr. Timm?",
+      "options": {
+        "A": "To suggest a different option",
+        "B": "To provide instructions",
+        "C": "To assess his potential",
+        "D": "To reject his job application"
+      },
+      "answerText": "(B) To provide instructions",
+      "qVi": "Tại sao cô Malvo gửi e-mail cho ông Timm?",
+      "tts": "To provide instructions",
+      "groupId": "test2_g_186_190",
+      "passageImages": [
+        "assets/images/exam/test2_p_186_190_1.jpg",
+        "assets/images/exam/test2_p_186_190_2.jpg"
+      ],
+      "passageRange": "186-190"
+    },
+    {
+      "id": "t2_q189",
+      "q": 189,
+      "part": 7,
+      "ans": "D",
+      "skill": "Ghép 2 bài: làm head/in charge -> cần >= 5 năm KN",
+      "meaning": "Ông có ít nhất 5 năm kinh nghiệm",
+      "front": "What is suggested about Mr. Timm?",
+      "options": {
+        "A": "He has already met Ms. Malvo.",
+        "B": "He suggested the expansion to Asia.",
+        "C": "He handed in his portfolio online.",
+        "D": "He has at least 5 years of experience."
+      },
+      "answerText": "(D) He has at least 5 years of experience.",
+      "qVi": "Điều gì được ngụ ý về ông Timm?",
+      "tts": "He has at least 5 years of experience.",
+      "groupId": "test2_g_186_190",
+      "passageImages": [
+        "assets/images/exam/test2_p_186_190_1.jpg",
+        "assets/images/exam/test2_p_186_190_2.jpg"
+      ],
+      "passageRange": "186-190"
+    },
+    {
+      "id": "t2_q190",
+      "q": 190,
+      "part": 7,
+      "ans": "B",
+      "skill": "Ghép 2 bài + bảng: Laiba Foods -> hạng 3: Japan",
+      "meaning": "Nhật Bản (Japan)",
+      "front": "Where is the headquarters of Mr. Timm’s previous company located?",
+      "options": {
+        "A": "China",
+        "B": "Japan",
+        "C": "South Korea",
+        "D": "Taiwan"
+      },
+      "answerText": "(B) Japan",
+      "qVi": "Trụ sở công ty cũ của ông Timm nằm ở nước nào?",
+      "tts": "Japan",
+      "groupId": "test2_g_186_190",
+      "passageImages": [
+        "assets/images/exam/test2_p_186_190_1.jpg",
+        "assets/images/exam/test2_p_186_190_2.jpg"
+      ],
+      "passageRange": "186-190"
+    },
+    {
+      "id": "t2_q191",
+      "q": 191,
+      "part": 7,
+      "ans": "C",
+      "skill": "Bài 1: ease budget / bring down costs -> cắt ngân sách",
+      "meaning": "Công ty đang cố gắng cắt giảm ngân sách",
+      "front": "What can be inferred from the proposal?",
+      "options": {
+        "A": "The company is having a profitable year.",
+        "B": "The company is anticipating many layoffs.",
+        "C": "The company is trying to cut its budget.",
+        "D": "The company lost its health insurance provider."
+      },
+      "answerText": "(C) The company is trying to cut its budget.",
+      "qVi": "Có thể suy ra điều gì từ bản đề xuất?",
+      "tts": "The company is trying to cut its budget.",
+      "groupId": "test2_g_191_195",
+      "passageImages": [
+        "assets/images/exam/test2_p_191_195_1.jpg",
+        "assets/images/exam/test2_p_191_195_2.jpg"
+      ],
+      "passageRange": "191-195"
+    },
+    {
+      "id": "t2_q192",
+      "q": 192,
+      "part": 7,
+      "ans": "B",
+      "skill": "Bài 2: unable to attend -> e-mail Amy Manning",
+      "meaning": "Để báo rằng mình không tham dự được",
+      "front": "Why should a board member contact Amy Manning?",
+      "options": {
+        "A": "To reserve a seat at the meeting",
+        "B": "To say that he or she is not attending",
+        "C": "To give information on a meal preference",
+        "D": "To make a suggestion for a topic for the meeting"
+      },
+      "answerText": "(B) To say that he or she is not attending",
+      "qVi": "Vì sao thành viên hội đồng nên liên hệ Amy Manning?",
+      "tts": "To say that he or she is not attending",
+      "groupId": "test2_g_191_195",
+      "passageImages": [
+        "assets/images/exam/test2_p_191_195_1.jpg",
+        "assets/images/exam/test2_p_191_195_2.jpg"
+      ],
+      "passageRange": "191-195"
+    },
+    {
+      "id": "t2_q193",
+      "q": 193,
+      "part": 7,
+      "ans": "C",
+      "skill": "Ghép 2 bài: Restructure Benefits -> lịch mục 8:30",
+      "meaning": "8:30",
+      "front": "What time will Ms. Poland’s proposal be given?",
+      "options": {
+        "A": "6:00",
+        "B": "7:15",
+        "C": "8:30",
+        "D": "6:30"
+      },
+      "answerText": "(C) 8:30",
+      "qVi": "Bản đề xuất của bà Poland sẽ được trình bày lúc mấy giờ?",
+      "tts": "8:30",
+      "groupId": "test2_g_191_195",
+      "passageImages": [
+        "assets/images/exam/test2_p_191_195_1.jpg",
+        "assets/images/exam/test2_p_191_195_2.jpg"
+      ],
+      "passageRange": "191-195"
+    },
+    {
+      "id": "t2_q194",
+      "q": 194,
+      "part": 7,
+      "ans": "D",
+      "skill": "Đồng nghĩa (Bài 3): imminent <-> near",
+      "meaning": "sắp xảy ra / cận kề",
+      "front": "In the e-mail, the word “imminent” in line 3 is closest in meaning to",
+      "options": {
+        "A": "advance",
+        "B": "temporary",
+        "C": "intense",
+        "D": "near"
+      },
+      "answerText": "(D) near",
+      "qVi": "Từ 'imminent' ở dòng 3 e-mail gần nghĩa nhất với từ nào?",
+      "tts": "near",
+      "groupId": "test2_g_191_195",
+      "passageImages": [
+        "assets/images/exam/test2_p_191_195_1.jpg",
+        "assets/images/exam/test2_p_191_195_2.jpg"
+      ],
+      "passageRange": "191-195"
+    },
+    {
+      "id": "t2_q195",
+      "q": 195,
+      "part": 7,
+      "ans": "C",
+      "skill": "Ghép 2 bài: ăn tối trễ 7:40-8:30 -> đè mục 7:30-8:30",
+      "meaning": "Thưởng năm và đóng băng tăng lương nhân viên",
+      "front": "What will most likely be affected by the dinner schedule change?",
+      "options": {
+        "A": "Introductions and related news",
+        "B": "Recent market trends and competitor moves",
+        "C": "Annual bonuses and raise freezes for employees",
+        "D": "Changing employee benefits"
+      },
+      "answerText": "(C) Annual bonuses and raise freezes for employees",
+      "qVi": "Mục nào nhiều khả năng bị ảnh hưởng do đổi giờ ăn tối?",
+      "tts": "Annual bonuses and raise freezes for employees",
+      "groupId": "test2_g_191_195",
+      "passageImages": [
+        "assets/images/exam/test2_p_191_195_1.jpg",
+        "assets/images/exam/test2_p_191_195_2.jpg"
+      ],
+      "passageRange": "191-195"
+    },
+    {
+      "id": "t2_q196",
+      "q": 196,
+      "part": 7,
+      "ans": "A",
+      "skill": "Mục lục Bài 1 (NOT): thiếu chủ đề học ngoại ngữ",
+      "meaning": "Học một ngoại ngữ",
+      "front": "What is NOT a topic covered in the journal?",
+      "options": {
+        "A": "Learning a foreign language",
+        "B": "Cross-cultural interactions",
+        "C": "The effects of social media",
+        "D": "Self-motivation"
+      },
+      "answerText": "(A) Learning a foreign language",
+      "qVi": "Chủ đề nào KHÔNG có trong số tạp chí này?",
+      "tts": "Learning a foreign language",
+      "groupId": "test2_g_196_200",
+      "passageImages": [
+        "assets/images/exam/test2_p_196_200_1.jpg",
+        "assets/images/exam/test2_p_196_200_2.jpg"
+      ],
+      "passageRange": "196-200"
+    },
+    {
+      "id": "t2_q197",
+      "q": 197,
+      "part": 7,
+      "ans": "D",
+      "skill": "Bài 2 (Đ1): available to give presentation -> mời thuyết trình",
+      "meaning": "Mời ông Bryant đến thuyết trình",
+      "front": "What is the purpose of the first e-mail?",
+      "options": {
+        "A": "To offer research assistance",
+        "B": "To thank Mr. Bryant for his help",
+        "C": "To recruit a new member for a club",
+        "D": "To invite Mr. Bryant to give a talk"
+      },
+      "answerText": "(D) To invite Mr. Bryant to give a talk",
+      "qVi": "Mục đích của e-mail đầu tiên là gì?",
+      "tts": "To invite Mr. Bryant to give a talk",
+      "groupId": "test2_g_196_200",
+      "passageImages": [
+        "assets/images/exam/test2_p_196_200_1.jpg",
+        "assets/images/exam/test2_p_196_200_2.jpg"
+      ],
+      "passageRange": "196-200"
+    },
+    {
+      "id": "t2_q198",
+      "q": 198,
+      "part": 7,
+      "ans": "C",
+      "skill": "Bài 2: once every quarter <-> four times a year",
+      "meaning": "Họp bốn lần mỗi năm",
+      "front": "What is indicated about the Business Builders Club?",
+      "options": {
+        "A": "It meets at the Roseville Public Library.",
+        "B": "It is a newly formed organization.",
+        "C": "It has meetings four times a year.",
+        "D": "It is exclusively for business owners."
+      },
+      "answerText": "(C) It has meetings four times a year.",
+      "qVi": "Điều gì được nêu về Câu lạc bộ Business Builders?",
+      "tts": "It has meetings four times a year.",
+      "groupId": "test2_g_196_200",
+      "passageImages": [
+        "assets/images/exam/test2_p_196_200_1.jpg",
+        "assets/images/exam/test2_p_196_200_2.jpg"
+      ],
+      "passageRange": "196-200"
+    },
+    {
+      "id": "t2_q199",
+      "q": 199,
+      "part": 7,
+      "ans": "D",
+      "skill": "Ghép 2 email: Roseville May 12 + first stop on tour",
+      "meaning": "Nó bắt đầu vào ngày 12 tháng 5",
+      "front": "What is true about Mr. Bryant’s lecture tour?",
+      "options": {
+        "A": "It will happen again next year.",
+        "B": "It had some lectures overseas.",
+        "C": "It mainly visited universities.",
+        "D": "It started on May 12."
+      },
+      "answerText": "(D) It started on May 12.",
+      "qVi": "Điều gì đúng về chuyến diễn thuyết của ông Bryant?",
+      "tts": "It started on May 12.",
+      "groupId": "test2_g_196_200",
+      "passageImages": [
+        "assets/images/exam/test2_p_196_200_1.jpg",
+        "assets/images/exam/test2_p_196_200_2.jpg"
+      ],
+      "passageRange": "196-200"
+    },
+    {
+      "id": "t2_q200",
+      "q": 200,
+      "part": 7,
+      "ans": "B",
+      "skill": "Ghép Bài 3 + Mục lục: Mary Colvin -> Lead researcher",
+      "meaning": "Một trưởng nhóm nghiên cứu",
+      "front": "Who will call Ms. Lawton next week?",
+      "options": {
+        "A": "A journal editor",
+        "B": "A lead researcher",
+        "C": "Mr. Bryant’s assistant",
+        "D": "A library director"
+      },
+      "answerText": "(B) A lead researcher",
+      "qVi": "Ai sẽ gọi điện cho bà Lawton vào tuần tới?",
+      "tts": "A lead researcher",
+      "groupId": "test2_g_196_200",
+      "passageImages": [
+        "assets/images/exam/test2_p_196_200_1.jpg",
+        "assets/images/exam/test2_p_196_200_2.jpg"
+      ],
+      "passageRange": "196-200"
+    }
+  ],
+  "audioFile": "assets/audio/test2.mp3"
+}

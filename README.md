@@ -1,0 +1,56 @@
+# TOEIC Practice
+
+Tác giả: Mlee
+
+Ứng dụng web chạy trực tiếp trên trình duyệt (không cần cài server) để ôn thẻ Flashcards TOEIC theo từng Part và làm bài thi thử mô phỏng chuẩn 120 phút.
+
+## Chức năng chính
+
+- Học thẻ theo từng Part (Part 1 đến Part 7), trộn ngẫu nhiên trong phạm vi từng Part và tự chuyển sang Part tiếp theo.
+- Part 1 và Part 2 mặc định ẩn chữ để luyện nghe bằng băng MP3 gốc, có nút bật/tắt chữ nhanh (phím `T`) khi cần ôn từ khóa.
+- Part 6 và Part 7 ôn theo giao diện 2 cột (đoạn văn gốc bên trái, bộ câu hỏi bên phải), trộn theo từng cụm đoạn văn, chọn đáp án chấm tức thì kèm Skill nhận diện.
+- Tự động lưu tiến trình học, vị trí thẻ đang xem và hỗ trợ sao lưu / khôi phục ra file `.json`.
+- Hỗ trợ nạp thêm bộ đề `.json` mới qua nút Nạp JSON hoặc kéo thả vào trình duyệt.
+- Chế độ thi thử TOEIC 120 phút (200 câu trộn từ Test 1 và Test 2, giữ nguyên cụm đoạn văn và hội thoại):
+  - Chặng 1: 45 phút Listening (Part 1 đến Part 4), khóa phần Reading.
+  - Chặng 2: 75 phút Reading (Part 5 đến Part 7), chia đôi màn hình đoạn văn và câu hỏi, khóa phần Listening.
+  - Tự lưu bài đang làm dở, chấm điểm quy đổi thang 990, xem lại câu sai kèm gợi ý Skill và lưu lịch sử thi.
+
+## Cấu trúc thư mục
+
+```text
+toeic-mlee/
+├── index.html
+├── README.md
+├── .gitignore
+├── css/
+│   └── style.css
+├── js/
+│   └── app.js
+├── data/
+│   ├── test1.json
+│   ├── test2.json
+│   └── builtin_decks.js
+└── assets/
+    ├── audio/
+    │   ├── test1.mp3
+    │   └── test2.mp3
+    └── images/
+        ├── part1/
+        └── exam/
+```
+
+## Cách chạy
+
+Mở trực tiếp file `index.html` bằng Chrome hoặc Edge.
+
+Phím tắt trong chế độ Học thẻ:
+- `Space`: lật thẻ
+- `H`: bật/tắt gợi ý Skill
+- `T`: hiện/ẩn chữ câu nghe Part 1-2
+- `S`: phát băng gốc / đọc đáp án
+- `1` hoặc mũi tên trái: chưa nhớ (đẩy về cuối Part)
+- `2` hoặc mũi tên phải: đã nhớ
+- `F`: gắn sao
+
+Mlee
