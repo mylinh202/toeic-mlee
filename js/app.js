@@ -42,6 +42,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       rdTranscriptModel: null,// { parsedLines, lineWordOffsets, words, wordEls, lineEls, dStart, dEnd, aEnd, lastWi, lastLi, glossBuilt }
       showTranscript: false,  // show/hide listening transcript in Part 3-4 study
       showGloss: false,       // show/hide phrase-first Vietnamese gloss across all study parts
+      passageForceImage: false,// temporary switch back to original image in Part 6-7 when gloss is ON
       flipped: false,
       hintShown: false,
       filterMissed: false,
@@ -1103,12 +1104,17 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       const hasTranscript = transcriptLines.length > 0;
       const graphic = isListenCl ? (cluster.find((c) => c.graphic)?.graphic || null) : null;
       const passageImgs = isListenCl ? [] : (cluster[0].passageImages || []);
+      const passageParas = isListenCl
+        ? []
+        : (cluster.find((c) => Array.isArray(c.passageParagraphs) && c.passageParagraphs.length > 0)?.passageParagraphs || []);
+      const showGlossedPassage = !isListenCl && state.showGloss && passageParas.length > 0 && !state.passageForceImage;
       const showTranscriptPanel = isListenCl && state.showTranscript && hasTranscript;
-      const showLeft = isListenCl ? (showTranscriptPanel || !!graphic) : passageImgs.length > 0;
+      const showLeft = isListenCl ? (showTranscriptPanel || !!graphic) : (passageImgs.length > 0 || passageParas.length > 0);
 
       topAudioSlot.classList.toggle("show", isListenCl);
       leftPanel.style.display = showLeft ? "flex" : "none";
-      tSlot.classList.toggle("show", showTranscriptPanel);
+      tSlot.classList.toggle("show", showTranscriptPanel || showGlossedPassage);
+      pSlot.style.display = showGlossedPassage ? "none" : "flex";
       colsEl.classList.toggle("single-col", !showLeft);
       colsEl.classList.toggle("listen-split", isListenCl && showLeft);
 
@@ -1134,6 +1140,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         clearListenHighlights();
         state.rdAudioKey = clusterKey;
         state.rdTranscriptModel = null;
+        state.passageForceImage = false;
         topAudioSlot.innerHTML = "";
         tSlot.innerHTML = "";
         pSlot.innerHTML = "";
@@ -1318,7 +1325,39 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         }
       }
 
-      if (state.rdTranscriptModel && state.rdTranscriptModel.glossBuilt !== state.showGloss) {
+      if (!isListenCl) {
+        $("rdPassageTitle").textContent = showGlossedPassage
+          ? `PART ${state.part} · ĐOẠN VĂN DỊCH CỤM (${rangeLbl})`
+          : `PART ${state.part} · ĐOẠN VĂN GỐC (${rangeLbl})`;
+        const metaEl = $("rdPassageMeta");
+        if (state.showGloss && passageParas.length > 0) {
+          metaEl.innerHTML = `<button id="btnTogglePassageImg" class="mini-link-btn" type="button">${showGlossedPassage ? "Xem ảnh gốc" : "Xem chữ dịch"}</button>`;
+          $("btnTogglePassageImg").onclick = () => {
+            state.passageForceImage = !state.passageForceImage;
+            renderReadingCluster(false);
+          };
+        } else {
+          metaEl.textContent = passageImgs.length > 1 ? `${passageImgs.length} trang · Cuộn để đọc` : "Đọc liền mạch câu trước & câu sau";
+        }
+        if (showGlossedPassage) {
+          const pHtml = passageParas.map((para, idx) => {
+            if (idx === 0 && /^Questions\s+\d+/i.test(para)) {
+              return `<div class="p-doc-eyebrow">${escapeHtml(para)}</div>`;
+            }
+            const glossed = renderGlossedHtml(para, (tok) => {
+              if (/^\[\d{3}\][.,!?;:]?$/.test(tok)) {
+                const m = tok.match(/^(\[\d{3}\])(.*)$/);
+                return `<span class="p6-blank">${escapeHtml(m[1])}</span>${escapeHtml(m[2])}`;
+              }
+              return escapeHtml(tok);
+            });
+            return `<p class="p-doc-p">${glossed}</p>`;
+          }).join("");
+          tSlot.innerHTML = `<div class="passage-doc">${pHtml}</div>`;
+        } else {
+          tSlot.innerHTML = "";
+        }
+      } else if (state.rdTranscriptModel && state.rdTranscriptModel.glossBuilt !== state.showGloss) {
         renderTranscriptSlotHtml();
       }
 
@@ -2398,6 +2437,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
     if ($("btnGlossGlobal")) {
       $("btnGlossGlobal").onclick = () => {
         state.showGloss = !state.showGloss;
+        state.passageForceImage = false;
         saveSession();
         updateGlossButton();
         if (isReadingClusterMode()) {

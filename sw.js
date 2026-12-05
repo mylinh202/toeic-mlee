@@ -1,4 +1,4 @@
-const CACHE_NAME = "toeic-mlee-v8";
+const CACHE_NAME = "toeic-mlee-v9";
 const APP_SHELL = [
   "./",
   "./index.html",

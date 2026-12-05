@@ -1,132 +1,74 @@
-# TOEIC Practice
+# TOEIC Practice - Mlee
 
-Tác giả: Mlee
+Mở học trực tiếp tại: https://mylinh202.github.io/toeic-mlee/
 
-Link học trực tuyến: https://mylinh202.github.io/toeic-mlee/
+Trang web tự học TOEIC miễn phí, mở lên là học ngay trên máy tính hoặc điện thoại, không cần đăng ký tài khoản. Ứng dụng hỗ trợ ôn từng phần từ Part 1 đến Part 7 và làm bài thi thử 120 phút như đi thi thật.
 
-Ứng dụng web tĩnh chạy trực tiếp trên trình duyệt (không cần cài server) để ôn thẻ Flashcards TOEIC theo từng Part và làm bài thi thử mô phỏng chuẩn 120 phút.
+## 1. Các điểm nổi bật
 
-## Chức năng chính
+- **Học gọn theo từng Part**: Danh sách Part 1 đến Part 7 nằm dọc bên trái màn hình máy tính (gọn thành thanh ngang trên điện thoại), hiển thị rõ số câu bạn đã thuộc.
+- **Luyện nghe có chữ chạy theo giọng đọc**: Khi nghe hội thoại và bài nói, bạn có thể bấm nút **Đoạn văn** để vừa nghe vừa nhìn chữ sáng lên khớp đúng từng từ đang đọc.
+- **Dịch nhanh cụm từ khó**: Bấm biểu tượng dịch (chữ A ở góc trên bên phải) để hiện dòng nghĩa tiếng Việt nhỏ ngay bên dưới các cụm từ quan trọng trên cả 7 Part, kể cả đoạn văn Part 6 và Part 7. Bấm lại một lần nữa để tắt khi muốn tự đọc hoàn toàn bằng tiếng Anh.
+- **Tự động phát âm**: Chuyển sang câu hoặc đoạn tiếp theo sẽ tự phát tiếng ngay; lật thẻ hoặc chọn đúng đáp án sẽ tự đọc lại đáp án bằng giọng tiếng Anh tự nhiên.
+- **Tự động lưu bài học**: Đang học dở hoặc đang thi dở cứ thoát ra bình thường, lần sau mở lại vẫn giữ nguyên đúng câu đang làm.
+- **Thi thử 120 phút chuẩn đề thật**: Gồm 200 câu trộn từ 2 bộ đề, chấm điểm ngay theo thang 990 và xem lại từng câu sai kèm mẹo làm bài (Skill).
 
-- Thanh chọn Part 1 đến Part 7 đặt ở cột dọc bên trái trên máy tính (tự thu gọn thành dải ngang trên điện thoại), hiển thị tiến độ đã nhớ từng Part và tổng đề `X/200`.
-- Hỗ trợ chuyển đổi giữa học trộn ngẫu nhiên và học tuần tự theo thứ tự câu, tự động lưu vị trí đang học và cho phép sao lưu / khôi phục tiến trình qua file `.json`.
-- Nút dịch cụm từ (biểu tượng chữ A góc trên phải, phím tắt `G`) áp dụng cho toàn bộ 7 Part khi học: ưu tiên ghép dịch theo cụm từ khó và từ khóa TOEIC bằng dòng nghĩa nhỏ không in đậm ngay dưới chữ tiếng Anh, không dịch tràn lan cả câu.
-- Giọng đọc tiếng Anh tự nhiên (tự chọn giọng Neural trên Edge/Chrome/Safari), tự phát audio khi chuyển thẻ/chuyển đoạn, tự đọc đáp án khi lật thẻ và chạy highlight vàng khớp từng chữ theo giọng đọc.
-- Hỗ trợ nạp thêm bộ đề `.json` mới qua nút Nạp JSON hoặc kéo thả vào trình duyệt.
-- Chế độ thi thử TOEIC 120 phút (200 câu trộn 50/50 từ Test 1 và Test 2, giữ nguyên cụm hội thoại và đoạn văn):
-  - Chặng 1 (45 phút Listening): khóa phần Reading, khóa nút Trước và phiếu OMR (không cho quay lại câu cũ), cho phép bấm Tiếp để sang câu kế nhanh hơn và tự trừ đúng số giây băng còn lại vào đồng hồ đếm ngược.
-  - Chặng 2 (75 phút Reading): khóa vĩnh viễn Listening, chia đôi màn hình đoạn văn và câu hỏi, có gắn cờ kiểm tra lại.
-  - Chấm điểm quy đổi thang 990, xem lại câu sai kèm gợi ý Skill và lưu lịch sử thi.
+## 2. Cách học từng Part
 
-## Mô tả chi tiết từng Part khi học
+| Phần học | Nội dung | Cách học trên web |
+| :--- | :--- | :--- |
+| **Part 1** (6 câu) | Mô tả tranh | Xem ảnh, bấm nghe 4 câu mô tả và chọn đáp án. Chữ được ẩn mặc định để luyện tai nghe, bấm biểu tượng con mắt khi muốn xem chữ. |
+| **Part 2** (25 câu) | Hỏi - Đáp | Nghe câu hỏi và 3 câu trả lời rồi chọn nhanh. Chọn đúng hoặc lật thẻ sẽ tự đọc lại đáp án và hiện mẹo nhận diện. |
+| **Part 3** (39 câu) | Hội thoại ngắn | Gồm 13 đoạn, mỗi đoạn 3 câu hiển thị trọn trên 1 màn hình không cần cuộn. Bấm **Đoạn văn** để xem lời thoại chạy sáng theo giọng đọc, chọn đáp án xong hiện mẹo ngay mà không bị ngắt tiếng. |
+| **Part 4** (30 câu) | Bài nói ngắn | Gồm 10 bài nói, mỗi bài 3 câu hiển thị gọn trên 1 màn hình (kèm hình biểu đồ với các câu có hình). Hỗ trợ bật đoạn văn chạy chữ và dịch cụm từ khó. |
+| **Part 5** (30 câu) | Điền từ ngữ pháp | Học dạng thẻ lật nhanh. Chọn đúng sẽ tự lật sang mặt sau, đọc phát âm đáp án và hiện mẹo ngữ pháp ngắn gọn. |
+| **Part 6** (16 câu) | Điền vào đoạn văn | Chia 2 cột: bên trái là bức thư/email gốc, bên phải là 4 chỗ trống. Khi bật nút dịch, cột trái tự chuyển sang bản chữ có dịch cụm từ ngay dưới từng từ và cho phép bấm **Xem ảnh gốc** bất cứ lúc nào. |
+| **Part 7** (54 câu) | Đọc hiểu | Chia 2 cột: bên trái cuộn đọc các bài viết, bên phải trả lời từ 2 đến 5 câu hỏi đi kèm. Hỗ trợ bật dịch cụm từ trên cả bài đọc lẫn câu hỏi để học từ vựng nhanh. |
 
-| Part | Kỹ năng | Số câu / đề | Cách học trên ứng dụng |
-| :--- | :--- | :--- | :--- |
-| Part 1 | Mô tả tranh | 6 câu | Hiện ảnh đề gốc cùng nút `Nghe (S)` và 4 nút `(A)-(D)`. Mặc định ẩn chữ để luyện tai nghe phản xạ, bấm phím `T` để mở chữ khi cần. Chọn đúng hoặc lật thẻ sẽ tự đọc đáp án kèm nghĩa và Skill. |
-| Part 2 | Hỏi - Đáp | 25 câu | Luyện nghe câu hỏi và 3 phương án `(A)-(C)`, mặc định ẩn chữ và có thể bật chữ nhanh bằng phím `T`. Chuyển thẻ tự động phát câu tiếp theo, lật mặt sau tự đọc đáp án và chạy highlight theo từng từ. |
-| Part 3 | Hội thoại ngắn | 39 câu (13 đoạn x 3) | Học theo cụm 3 câu trên trọn 1 màn hình không cần cuộn trang, kèm thanh phát audio phía trên (có ảnh biểu đồ cho các cụm có hình). Có nút `Đoạn văn` (phím `T`) để bật/tắt lời thoại mà không ngắt tiếng, chữ tự chạy highlight khớp từng lượt nói và chuyển sang tô viền thẻ câu hỏi khi đọc câu hỏi. |
-| Part 4 | Bài nói ngắn | 30 câu (10 đoạn x 3) | Bố cục 1 màn hình gọn giống Part 3, nghe trọn bài nói kèm ảnh biểu đồ (nếu có), bật/tắt `Đoạn văn` chạy highlight theo thời gian thực và bật dịch cụm từ khó ngay trên cả đoạn văn lẫn 4 phương án trả lời. |
-| Part 5 | Hoàn thành câu | 30 câu | Ôn dạng thẻ Flashcard ngắn gọn để luyện ngữ pháp và từ vựng nhanh. Bấm chọn đáp án đúng sẽ tự lật sang mặt sau, đọc phát âm đáp án và hiển thị nghĩa tiếng Việt cùng mẹo nhận diện Skill. |
-| Part 6 | Hoàn thành đoạn văn | 16 câu (4 đoạn x 4) | Giao diện 2 cột: ảnh đoạn văn gốc bên trái, 4 câu hỏi điền chỗ trống bên phải để đọc liền mạch câu trước và câu sau. Chọn đáp án chấm điểm ngay và mở gợi ý Skill bên dưới từng câu. |
-| Part 7 | Đọc hiểu | 54 câu (15 cụm đoạn) | Giao diện 2 cột cho cả đoạn đơn, đoạn kép và đoạn ba: cột trái cuộn đọc các trang bài viết, cột phải trả lời bộ 2 đến 5 câu hỏi đi kèm, hỗ trợ bật dịch cụm từ trên câu hỏi và đáp án để ôn từ vựng. |
+## 3. Hình ảnh giao diện
 
-## Giao diện ứng dụng
-
-### Part 1 - Luyện nghe mô tả tranh (ẩn chữ, phát audio)
+### Luyện nghe Part 1 (ẩn chữ luyện phản xạ)
 ![Part 1 luyện nghe mô tả tranh](gt/01-part1-nghe-tranh.png)
 
-### Part 2 - Mặt sau thẻ học (đáp án, tự phát âm và Skill nhận diện)
+### Mặt sau thẻ học (tự phát âm đáp án và hiện mẹo Skill)
 ![Part 2 mặt sau thẻ học](gt/02-part2-mat-sau-skill.png)
 
-### Part 3 và Part 4 - Cụm 3 câu trên 1 màn hình, đoạn văn chạy chữ và dịch cụm
+### Part 3 và Part 4 (1 màn hình gọn, chữ chạy theo giọng đọc và dịch cụm)
 ![Part 3 và Part 4 học theo cụm](gt/03-part3-part4-nghe-cum.png)
 
-### Part 5 - Thẻ ngữ pháp và từ vựng kèm dịch cụm từ khó
+### Part 5 (học thẻ ngữ pháp kèm dịch cụm từ)
 ![Part 5 thẻ ngữ pháp](gt/04-part5-ngu-phap.png)
 
-### Part 6 và Part 7 - Ôn đọc 2 cột theo từng cụm đoạn văn
+### Part 6 và Part 7 (đọc 2 cột, bật dịch cụm trực tiếp trên đoạn văn)
 ![Part 6 và Part 7 ôn đọc 2 cột](gt/05-part6-part7-doc-2cot.png)
 
-### Phòng chờ thi thử chuẩn 120 phút
+### Phòng chờ thi thử 120 phút
 ![Phòng chờ thi thử](gt/06-phong-thi-cho.png)
 
-### Phòng thi Listening 45 phút (khóa quay lại, nút Tiếp trừ thời gian băng còn lại)
+### Phòng thi Listening 45 phút (bấm Tiếp để qua câu nhanh, tự trừ giờ băng còn lại)
 ![Phòng thi Listening](gt/07-thi-thu-listening.png)
 
-### Chấm điểm thang 990 và xem lại câu sai kèm Skill
+### Bảng điểm thang 990 và xem lại câu sai
 ![Kết quả thi 990](gt/08-ket-qua-990.png)
 
-## Cấu trúc thư mục
+## 4. Cách đưa ra màn hình chính điện thoại
 
-```text
-toeic-mlee/
-├── index.html
-├── manifest.json
-├── sw.js
-├── README.md
-├── .gitignore
-├── css/
-│   └── style.css
-├── js/
-│   └── app.js
-├── data/
-│   ├── test1.json
-│   ├── test2.json
-│   ├── builtin_decks.js
-│   └── vocab_gloss.js
-├── gt/
-│   ├── 01-part1-nghe-tranh.png
-│   ├── 02-part2-mat-sau-skill.png
-│   ├── 03-part3-part4-nghe-cum.png
-│   ├── 04-part5-ngu-phap.png
-│   ├── 05-part6-part7-doc-2cot.png
-│   ├── 06-phong-thi-cho.png
-│   ├── 07-thi-thu-listening.png
-│   └── 08-ket-qua-990.png
-└── assets/
-    ├── icons/
-    │   ├── icon.svg
-    │   ├── icon-192.png
-    │   └── icon-512.png
-    ├── audio/
-    │   ├── test1.mp3
-    │   └── test2.mp3
-    └── images/
-        ├── part1/
-        └── exam/
-```
+Lưu ý: Mở link https://mylinh202.github.io/toeic-mlee/ trực tiếp bằng **Safari** (iPhone) hoặc **Chrome** (Android), không mở trong Zalo hay Messenger.
 
-## Hướng dẫn vào link và cài trên điện thoại
+- **Trên iPhone (Safari)**: Bấm nút **Chia sẻ** ở cạnh dưới -> chọn **Thêm vào MH chính** -> bấm **Thêm**.
+- **Trên Android (Chrome)**: Bấm menu 3 chấm góc trên phải -> chọn **Thêm vào màn hình chính** -> bấm **Cài đặt**.
 
-### 1. Học trực tiếp trên web
-- Mở đường dẫn: https://mylinh202.github.io/toeic-mlee/
-- Hoặc tải thư mục dự án về máy tính và mở trực tiếp file `index.html` bằng Chrome hoặc Edge.
+## 5. Phím tắt nhanh trên máy tính
 
-### 2. Cài thành app trên điện thoại
-Lưu ý: copy link và mở bằng trình duyệt gốc (**Safari** trên iPhone hoặc **Chrome** trên Android), không mở qua trình duyệt tích hợp trong Zalo hoặc Messenger.
+- `Space`: Lật thẻ (tự đọc đáp án)
+- `S`: Phát hoặc tạm dừng âm thanh
+- `G`: Bật / tắt dịch cụm từ khó
+- `T`: Hiện / ẩn chữ ở Part 1-2, hoặc bật / tắt Đoạn văn ở Part 3-4
+- `H`: Bật / tắt mẹo gợi ý Skill
+- `Mũi tên trái` hoặc `1`: Chưa nhớ (đưa về cuối để ôn lại)
+- `Mũi tên phải` hoặc `2`: Đã nhớ
+- `F`: Đánh dấu sao câu cần lưu ý
 
-Trên iPhone (Safari):
-1. Mở https://mylinh202.github.io/toeic-mlee/ bằng Safari.
-2. Bấm nút **Chia sẻ** (biểu tượng ô vuông có mũi tên hướng lên ở cạnh dưới).
-3. Chọn **Thêm vào MH chính** (Add to Home Screen).
-4. Bấm **Thêm** (Add) ở góc trên phải để đưa biểu tượng **TOEIC Mlee** ra màn hình chính.
-
-Trên Android (Google Chrome):
-1. Mở https://mylinh202.github.io/toeic-mlee/ bằng Chrome.
-2. Bấm biểu tượng cài ứng dụng ở góc trên phải giao diện web (hoặc bấm menu 3 chấm của Chrome -> **Thêm vào màn hình chính**).
-3. Chọn **Cài đặt** (Install) để thêm biểu tượng **TOEIC Mlee** ra màn hình chính.
-
-### 3. Mẹo dùng và phím tắt
-- Đồng bộ tiến trình giữa máy tính và điện thoại: bấm biểu tượng đĩa mềm ở góc trên phải -> **Sao lưu tiến trình (.json)** rồi gửi sang thiết bị kia chọn **Khôi phục tiến trình**.
-- Trên iPhone khi luyện nghe, nhớ gạt nút âm lượng bên hông máy sang chế độ có chuông.
-- Phím tắt trên máy tính (chế độ Học thẻ):
-  - `Space`: lật thẻ (tự động đọc đáp án khi lật mặt sau)
-  - `S`: phát / tạm dừng audio hoặc đọc lại đáp án
-  - `G`: bật/tắt dịch cụm từ khó bên dưới chữ
-  - `T`: hiện/ẩn chữ ở Part 1-2 hoặc bật/tắt Đoạn văn ở Part 3-4
-  - `H`: bật/tắt gợi ý Skill
-  - `1` hoặc mũi tên trái: chưa nhớ (đẩy về cuối Part)
-  - `2` hoặc mũi tên phải: đã nhớ
-  - `F`: gắn sao
+Chúc bạn ôn tập hiệu quả và đạt mục tiêu điểm TOEIC mong muốn.
 
 Mlee

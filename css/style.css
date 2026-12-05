@@ -319,6 +319,29 @@
     }
     .t-line.active { background: var(--hl-line); color: var(--text); font-weight: 600; }
     .t-spk { font-weight: 800; color: var(--brand); margin-right: 5px; }
+    .passage-doc {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      font-size: 13.6px; line-height: 1.7; color: var(--text);
+    }
+    .p-doc-eyebrow {
+      font-size: 12px; font-weight: 700; color: var(--muted);
+      padding-bottom: 6px; border-bottom: 1px dashed var(--border);
+    }
+    .p-doc-p { margin: 0; }
+    .p6-blank {
+      display: inline-block; padding: 0 7px; margin: 0 2px;
+      border-radius: 6px; background: var(--brand-soft);
+      border: 1px solid #C7D2FE; color: var(--brand);
+      font-size: 12px; font-weight: 800; line-height: 1.45;
+    }
+    .mini-link-btn {
+      border: 1px solid var(--border); background: var(--surface-alt);
+      color: var(--brand); font-size: 11.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 7px; cursor: pointer;
+    }
+    .mini-link-btn:hover { background: var(--brand-soft); border-color: var(--brand); }
     .w-hl {
       background: var(--hl-word); color: var(--hl-word-text);
       padding: 0 3px; border-radius: 4px; font-weight: 700;
