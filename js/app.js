@@ -1843,3 +1843,26 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
     applyTheme(localStorage.getItem(KEY_THEME) === "dark");
     restoreFlashcardSession();
     updateExamDot();
+
+    // PWA: Service Worker & Install prompt (works over HTTPS / GitHub Pages)
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = $("btnInstallApp");
+      if (btn) btn.style.display = "grid";
+    });
+    if ($("btnInstallApp")) {
+      $("btnInstallApp").onclick = async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        $("btnInstallApp").style.display = "none";
+      };
+    }

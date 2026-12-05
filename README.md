@@ -69,7 +69,8 @@ toeic-mlee/
 
 ## Cách chạy
 
-Mở trực tiếp file `index.html` bằng Chrome hoặc Edge.
+- Trên máy tính: mở trực tiếp file `index.html` bằng Chrome hoặc Edge.
+- Trên điện thoại (Android và iPhone): bật GitHub Pages cho nhánh `main` (thư mục gốc `/`), mở link web trên trình duyệt điện thoại rồi chọn **Thêm vào màn hình chính** (Android Chrome: menu 3 chấm -> Cài đặt ứng dụng; iPhone Safari: nút Chia sẻ -> Thêm vào MH chính) để dùng toàn màn hình như app.
 
 Phím tắt trong chế độ Học thẻ:
 - `Space`: lật thẻ

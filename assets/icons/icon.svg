@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#3D50E8"/>
+  <rect x="64" y="96" width="384" height="232" rx="34" fill="#5467F5" stroke="#8C9BFF" stroke-width="6"/>
+  <text x="256" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="96" font-weight="bold" fill="#FFFFFF">TOEIC</text>
+  <text x="256" y="420" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" font-weight="bold" fill="#DCE3FF">MLEE</text>
+</svg>

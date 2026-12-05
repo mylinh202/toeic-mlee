@@ -1,0 +1,26 @@
+{
+  "name": "TOEIC Practice - Mlee",
+  "short_name": "TOEIC Mlee",
+  "description": "Ôn thẻ Flashcards TOEIC theo từng Part và thi thử 120 phút chuẩn IIG",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5F7FB",
+  "theme_color": "#3D50E8",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
