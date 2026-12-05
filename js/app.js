@@ -1420,12 +1420,6 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         const showFb = isSolved || !!pick.hint || !!pick.wrong;
         const fb = document.createElement("div");
         fb.className = "rd-feedback" + (showFb ? " show" : "");
-        if (isSolved && c.meaning) {
-          const m = document.createElement("div");
-          m.className = "rd-meaning";
-          m.textContent = `Nghĩa: ${c.meaning}` + (c.qVi ? ` · Câu hỏi: ${c.qVi}` : "");
-          fb.appendChild(m);
-        }
         if (c.skill) {
           const sk = document.createElement("div");
           sk.className = "rd-skill";
