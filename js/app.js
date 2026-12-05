@@ -19,6 +19,10 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       volSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>',
       bulbSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
       starSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+      shuffle: '<svg class="ico" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>',
+      order: '<svg class="ico" viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>',
+      shuffleSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>',
+      orderSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>',
     };
 
     const $ = (id) => document.getElementById(id);
@@ -36,6 +40,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       flipped: false,
       hintShown: false,
       filterMissed: false,
+      shuffleEnabled: true,   // true: trộn trong Part | false: tuần tự theo số câu
       blindListening: true,   // default hide Part 1-2 text for listening reflex
       peekCurrent: false,     // temporary reveal on active card
       progress: {},
@@ -162,6 +167,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         readingIdx: state.readingIdx,
         readingPicks: state.readingPicks,
         filterMissed: state.filterMissed,
+        shuffleEnabled: state.shuffleEnabled,
         blindListening: state.blindListening,
         updatedAt: Date.now(),
       };
@@ -340,7 +346,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         btn.className = "p-chip" + (p === state.part ? " active" : (isDone ? " done" : ""));
         btn.innerHTML = `<span>P${p}</span>${isDone && p !== state.part ? SVG.checkSm : ""}`;
         btn.title = `Part ${p} (${known}/${cards.length} đã nhớ)`;
-        btn.onclick = () => selectPart(p, true);
+        btn.onclick = () => selectPart(p);
         bar.appendChild(btn);
       });
     }
@@ -351,11 +357,11 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       return cards.some((c) => Array.isArray(c.passageImages) && c.passageImages.length > 0);
     }
 
-    function buildPartQueue(doShuffle = true) {
+    function buildPartQueue(doShuffle = state.shuffleEnabled) {
       const deck = currentDeck();
-      const allPart = getPartCards(deck, state.part);
+      const allPart = getPartCards(deck, state.part).slice().sort((a, b) => a.q - b.q);
       if (isReadingClusterMode(deck, state.part)) {
-        let clusters = groupCardsByCluster(allPart);
+        let clusters = groupCardsByCluster(allPart).sort((a, b) => a[0].q - b[0].q);
         if (state.filterMissed) {
           clusters = clusters.filter((cl) =>
             cl.some((c) => {
@@ -397,7 +403,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       saveSession();
     }
 
-    function selectPart(partNum, doShuffle = true) {
+    function selectPart(partNum, doShuffle = state.shuffleEnabled) {
       audioCtl.stop();
       state.part = partNum;
       buildPartQueue(doShuffle);
@@ -410,6 +416,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         state.deckId = sess.deckId;
         state.part = sess.part || 1;
         state.filterMissed = !!sess.filterMissed;
+        state.shuffleEnabled = sess.shuffleEnabled !== false;
         state.blindListening = sess.blindListening !== false;
         state.readingPicks = sess.readingPicks && typeof sess.readingPicks === "object" ? sess.readingPicks : {};
         const deck = currentDeck();
@@ -470,6 +477,11 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       $("statKnown").textContent = `Đã nhớ: ${knownCount}`;
       $("statLearning").textContent = `Đang học: ${missedCount}`;
       $("btnFilterMissed").classList.toggle("active", state.filterMissed);
+      $("btnShuffle").classList.toggle("active", state.shuffleEnabled);
+      $("btnShuffle").innerHTML = state.shuffleEnabled ? SVG.shuffle : SVG.order;
+      $("btnShuffle").title = state.shuffleEnabled
+        ? "Đang trộn ngẫu nhiên (Bấm để chuyển sang tuần tự)"
+        : "Đang học tuần tự theo số câu (Bấm để bật trộn)";
 
       const pct = allPartCards.length ? Math.round((knownCount / allPartCards.length) * 100) : 0;
       $("progressFill").style.width = `${pct}%`;
@@ -494,10 +506,12 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         const nextIdx = parts.indexOf(state.part) + 1;
         if (nextIdx < parts.length) {
           const nextP = parts[nextIdx];
-          $("completeSub").textContent = `Đã xong Part ${state.part}. Sẵn sàng sang Part ${nextP} (trộn thứ tự mới).`;
+          $("completeSub").textContent = state.shuffleEnabled
+            ? `Đã xong Part ${state.part}. Sẵn sàng sang Part ${nextP} (trộn thứ tự mới).`
+            : `Đã xong Part ${state.part}. Sẵn sàng sang Part ${nextP} (tuần tự).`;
           $("btnNextPart").style.display = "inline-flex";
-          $("btnNextPart").querySelector("span").textContent = `Sang Part ${nextP} (đã trộn)`;
-          $("btnNextPart").onclick = () => selectPart(nextP, true);
+          $("btnNextPart").querySelector("span").textContent = state.shuffleEnabled ? `Sang Part ${nextP} (đã trộn)` : `Sang Part ${nextP} (tuần tự)`;
+          $("btnNextPart").onclick = () => selectPart(nextP);
           $("btnGoExamFromDone").style.display = "none";
         } else {
           $("completeSub").textContent = `Bạn đã hoàn thành toàn bộ ${deck.title}. Sẵn sàng làm bài thi thử 120 phút chuẩn TOEIC!`;
@@ -522,7 +536,8 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       $("completeBox").classList.remove("show");
 
       const card = state.queue[state.index];
-      $("partTitle").textContent = `Part ${state.part} · Thẻ ${state.index + 1} / ${state.queue.length}`;
+      const ordTag = state.shuffleEnabled ? "Đang trộn" : "Tuần tự";
+      $("partTitle").textContent = `Part ${state.part} · Thẻ ${state.index + 1} / ${state.queue.length} · ${ordTag}`;
       $("cardInner").classList.toggle("flipped", state.flipped);
 
       const isStar = !!state.progress[card.id]?.star;
@@ -626,7 +641,8 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       const rangeLbl = firstQ === lastQ ? `Câu ${firstQ}` : `Câu ${firstQ}-${lastQ}`;
       const solvedInCl = cluster.filter((c) => state.readingPicks[c.id]?.chosen === c.ans || state.progress[c.id]?.status === "known").length;
 
-      $("partTitle").textContent = `Part ${state.part} · Đoạn ${state.readingIdx + 1} / ${totalCl} (${solvedInCl}/${cluster.length} đã thuộc)`;
+      const ordTag = state.shuffleEnabled ? "Đang trộn" : "Tuần tự";
+      $("partTitle").textContent = `Part ${state.part} · Đoạn ${state.readingIdx + 1} / ${totalCl} · ${ordTag} (${solvedInCl}/${cluster.length})`;
       $("rdPassageTitle").textContent = `PART ${state.part} · ĐOẠN VĂN GỐC (${rangeLbl})`;
       const imgs = cluster[0].passageImages || [];
       $("rdPassageMeta").textContent = imgs.length > 1 ? `${imgs.length} trang · Cuộn để đọc` : "Đọc liền mạch câu trước & câu sau";
@@ -752,6 +768,12 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       });
 
       $("btnRdFilter").classList.toggle("active", state.filterMissed);
+      $("btnRdShuffle").innerHTML = state.shuffleEnabled
+        ? `${SVG.shuffleSm}<span>Đang trộn</span>`
+        : `${SVG.orderSm}<span>Tuần tự</span>`;
+      $("btnRdShuffle").title = state.shuffleEnabled
+        ? "Đang trộn các đoạn (Bấm để chuyển sang tuần tự)"
+        : "Đang học tuần tự theo số câu (Bấm để bật trộn)";
       $("btnRdPrev").disabled = state.readingIdx <= 0;
       $("btnRdNext").textContent = state.readingIdx >= totalCl - 1
         ? `Hoàn thành Part ${state.part}`
@@ -1676,20 +1698,21 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
     $("btnGot").onclick = () => judgeCard("known");
 
     $("btnShuffle").onclick = () => {
-      buildPartQueue(true);
+      state.shuffleEnabled = !state.shuffleEnabled;
+      buildPartQueue(state.shuffleEnabled);
       renderStudy();
-      showToast(`Đã trộn lại thứ tự Part ${state.part}`);
+      showToast(state.shuffleEnabled ? `Đã bật trộn thứ tự Part ${state.part}` : `Đã chuyển sang tuần tự (Q.${state.queue[0]?.q || ""}+)`);
     };
     $("btnFilterMissed").onclick = () => {
       state.filterMissed = !state.filterMissed;
-      buildPartQueue(true);
+      buildPartQueue(state.shuffleEnabled);
       renderStudy();
       showToast(state.filterMissed ? "Đang lọc thẻ chưa nhớ" : "Hiện tất cả thẻ trong Part");
     };
     $("deckSelect").onchange = (e) => {
       state.deckId = e.target.value;
       const parts = getAvailableParts(currentDeck());
-      selectPart(parts[0] || 1, true);
+      selectPart(parts[0] || 1);
     };
     $("btnRetryPart").onclick = () => {
       state.filterMissed = false;
@@ -1698,7 +1721,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         delete state.readingPicks[c.id];
       });
       saveProgress();
-      buildPartQueue(true);
+      buildPartQueue(state.shuffleEnabled);
       renderStudy();
     };
 
@@ -1715,13 +1738,14 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       renderStudy();
     };
     $("btnRdShuffle").onclick = () => {
-      buildPartQueue(true);
+      state.shuffleEnabled = !state.shuffleEnabled;
+      buildPartQueue(state.shuffleEnabled);
       renderStudy();
-      showToast(`Đã trộn lại thứ tự các đoạn Part ${state.part}`);
+      showToast(state.shuffleEnabled ? `Đã bật trộn các đoạn Part ${state.part}` : `Đã chuyển Part ${state.part} sang tuần tự`);
     };
     $("btnRdFilter").onclick = () => {
       state.filterMissed = !state.filterMissed;
-      buildPartQueue(true);
+      buildPartQueue(state.shuffleEnabled);
       renderStudy();
       showToast(state.filterMissed ? "Đang lọc các đoạn còn câu chưa thuộc" : "Hiện tất cả đoạn trong Part");
     };
