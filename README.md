@@ -12,9 +12,29 @@ Tác giả: Mlee
 - Tự động lưu tiến trình học, vị trí thẻ đang xem và hỗ trợ sao lưu / khôi phục ra file `.json`.
 - Hỗ trợ nạp thêm bộ đề `.json` mới qua nút Nạp JSON hoặc kéo thả vào trình duyệt.
 - Chế độ thi thử TOEIC 120 phút (200 câu trộn từ Test 1 và Test 2, giữ nguyên cụm đoạn văn và hội thoại):
-  - Chặng 1: 45 phút Listening (Part 1 đến Part 4), khóa phần Reading.
+  - Chặng 1: 45 phút Listening (Part 1 đến Part 4), khóa phần Reading và khóa chuyển câu theo băng nghe gốc.
   - Chặng 2: 75 phút Reading (Part 5 đến Part 7), chia đôi màn hình đoạn văn và câu hỏi, khóa phần Listening.
   - Tự lưu bài đang làm dở, chấm điểm quy đổi thang 990, xem lại câu sai kèm gợi ý Skill và lưu lịch sử thi.
+
+## Giao diện ứng dụng
+
+### Học thẻ luyện nghe Part 1-2 (ẩn chữ, phát băng MP3 gốc)
+![Học thẻ luyện nghe](gt/01-flashcard-nghe.png)
+
+### Mặt sau thẻ học (đáp án, nghĩa và Skill nhận diện)
+![Mặt sau thẻ học](gt/02-flashcard-skill.png)
+
+### Ôn đọc 2 cột theo từng đoạn văn (Part 6 và Part 7)
+![Ôn đọc Part 6](gt/03-on-doc-part6.png)
+
+### Phòng thi thử chuẩn 120 phút
+![Phòng thi thử](gt/04-phong-thi-cho.png)
+
+### Màn hình làm bài Reading 75 phút (chia đôi đoạn văn và phiếu OMR)
+![Làm bài Reading](gt/05-thi-thu-reading.png)
+
+### Chấm điểm thang 990 và xem lại câu sai kèm Skill
+![Kết quả thi 990](gt/06-ket-qua-990.png)
 
 ## Cấu trúc thư mục
 
@@ -31,6 +51,13 @@ toeic-mlee/
 │   ├── test1.json
 │   ├── test2.json
 │   └── builtin_decks.js
+├── gt/
+│   ├── 01-flashcard-nghe.png
+│   ├── 02-flashcard-skill.png
+│   ├── 03-on-doc-part6.png
+│   ├── 04-phong-thi-cho.png
+│   ├── 05-thi-thu-reading.png
+│   └── 06-ket-qua-990.png
 └── assets/
     ├── audio/
     │   ├── test1.mp3
