@@ -83,6 +83,21 @@
       <aside class="study-sidebar">
         <div class="sb-lbl">Các phần học</div>
         <nav id="partBar" class="sb-list"></nav>
+        <div class="sb-actions">
+          <button id="btnOpenStudied" class="sb-act-btn primary-soft" type="button" title="Xem lại các câu đã học trong Part này">
+            <span class="sb-act-lbl">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Đã học</span>
+            </span>
+            <span id="sbStudiedCnt" class="sb-act-cnt">0</span>
+          </button>
+          <button id="btnResetPartSide" class="sb-act-btn" type="button" title="Đặt lại tiến độ Part này để học từ đầu">
+            <span class="sb-act-lbl">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>Học từ đầu</span>
+            </span>
+          </button>
+        </div>
         <div class="sb-foot">
           <div class="sb-total-row">
             <span>Tổng đề</span>
@@ -422,11 +437,11 @@
             <span id="omrTitle">Phiếu Nghe (1–100)</span>
             <span id="omrCount" style="color:var(--brand);">0/100</span>
           </div>
-          <div id="omrGrid" class="omr-grid"></div>
           <div class="omr-nav">
             <button id="btnExamPrev" class="btn-secondary" type="button" style="flex:1;padding:8px;">Trước</button>
             <button id="btnExamNext" class="btn-primary" type="button" style="flex:1;padding:8px;">Tiếp</button>
           </div>
+          <div id="omrGrid" class="omr-grid"></div>
         </aside>
       </div>
     </div>
@@ -450,9 +465,9 @@
       </div>
 
       <div class="e-panel" style="max-height:none;">
-        <div class="e-panel-head">
+        <div class="e-panel-head res-head-bar">
           <span>PHÂN TÍCH 7 PART & XEM LẠI CÂU SAI</span>
-          <div style="display:flex;gap:6px;">
+          <div class="res-filter-btns">
             <button id="btnRevWrong" class="btn-ghost" type="button">Chỉ câu sai</button>
             <button id="btnRevAll" class="btn-ghost" type="button">Tất cả 200</button>
           </div>
@@ -462,6 +477,41 @@
       </div>
     </div>
   </section>
+
+  <!-- Studied Questions Review Modal (Read-only preview + Relearn + Reset Part) -->
+  <div id="studiedModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="studied-modal">
+      <div class="sm-head">
+        <div>
+          <div id="smTitle" class="sm-title">Câu đã học · Part 1</div>
+          <div id="smSub" class="sm-sub">Bấm vào từng câu để xem lại</div>
+        </div>
+        <div class="sm-head-right">
+          <button id="btnModalResetPart" class="btn-danger" type="button">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            <span>Học từ đầu</span>
+          </button>
+          <button id="btnCloseStudied" class="icon-circle" type="button" title="Đóng (Esc)">
+            <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sm-filter-bar">
+        <div class="sm-tabs">
+          <button id="smTabAll" class="sm-tab active" type="button">Tất cả (0)</button>
+          <button id="smTabKnown" class="sm-tab" type="button">Đã nhớ (0)</button>
+          <button id="smTabMissed" class="sm-tab" type="button">Chưa nhớ (0)</button>
+        </div>
+        <span class="sm-ro-tag">Chế độ chỉ xem · Không đổi tiến độ</span>
+      </div>
+
+      <div id="smBody" class="sm-body">
+        <div id="studiedList" class="sm-list"></div>
+        <div id="studiedDetail" class="sm-detail"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- Hidden shared audio element for real MP3 clips -->
   <audio id="mp3Player" preload="auto"></audio>

@@ -24,6 +24,8 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       shuffleSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>',
       orderSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>',
       docSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+      rotateSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+      arrowLeftSm: '<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>',
     };
 
     const $ = (id) => document.getElementById(id);
@@ -56,6 +58,8 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       reviewFilter: "wrong",  // 'wrong' | 'all'
       reviewPart: 0,          // 0 = all parts
       viewingResult: null,
+      studiedFilter: "all",   // 'all' | 'known' | 'missed'
+      studiedSelId: null,
     };
 
     // Audio controller for segment playback (audioStart -> audioEnd)
@@ -908,6 +912,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       if ($("sbDeckFill")) $("sbDeckFill").style.width = `${deckPct}%`;
       $("statKnown").textContent = `Đã nhớ: ${knownCount}`;
       $("statLearning").textContent = `Đang học: ${missedCount}`;
+      if ($("sbStudiedCnt")) $("sbStudiedCnt").textContent = String(knownCount + missedCount);
       $("btnFilterMissed").classList.toggle("active", state.filterMissed);
       $("btnShuffle").classList.toggle("active", state.shuffleEnabled);
       $("btnShuffle").innerHTML = state.shuffleEnabled ? SVG.shuffle : SVG.order;
@@ -1604,6 +1609,429 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       showToast(`Đã xuất ${deck.id}_part${state.part}.csv`);
     }
 
+    // ========= STUDIED REVIEW MODAL & PART RESET =========
+    function getStudiedPartCards() {
+      const deck = currentDeck();
+      if (!deck) return [];
+      return getPartCards(deck, state.part)
+        .filter((c) => {
+          const st = state.progress[c.id]?.status;
+          return st === "known" || st === "missed";
+        })
+        .sort((a, b) => a.q - b.q);
+    }
+
+    function resetCurrentPart(askConfirm = true) {
+      const deck = currentDeck();
+      if (!deck) return;
+      const allPart = getPartCards(deck, state.part);
+      const studiedCnt = allPart.filter((c) => {
+        const st = state.progress[c.id]?.status;
+        return st === "known" || st === "missed";
+      }).length;
+      if (askConfirm) {
+        const msg = studiedCnt > 0
+          ? `Đặt lại tiến độ Part ${state.part} (${studiedCnt}/${allPart.length} câu đã học) để học từ đầu?\nCác Part khác và dấu sao đánh dấu vẫn được giữ nguyên.`
+          : `Đưa Part ${state.part} về thẻ đầu tiên để học từ đầu?`;
+        if (!confirm(msg)) return;
+      }
+      audioCtl.stop();
+      ttsHl.stop();
+      clearListenHighlights();
+      state.rdAudioKey = "";
+      state.rdTranscriptModel = null;
+      state.passageForceImage = false;
+      state.filterMissed = false;
+      allPart.forEach((c) => {
+        if (state.progress[c.id]) delete state.progress[c.id].status;
+        delete state.readingPicks[c.id];
+      });
+      saveProgress();
+      closeStudiedModal();
+      buildPartQueue(state.shuffleEnabled);
+      renderStudy(false);
+      showToast(`Đã đặt lại Part ${state.part} để học từ đầu`);
+    }
+
+    function openStudiedModal() {
+      audioCtl.stop();
+      ttsHl.stop();
+      clearListenHighlights();
+      state.studiedFilter = "all";
+      const studied = getStudiedPartCards();
+      state.studiedSelId = studied.length > 0 ? studied[0].id : null;
+      const body = $("smBody");
+      if (body) body.classList.remove("show-detail");
+      $("studiedModal").classList.add("show");
+      renderStudiedModal();
+    }
+
+    function closeStudiedModal() {
+      const modal = $("studiedModal");
+      if (!modal || !modal.classList.contains("show")) return;
+      audioCtl.stop();
+      ttsHl.stop();
+      modal.classList.remove("show");
+      const body = $("smBody");
+      if (body) body.classList.remove("show-detail");
+    }
+
+    function relearnFromModal(card) {
+      if (!card) return;
+      const deck = currentDeck();
+      if (!deck) return;
+      audioCtl.stop();
+      ttsHl.stop();
+      clearListenHighlights();
+
+      if (isReadingClusterMode(deck, state.part)) {
+        const allPart = getPartCards(deck, state.part).slice().sort((a, b) => a.q - b.q);
+        const allClusters = groupCardsByCluster(allPart);
+        const targetCl = allClusters.find((cl) => cl.some((c) => c.id === card.id)) || [card];
+        targetCl.forEach((c) => {
+          if (state.progress[c.id]) delete state.progress[c.id].status;
+          delete state.readingPicks[c.id];
+        });
+        const existingIdx = state.readingClusters.findIndex((cl) => cl.some((c) => c.id === card.id));
+        if (existingIdx !== -1) {
+          state.readingClusters.splice(existingIdx, 1);
+          if (existingIdx < state.readingIdx) state.readingIdx = Math.max(0, state.readingIdx - 1);
+        }
+        const insertAt = Math.min(Math.max(0, state.readingIdx), state.readingClusters.length);
+        state.readingClusters.splice(insertAt, 0, targetCl);
+        state.readingIdx = insertAt;
+        state.rdAudioKey = "";
+        state.rdTranscriptModel = null;
+        state.passageForceImage = false;
+        saveProgress();
+        saveSession();
+        closeStudiedModal();
+        renderStudy(false);
+        const fQ = targetCl[0].q;
+        const lQ = targetCl[targetCl.length - 1].q;
+        showToast(fQ === lQ ? `Đã đưa Câu ${fQ} vào học lại` : `Đã đưa đoạn Câu ${fQ}-${lQ} vào học lại`);
+        return;
+      }
+
+      if (state.progress[card.id]) delete state.progress[card.id].status;
+      const existingIdx = state.queue.findIndex((c) => c.id === card.id);
+      if (existingIdx !== -1) {
+        state.queue.splice(existingIdx, 1);
+        if (existingIdx < state.index) state.index = Math.max(0, state.index - 1);
+      }
+      const insertAt = Math.min(Math.max(0, state.index), state.queue.length);
+      state.queue.splice(insertAt, 0, card);
+      state.index = insertAt;
+      state.flipped = false;
+      state.hintShown = false;
+      state.peekCurrent = false;
+      saveProgress();
+      saveSession();
+      closeStudiedModal();
+      renderStudy(false);
+      showToast(`Đã đưa Câu ${card.q} vào học lại`);
+    }
+
+    function renderStudiedModal() {
+      const deck = currentDeck();
+      if (!deck) return;
+      const allPart = getPartCards(deck, state.part);
+      const studied = getStudiedPartCards();
+      const knownList = studied.filter((c) => state.progress[c.id]?.status === "known");
+      const missedList = studied.filter((c) => state.progress[c.id]?.status === "missed");
+
+      $("smTitle").textContent = `Câu đã học · Part ${state.part}`;
+      $("smSub").textContent = `${studied.length}/${allPart.length} câu đã học trong Part ${state.part} · Bấm vào từng câu để xem lại`;
+      const resetSpan = $("btnModalResetPart").querySelector("span");
+      if (resetSpan) resetSpan.textContent = `Học từ đầu Part ${state.part}`;
+
+      $("smTabAll").textContent = `Tất cả (${studied.length})`;
+      $("smTabKnown").textContent = `Đã nhớ (${knownList.length})`;
+      $("smTabMissed").textContent = `Chưa nhớ (${missedList.length})`;
+      $("smTabAll").classList.toggle("active", state.studiedFilter === "all");
+      $("smTabKnown").classList.toggle("active", state.studiedFilter === "known");
+      $("smTabMissed").classList.toggle("active", state.studiedFilter === "missed");
+
+      const filtered = state.studiedFilter === "known"
+        ? knownList
+        : (state.studiedFilter === "missed" ? missedList : studied);
+
+      const listEl = $("studiedList");
+      const detailEl = $("studiedDetail");
+      listEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        state.studiedSelId = null;
+        const emptyMsg = studied.length === 0
+          ? `Bạn chưa học xong câu nào ở Part ${state.part}. Hãy đánh dấu "Đã nhớ" hoặc "Chưa nhớ" để lưu vào danh sách xem lại.`
+          : `Không có câu nào trong mục "${state.studiedFilter === "known" ? "Đã nhớ" : "Chưa nhớ"}" của Part ${state.part}.`;
+        listEl.innerHTML = `<div class="sm-empty">${emptyMsg}</div>`;
+        detailEl.innerHTML = `<div class="sm-empty">Chọn một câu ở danh sách bên trái để xem nội dung chi tiết, đáp án đúng và mẹo Skill.</div>`;
+        return;
+      }
+
+      if (!filtered.some((c) => c.id === state.studiedSelId)) {
+        state.studiedSelId = filtered[0].id;
+      }
+
+      const isClusterPart = isReadingClusterMode(deck, state.part);
+
+      filtered.forEach((c) => {
+        const st = state.progress[c.id]?.status;
+        const isKnown = st === "known";
+        const item = document.createElement("div");
+        item.className = "sm-item" + (c.id === state.studiedSelId ? " sel" : "");
+        item.setAttribute("role", "button");
+        item.tabIndex = 0;
+
+        const previewRaw = c.part === 1
+          ? (c.options?.[c.ans] || c.answerText || "Câu nhìn tranh Part 1")
+          : (c.part === 6
+            ? `Chỗ trống [${c.q}] · ${c.options?.[c.ans] || c.answerText || ""}`
+            : (c.front || `Câu ${c.q}`));
+
+        item.innerHTML = `
+          <div class="sm-item-top">
+            <span class="sm-qno">Câu ${c.q}</span>
+            <span class="sm-badge ${isKnown ? "known" : "missed"}">${isKnown ? "Đã nhớ" : "Chưa nhớ"}</span>
+          </div>
+          <div class="sm-preview">${escapeHtml(previewRaw)}</div>
+          <div class="sm-item-foot">
+            <span class="sm-ans-mini">Đáp án: (${escapeHtml(c.ans)})</span>
+            <button type="button" class="sm-relearn-mini">${isClusterPart ? "Học lại đoạn" : "Học lại"}</button>
+          </div>`;
+
+        item.querySelector(".sm-relearn-mini").onclick = (e) => {
+          e.stopPropagation();
+          relearnFromModal(c);
+        };
+        item.onclick = () => {
+          audioCtl.stop();
+          ttsHl.stop();
+          state.studiedSelId = c.id;
+          listEl.querySelectorAll(".sm-item").forEach((el) => el.classList.remove("sel"));
+          item.classList.add("sel");
+          $("smBody").classList.add("show-detail");
+          renderStudiedDetail(c);
+        };
+        item.onkeydown = (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            item.click();
+          }
+        };
+        listEl.appendChild(item);
+      });
+
+      const selected = filtered.find((c) => c.id === state.studiedSelId) || filtered[0];
+      renderStudiedDetail(selected);
+    }
+
+    function renderStudiedDetail(card) {
+      const detailEl = $("studiedDetail");
+      detailEl.innerHTML = "";
+      if (!card) return;
+
+      const deck = currentDeck();
+      const isClusterPart = isReadingClusterMode(deck, state.part);
+      const st = state.progress[card.id]?.status;
+      const isKnown = st === "known";
+
+      // Resolve cluster context (transcript / graphic / passage) for Part 3, 4, 6, 7
+      let cluster = [card];
+      if (isClusterPart) {
+        const allPart = getPartCards(deck, state.part).slice().sort((a, b) => a.q - b.q);
+        const found = groupCardsByCluster(allPart).find((cl) => cl.some((x) => x.id === card.id));
+        if (found && found.length > 0) cluster = found;
+      }
+      const rangeLbl = cluster.length > 1
+        ? `Đoạn Câu ${cluster[0].q}-${cluster[cluster.length - 1].q}`
+        : `Part ${card.part}`;
+
+      // Header bar
+      const head = document.createElement("div");
+      head.className = "sm-d-head";
+
+      const titleWrap = document.createElement("div");
+      titleWrap.style.cssText = "display:flex;align-items:center;gap:8px;flex-wrap:wrap;";
+
+      const backMob = document.createElement("button");
+      backMob.type = "button";
+      backMob.className = "btn-ghost sm-back-mob";
+      backMob.innerHTML = `${SVG.arrowLeftSm}<span>Danh sách</span>`;
+      backMob.onclick = () => {
+        audioCtl.stop();
+        ttsHl.stop();
+        $("smBody").classList.remove("show-detail");
+      };
+      titleWrap.appendChild(backMob);
+
+      const title = document.createElement("div");
+      title.className = "sm-d-title";
+      title.textContent = `Câu ${card.q} · ${rangeLbl}`;
+      titleWrap.appendChild(title);
+
+      const badge = document.createElement("span");
+      badge.className = `sm-badge ${isKnown ? "known" : "missed"}`;
+      badge.textContent = isKnown ? "Đã nhớ" : "Chưa nhớ";
+      titleWrap.appendChild(badge);
+      head.appendChild(titleWrap);
+
+      const acts = document.createElement("div");
+      acts.className = "sm-d-acts";
+
+      const aFile = fixMediaPath(card.audioFile || cluster[0]?.audioFile || "");
+      const aStart = card.audioStart != null ? card.audioStart : cluster[0]?.audioStart;
+      const aEnd = card.audioEnd != null ? card.audioEnd : cluster[0]?.audioEnd;
+      const hasMp3 = card.part <= 4 && !!aFile && aStart != null && aEnd != null;
+
+      if (hasMp3 || card.part === 5) {
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.className = "btn-ghost";
+        playBtn.innerHTML = `${SVG.volSm}<span>Nghe</span>`;
+        playBtn.onclick = () => {
+          if (hasMp3) {
+            if (audioCtl.playing) {
+              audioCtl.stop();
+              playBtn.innerHTML = `${SVG.volSm}<span>Nghe</span>`;
+              return;
+            }
+            playBtn.innerHTML = `${SVG.pauseSm}<span>Đang phát...</span>`;
+            audioCtl.playSegment(aFile, aStart, aEnd, {
+              onFail: () => { playBtn.innerHTML = `${SVG.volSm}<span>Nghe</span>`; },
+              onEnd: () => { playBtn.innerHTML = `${SVG.volSm}<span>Nghe lại</span>`; },
+            });
+          } else if ("speechSynthesis" in window) {
+            audioCtl.stop();
+            ttsHl.stop();
+            const txt = (card.tts || card.front || "").replace(/_{2,}/g, " blank ");
+            if (txt) ttsHl.speak(txt, null);
+          }
+        };
+        acts.appendChild(playBtn);
+      }
+
+      const relearnBtn = document.createElement("button");
+      relearnBtn.type = "button";
+      relearnBtn.className = "btn-primary";
+      relearnBtn.innerHTML = `${SVG.rotateSm}<span>${isClusterPart ? "Học lại đoạn này" : "Học lại câu này"}</span>`;
+      relearnBtn.onclick = () => relearnFromModal(card);
+      acts.appendChild(relearnBtn);
+
+      head.appendChild(acts);
+      detailEl.appendChild(head);
+
+      // Part 1 image
+      if (card.image) {
+        const img = document.createElement("img");
+        img.src = fixMediaPath(card.image);
+        img.className = "sm-d-img";
+        img.alt = `Câu ${card.q}`;
+        detailEl.appendChild(img);
+      }
+
+      // Part 3-4 graphic & transcript
+      if (card.part === 3 || card.part === 4) {
+        const graphic = cluster.find((c) => c.graphic)?.graphic || card.graphic;
+        if (graphic) {
+          const gImg = document.createElement("img");
+          gImg.src = fixMediaPath(graphic);
+          gImg.className = "sm-d-img";
+          gImg.alt = `Biểu đồ Câu ${card.q}`;
+          detailEl.appendChild(gImg);
+        }
+        const tLines = cluster.find((c) => Array.isArray(c.transcript) && c.transcript.length > 0)?.transcript || [];
+        if (tLines.length > 0) {
+          const tBox = document.createElement("div");
+          tBox.className = "sm-d-box";
+          tBox.innerHTML = tLines.map((line) => {
+            const m = String(line).match(/^([MW]\d?:)\s*(.*)$/);
+            if (m) {
+              return `<div><strong>${escapeHtml(m[1])}</strong> ${renderGlossedHtml(m[2])}</div>`;
+            }
+            return `<div>${renderGlossedHtml(line)}</div>`;
+          }).join("");
+          detailEl.appendChild(tBox);
+        }
+      }
+
+      // Part 6-7 passage (native paragraphs preferred, else images)
+      if (card.part === 6 || card.part === 7) {
+        const pParas = cluster.find((c) => Array.isArray(c.passageParagraphs) && c.passageParagraphs.length > 0)?.passageParagraphs || [];
+        const pImgs = cluster[0]?.passageImages || card.passageImages || [];
+        if (pParas.length > 0) {
+          const pBox = document.createElement("div");
+          pBox.className = "sm-d-box";
+          pBox.innerHTML = pParas.map((para, idx) => {
+            if (idx === 0 && /^Questions\s+\d+/i.test(para)) {
+              return `<div class="p-doc-eyebrow">${escapeHtml(para)}</div>`;
+            }
+            const glossed = renderGlossedHtml(para, (tok) => {
+              if (/^\[\d{3}\][.,!?;:]?$/.test(tok)) {
+                const m = tok.match(/^(\[\d{3}\])(.*)$/);
+                return `<span class="p6-blank">${escapeHtml(m[1])}</span>${escapeHtml(m[2])}`;
+              }
+              return escapeHtml(tok);
+            });
+            return `<div>${glossed}</div>`;
+          }).join("");
+          detailEl.appendChild(pBox);
+        } else if (pImgs.length > 0) {
+          pImgs.forEach((src) => {
+            const img = document.createElement("img");
+            img.src = fixMediaPath(src);
+            img.className = "sm-d-img";
+            img.alt = `Đoạn văn Câu ${card.q}`;
+            detailEl.appendChild(img);
+          });
+        }
+      }
+
+      // Question text
+      const qEl = document.createElement("div");
+      qEl.className = "sm-d-q";
+      if (card.part === 1) {
+        qEl.textContent = "Nghe 4 câu mô tả bức tranh và chọn đáp án đúng:";
+      } else if (card.part === 6) {
+        qEl.textContent = `Chọn từ hoặc câu điền vào chỗ trống [${card.q}]:`;
+      } else {
+        qEl.innerHTML = renderGlossedHtml(card.front || `Câu ${card.q}`);
+      }
+      detailEl.appendChild(qEl);
+
+      // Options (read-only, correct answer highlighted green)
+      const opts = Object.entries(card.options || {});
+      if (opts.length > 0) {
+        const optsEl = document.createElement("div");
+        optsEl.className = "sm-d-opts";
+        opts.forEach(([k, v]) => {
+          const row = document.createElement("div");
+          row.className = "sm-d-opt" + (k === card.ans ? " right" : "");
+          row.innerHTML = `<span class="eq-dot">${escapeHtml(k)}</span><span>${renderGlossedHtml(v)}</span>`;
+          optsEl.appendChild(row);
+        });
+        detailEl.appendChild(optsEl);
+      }
+
+      // Vietnamese meaning (for Part 1, 2, 5 where back face shows meaning)
+      if (!isClusterPart && card.meaning) {
+        const mEl = document.createElement("div");
+        mEl.style.cssText = "font-size:13px;color:var(--muted);font-weight:600;";
+        mEl.textContent = `Nghĩa đáp án: ${card.meaning}`;
+        detailEl.appendChild(mEl);
+      }
+
+      // Blue Skill box
+      if (card.skill) {
+        const sEl = document.createElement("div");
+        sEl.className = "rd-skill show";
+        sEl.style.marginTop = "2px";
+        sEl.textContent = card.skill;
+        detailEl.appendChild(sEl);
+      }
+    }
+
     // ========= TOEIC MOCK EXAM ENGINE =========
     // Standard TOEIC scaled score approximation (0..100 raw -> 5..495)
     function scaleToeicSection(raw, isListening) {
@@ -1941,7 +2369,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         $("btnFinishListening").style.display = (ex.unitIdx >= units.length - 1 || ex.audioMode === "practice") ? "inline-flex" : "none";
       } else {
         lPill.className = "sec-pill done";
-        $("secListeningLbl").textContent = `Listening (Đã khóa · ${lAns}/${lTot})`;
+        $("secListeningLbl").textContent = `Listening (${lAns}/${lTot} · Khóa)`;
         rPill.className = "sec-pill active";
         $("secReadingIco").innerHTML = SVG.bookSm;
         $("secReadingLbl").textContent = `Reading (${rAns}/${rTot})`;
@@ -2356,6 +2784,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
 
     // ========= MODE SWITCHING & IMPORT =========
     function switchMode(mode) {
+      closeStudiedModal();
       audioCtl.stop();
       ttsHl.stop();
       clearListenHighlights();
@@ -2480,18 +2909,21 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       const parts = getAvailableParts(currentDeck());
       selectPart(parts[0] || 1);
     };
-    $("btnRetryPart").onclick = () => {
-      audioCtl.stop();
-      state.rdAudioKey = "";
-      state.filterMissed = false;
-      getPartCards(currentDeck(), state.part).forEach((c) => {
-        if (state.progress[c.id]) state.progress[c.id].status = undefined;
-        delete state.readingPicks[c.id];
-      });
-      saveProgress();
-      buildPartQueue(state.shuffleEnabled);
-      renderStudy();
-    };
+    $("btnRetryPart").onclick = () => resetCurrentPart(false);
+
+    // Studied Questions Modal & Sidebar Reset
+    if ($("btnOpenStudied")) $("btnOpenStudied").onclick = openStudiedModal;
+    if ($("btnResetPartSide")) $("btnResetPartSide").onclick = () => resetCurrentPart(true);
+    if ($("btnModalResetPart")) $("btnModalResetPart").onclick = () => resetCurrentPart(true);
+    if ($("btnCloseStudied")) $("btnCloseStudied").onclick = closeStudiedModal;
+    if ($("studiedModal")) {
+      $("studiedModal").onclick = (e) => {
+        if (e.target === $("studiedModal")) closeStudiedModal();
+      };
+    }
+    if ($("smTabAll")) $("smTabAll").onclick = () => { state.studiedFilter = "all"; renderStudiedModal(); };
+    if ($("smTabKnown")) $("smTabKnown").onclick = () => { state.studiedFilter = "known"; renderStudiedModal(); };
+    if ($("smTabMissed")) $("smTabMissed").onclick = () => { state.studiedFilter = "missed"; renderStudiedModal(); };
 
     // Cluster Study controls (Part 3, 4, 6, 7)
     $("btnRdPrev").onclick = () => {
@@ -2642,6 +3074,10 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
 
     // Keyboard Shortcuts (Study mode)
     window.addEventListener("keydown", (e) => {
+      if ($("studiedModal") && $("studiedModal").classList.contains("show")) {
+        if (e.key === "Escape") closeStudiedModal();
+        return;
+      }
       if (state.mode !== "study") return;
       if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
       if (e.code === "Space") { e.preventDefault(); toggleFlip(); }
