@@ -44,9 +44,11 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       rdTranscriptModel: null,// { parsedLines, lineWordOffsets, words, wordEls, lineEls, dStart, dEnd, aEnd, lastWi, lastLi, glossBuilt }
       showTranscript: false,  // show/hide listening transcript in Part 3-4 study
       showGloss: false,       // show/hide phrase-first Vietnamese gloss across all study parts
+      showSkillAll: false,    // keep blue Skill box visible across all questions in study mode
       passageForceImage: false,// temporary switch back to original image in Part 6-7 when gloss is ON
       flipped: false,
       hintShown: false,
+      hintMuted: false,       // per-card temporary hide when showSkillAll is ON
       filterMissed: false,
       shuffleEnabled: true,   // true: trộn trong Part | false: tuần tự theo số câu
       blindListening: true,   // default hide Part 1-2 text for listening reflex
@@ -298,6 +300,28 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       btn.title = state.showGloss
         ? "Đang bật dịch cụm từ khó (Bấm hoặc G để tắt)"
         : "Bật dịch cụm từ khó bên dưới chữ (G)";
+    }
+
+    function updateSkillGlobalButton() {
+      const btn = $("btnSkillGlobal");
+      if (!btn) return;
+      btn.classList.toggle("active", state.showSkillAll);
+      btn.title = state.showSkillAll
+        ? "Đang bật hiện Skill xuyên suốt (Bấm hoặc K để tắt)"
+        : "Bật hiện Skill xuyên suốt trên mọi câu (K)";
+    }
+
+    function isCardHintVisible() {
+      return state.showSkillAll ? !state.hintMuted : state.hintShown;
+    }
+
+    function toggleLocalHint() {
+      if (state.showSkillAll) {
+        state.hintMuted = !state.hintMuted;
+      } else {
+        state.hintShown = !state.hintShown;
+      }
+      $("hintBox").classList.toggle("show", isCardHintVisible());
     }
 
     function renderTranscriptSlotHtml() {
@@ -587,6 +611,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         blindListening: state.blindListening,
         showTranscript: state.showTranscript,
         showGloss: state.showGloss,
+        showSkillAll: state.showSkillAll,
         updatedAt: Date.now(),
       };
       localStorage.setItem(KEY_SESSION, JSON.stringify(payload));
@@ -825,6 +850,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       state.readingIdx = 0;
       state.flipped = false;
       state.hintShown = false;
+      state.hintMuted = false;
       state.peekCurrent = false;
       saveSession();
     }
@@ -850,6 +876,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         state.blindListening = sess.blindListening !== false;
         state.showTranscript = !!sess.showTranscript;
         state.showGloss = !!sess.showGloss;
+        state.showSkillAll = !!sess.showSkillAll;
         state.readingPicks = sess.readingPicks && typeof sess.readingPicks === "object" ? sess.readingPicks : {};
         const deck = currentDeck();
         const cardMap = new Map((deck.cards || []).map((c) => [c.id, c]));
@@ -874,6 +901,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
           state.index = Math.min(Math.max(0, sess.index || 0), restored.length);
           state.flipped = false;
           state.hintShown = false;
+          state.hintMuted = false;
           state.peekCurrent = false;
           renderStudy();
           return;
@@ -900,6 +928,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       renderPartBar();
       updateBlindIcons();
       updateGlossButton();
+      updateSkillGlobalButton();
 
       const allPartCards = getPartCards(deck, state.part);
       const knownCount = allPartCards.filter((c) => state.progress[c.id]?.status === "known").length;
@@ -1062,7 +1091,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
 
       const hintBox = $("hintBox");
       hintBox.textContent = card.skill || "Chưa có gợi ý";
-      hintBox.classList.toggle("show", state.hintShown);
+      hintBox.classList.toggle("show", isCardHintVisible());
 
       $("frontFoot").textContent = hideText
         ? `Q.${card.q} · Bấm S nghe băng · T hiện chữ · Space lật thẻ`
@@ -1404,9 +1433,10 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         hintBtn.innerHTML = `${SVG.bulbSm}<span>Skill</span>`;
         hintBtn.onclick = () => {
           const cur = state.readingPicks[c.id] || {};
-          state.readingPicks[c.id] = { ...cur, hint: !cur.hint };
+          const curVis = state.showSkillAll ? cur.hint !== false : !!cur.hint;
+          state.readingPicks[c.id] = { ...cur, hint: !curVis };
           saveSession();
-          renderReadingCluster();
+          renderReadingCluster(false);
         };
 
         const starBtn = document.createElement("button");
@@ -1461,7 +1491,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
         });
         card.appendChild(optsWrap);
 
-        const showFb = isSolved || !!pick.hint || !!pick.wrong;
+        const showFb = isSolved || !!pick.wrong || (state.showSkillAll ? pick.hint !== false : !!pick.hint);
         const fb = document.createElement("div");
         fb.className = "rd-feedback" + (showFb ? " show" : "");
         if (c.skill) {
@@ -1514,6 +1544,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       state.index += 1;
       state.flipped = false;
       state.hintShown = false;
+      state.hintMuted = false;
       state.peekCurrent = false;
       saveProgress();
       renderStudy(true);
@@ -1724,6 +1755,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       state.index = insertAt;
       state.flipped = false;
       state.hintShown = false;
+      state.hintMuted = false;
       state.peekCurrent = false;
       saveProgress();
       saveSession();
@@ -2802,6 +2834,7 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       $("deckSelect").style.display = mode === "study" ? "inline-block" : "none";
       $("btnBlindGlobal").style.display = mode === "study" ? "grid" : "none";
       if ($("btnGlossGlobal")) $("btnGlossGlobal").style.display = mode === "study" ? "grid" : "none";
+      if ($("btnSkillGlobal")) $("btnSkillGlobal").style.display = mode === "study" ? "grid" : "none";
 
       if (mode === "study") {
         renderStudy();
@@ -2855,14 +2888,33 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
     $("cardInner").onclick = () => toggleFlip();
     $("btnHint").onclick = (e) => {
       e.stopPropagation();
-      state.hintShown = !state.hintShown;
-      $("hintBox").classList.toggle("show", state.hintShown);
+      toggleLocalHint();
     };
     $("btnPeekText").onclick = (e) => {
       e.stopPropagation();
       state.peekCurrent = !state.peekCurrent;
       renderStudy();
     };
+    if ($("btnSkillGlobal")) {
+      $("btnSkillGlobal").onclick = () => {
+        state.showSkillAll = !state.showSkillAll;
+        state.hintShown = false;
+        state.hintMuted = false;
+        Object.keys(state.readingPicks).forEach((k) => {
+          if (state.readingPicks[k] && "hint" in state.readingPicks[k]) {
+            delete state.readingPicks[k].hint;
+          }
+        });
+        saveSession();
+        updateSkillGlobalButton();
+        if (isReadingClusterMode()) {
+          renderReadingCluster(false);
+        } else {
+          renderStudy(false);
+        }
+        showToast(state.showSkillAll ? "Đã bật hiện Skill xuyên suốt" : "Đã tắt hiện Skill xuyên suốt");
+      };
+    }
     if ($("btnGlossGlobal")) {
       $("btnGlossGlobal").onclick = () => {
         state.showGloss = !state.showGloss;
@@ -3084,8 +3136,9 @@ const KEY_PROGRESS = "toeic_fc_progress_v1";
       else if (e.key === "1" || e.key === "ArrowLeft") judgeCard("missed");
       else if (e.key === "2" || e.key === "ArrowRight") judgeCard("known");
       else if (e.key.toLowerCase() === "h") {
-        state.hintShown = !state.hintShown;
-        $("hintBox").classList.toggle("show", state.hintShown);
+        toggleLocalHint();
+      } else if (e.key.toLowerCase() === "k") {
+        if ($("btnSkillGlobal")) $("btnSkillGlobal").click();
       } else if (e.key.toLowerCase() === "s") {
         if (isReadingClusterMode() && (state.part === 3 || state.part === 4)) {
           const pb = $("rdPlayBtn");

@@ -1133,8 +1133,10 @@
         flex-wrap: wrap;
         gap: 8px;
       }
-      .top-left { flex: 1; min-width: 0; }
-      .select-clean { max-width: 155px; font-size: 12.5px; padding: 6px 8px; }
+      .top-left { flex: 1; min-width: 0; gap: 6px; }
+      .top-right { gap: 5px; flex-shrink: 0; }
+      .icon-circle { width: 32px; height: 32px; }
+      .select-clean { max-width: 132px; font-size: 12.5px; padding: 6px 8px; }
       #btnImport span { display: none; }
       .mode-switch { order: 3; width: 100%; justify-content: center; }
       .mode-btn { flex: 1; justify-content: center; padding: 7px 10px; font-size: 12.5px; }
